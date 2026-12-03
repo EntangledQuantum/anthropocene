@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, slide the pin, spin, check: pinned at the balance point?
+import Island, { type MoveThePinProps } from '../viz/MoveThePin.tsx';
+const props = Astro.props as MoveThePinProps;
+---
+<Island client:visible {...props} />

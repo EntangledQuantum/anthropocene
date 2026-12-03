@@ -91,7 +91,7 @@ export default function ParkTheRaft({
         </div>
         <Meter label="Gap to the dock" value={shown.gapNow.toFixed(2)} unit="m" color={C.position} />
       </div>}>
-      <Stage x={[-3, 13]} y={[-1.6, 3.6]} height={230} equal
+      <Stage x={[-3, 13]} y={[-2, 3.6]} height={240} equal
         label={`Raft parked ${gap.toFixed(1)} metres from the dock. A ${mPerson} kilogram person on a ${mRaft} kilogram raft.`}>
         {(s) => {
           sRef.current = s;
@@ -101,10 +101,10 @@ export default function ParkTheRaft({
             <rect x={x0} y={w0} width={s.W - x0} height={s.H - w0} fill={C.velocity} fillOpacity={0.05} />
             <line x1={x0} x2={s.W} y1={w0} y2={w0} stroke={C.velocity} strokeOpacity={0.5} strokeWidth={1.5} />
             {Array.from({ length: 13 }, (_, i) => <g key={i}>
-              <line x1={s.sx(i)} x2={s.sx(i)} y1={s.sy(-0.75)} y2={s.sy(-0.95)} stroke={C.faint} />
-              <text x={s.sx(i)} y={s.sy(-0.95) + 15} textAnchor="middle" fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">{i}</text>
+              <line x1={s.sx(i)} x2={s.sx(i)} y1={s.sy(-1.15)} y2={s.sy(-1.35)} stroke={C.faint} />
+              <text x={s.sx(i)} y={s.sy(-1.35) + 15} textAnchor="middle" fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">{i}</text>
             </g>)}
-            <text x={s.sx(12.9)} y={s.sy(-0.95) + 15} textAnchor="end" fontSize={12} fill={C.faint}>m</text>
+            <text x={s.sx(12.9)} y={s.sy(-1.35) + 15} textAnchor="end" fontSize={12} fill={C.faint}>m</text>
             {/* the dock */}
             <rect x={s.sx(-3.2)} y={s.sy(0.7)} width={s.len(3.2)} height={s.len(0.3)} fill={C.surface} stroke={C.soft} strokeWidth={2} />
             {[-2.8, -1.6, -0.45].map((x) => <rect key={x} x={s.sx(x) - 4} y={s.sy(0.4)} width={8} height={s.len(1.6)} fill={C.ghost} />)}
@@ -130,7 +130,7 @@ export default function ParkTheRaft({
               </g>
             </g>
             <g ref={push} style={{ display: 'none' }}>
-              <Arrow s={s} from={[0, 0.08]} to={[1.6, 0.08]} color={C.force} label="dock pushes" labelSide={-1} />
+              <Arrow s={s} from={[0, -0.45]} to={[1.6, -0.45]} color={C.force} label="dock pushes" labelSide={1} />
             </g>
             {!shown.walking && <Handle s={s} at={[(shown.walked ? shown.gapNow : gap) + length / 2, 0.08]} step={0.1} label="Raft: drag to park it"
               onChange={(p: Vec) => { reset(); setGap(Math.round(Math.min(6, Math.max(0, p[0] - length / 2)) * 10) / 10); task.touch(); }} />}

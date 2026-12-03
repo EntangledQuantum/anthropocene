@@ -187,7 +187,7 @@ export interface RaftState {
   personX: number;
   /** Centre of mass of person and raft. */
   cm: number;
-  /** Has the raft reached the dock? Then the dock is pushing. */
+  /** Is the dock pushing? Only once the free raft would have to pass through it. */
   touching: boolean;
 }
 
@@ -204,7 +204,7 @@ export function raftAt(r: RaftSetup, s: number): RaftState {
   const raftX = Math.max(0, free);
   const personX = raftX + s;
   const cm = centerOfMass([{ m: r.mPerson, x: personX }, { m: r.mRaft, x: raftX + r.length / 2 }])[0];
-  return { raftX, personX, cm, touching: free <= 0 };
+  return { raftX, personX, cm, touching: free < -1e-9 };
 }
 
 /** How far the raft slides back while the person walks from `from` to `to`. */

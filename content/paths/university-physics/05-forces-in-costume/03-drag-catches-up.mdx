@@ -1,6 +1,6 @@
 ---
 title: 'Drag catches up with weight'
-blurb: 'Float a flyer on rising air, ballast a friend to fall with you, and pull a canopy at the last safe moment.'
+blurb: 'Float a flyer on rising air, ballast a friend to fall with you, and give a canopy enough height to slow you down.'
 order: 3
 tier: 'core'
 minutes: 11
@@ -113,7 +113,7 @@ out of the frame.
   correct="b"
 >
 
-<PullTheRipcord prompt="Jump, pull whenever you like, and watch the magenta arrow." divers={[{ label: '80 kg', mass: 80, cdA: 0.43 }]} h0={700} startAtTerminal canopySpeed={5} inflate={5} />
+<PullTheRipcord prompt="Jump, pull whenever you like, and watch the magenta arrow." divers={[{ label: '80 kg', mass: 80, cdA: 0.43 }]} h0={700} startAtTerminal canopySpeed={5} />
 
 </Predict>
 
@@ -121,23 +121,21 @@ out of the frame.
 
 <Step>
 
-## Pull at the last safe moment
+## Give the canopy room
 
-Every second under the canopy, the wind drifts you away from the landing field, so you want
-to fall free for as long as you can. This canopy takes 5 s to open fully, and you must touch
-down under 6 m/s.
+A canopy does not brake the moment you pull. For about 2 s the pilot chute drags out the bag
+and lines while you still fall at 55 m/s, and then the fabric takes about 3 s to fill. You must
+touch down under 6 m/s.
 
 <PullTheRipcord
   id="up-ch05-l3-low-pull"
-  prompt="Pull as low as you safely can, land under 6 m/s, then check."
+  prompt="Pull high enough that the canopy can slow you to under 6 m/s, then check."
   divers={[{ label: '80 kg', mass: 80, cdA: 0.43 }]}
   h0={700}
   startAtTerminal
   canopySpeed={5}
-  inflate={5}
   limit={6}
-  window={120}
-  explanation="The lowest safe pull is about 110 m. Three quarters of that height goes in the first 2 s, while the canopy is still small and you are still falling near 55 m/s; after that, drag several times your weight does the slowing quickly. Real jumpers open far higher, to leave time to deal with a canopy that fails."
+  explanation="The opening needs about 200 m, and about half of it goes before the canopy even starts to fill. Then your speed falls from 55 m/s to 6 although nothing pushes up but the air: drag grows to nearly five times your weight, so the net force points up until you have slowed. Real jumpers pull far higher still, to leave time to deal with a canopy that fails."
 />
 
 <Recall id="up-ch05-l3-recall-drag" concept="drag-force">

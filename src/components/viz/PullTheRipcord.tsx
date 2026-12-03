@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { G_EARTH } from '../../lib/physics/dynamics.ts';
-import { canopyCdA, cdAForTerminal, dragForce, fallAccel, fallStep, lowestSafePull, terminalSpeed, type Canopy, type FallState } from '../../lib/physics/drag-ch05.ts';
+import { DEPLOY_DELAY_S, canopyCdA, cdAForTerminal, dragForce, fallAccel, fallStep, openingTime, terminalSpeed, type Canopy, type FallState } from '../../lib/physics/drag-ch05.ts';
 import { C, CheckBar, Meter, SceneCard, useTask } from './scene.tsx';
 
 /**
@@ -10,11 +10,13 @@ import { C, CheckBar, Meter, SceneCard, useTask } from './scene.tsx';
  * scale, velocity (cyan) and acceleration (magenta) beside. Drag grows with
  * speed until it matches the weight, and the speed trace on the right writes
  * itself as the plateau forms. With a canopy, the button pulls it: the canopy
- * takes seconds to open, drag overshoots the weight, and the acceleration
- * flips up while the diver still falls.
+ * deploys for about 2 s at full speed and then fills for about 3 s (real
+ * sport-canopy values, in drag-ch05.ts), drag overshoots the weight, and the
+ * acceleration flips up while the diver still falls.
  *
- * With `id` and `limit`, the scene grades itself: pull as low as is safe and
- * land at or under `limit`. Physics: `fallStep`, `lowestSafePull` (drag-ch05.ts).
+ * With `id` and `limit`, the scene grades itself: pull high enough that the
+ * opening has room to work, and land at or under `limit`. Any pull at or above
+ * the minimum passes. Physics: `fallStep`, `canopyCdA` (drag-ch05.ts).
  */
 export interface Jumper { label: string; mass: number; cdA: number }
 export interface PullTheRipcordProps {
@@ -27,14 +29,10 @@ export interface PullTheRipcordProps {
   startAtTerminal?: boolean;
   /** Canopy's own terminal speed, m/s. Omit for no canopy. */
   canopySpeed?: number;
-  /** Seconds from pull to a fully open canopy. */
-  inflate?: number;
   /** Stop the run after this many seconds (no canopy runs). */
   tEnd?: number;
   /** Landing speed to stay under, m/s (graded). */
   limit?: number;
-  /** Metres above the lowest safe pull that still count. */
-  window?: number;
   explanation?: string;
 }
 
@@ -44,12 +42,13 @@ interface Run { st: FallState; trace: { t: number; v: number }[]; landed: number
 
 export default function PullTheRipcord({
   id, prompt, divers = [{ label: '80 kg', mass: 80, cdA: 0.43 }], h0 = 700, startAtTerminal = false,
-  canopySpeed, inflate = 5, tEnd, limit, window: win = 120, explanation,
+  canopySpeed, tEnd, limit, explanation,
 }: PullTheRipcordProps) {
   const graded = Boolean(id && limit !== undefined);
   const task = useTask(graded ? id : undefined, 'pull-the-ripcord');
   const canvas = useRef<HTMLCanvasElement>(null);
-  const canopy: Canopy | null = canopySpeed ? { cdA: cdAForTerminal(divers[0].mass, canopySpeed), inflate } : null;
+  const canopy: Canopy | null = canopySpeed ? { cdA: cdAForTerminal(divers[0].mass, canopySpeed) } : null;
+  const tOpen = canopy ? openingTime(canopy) : 0;
   const v0s = divers.map((d) => (startAtTerminal ? terminalSpeed(d.mass, d.cdA) : 0));
   const fresh = (): Run[] => divers.map((_, i) => ({ st: { t: 0, h: h0, v: v0s[i], pulledAt: null }, trace: [{ t: 0, v: v0s[i] }], landed: null, scroll: 0 }));
   const runs = useRef<Run[]>(fresh());
@@ -97,7 +96,7 @@ export default function PullTheRipcord({
   }, []);
 
   const areaOf = (i: number) => { const st = runs.current[i].st; return canopyCdA(divers[i].cdA, i === 0 ? canopy : null, st.pulledAt === null ? -1 : st.t - st.pulledAt); };
-  const settled = () => { const r0 = runs.current[0].st; return Boolean(canopy && phase.current === 'falling' && r0.pulledAt !== null && r0.t - r0.pulledAt > inflate + 2 && Math.abs(r0.v - canopySpeed!) < 0.1); };
+  const settled = () => { const r0 = runs.current[0].st; return Boolean(canopy && phase.current === 'falling' && r0.pulledAt !== null && r0.t - r0.pulledAt > tOpen + 2 && Math.abs(r0.v - canopySpeed!) < 0.1); };
 
   const draw = (el: HTMLCanvasElement, c: Record<string, string>, ff: boolean) => {
     const dpr = window.devicePixelRatio || 1;
@@ -134,6 +133,12 @@ export default function PullTheRipcord({
       g.globalAlpha = 1;
       if (r.st.h * 4 < bot - cy + 20) { g.fillStyle = c.grid; g.fillRect(l0 + lw * i, cy + 16 + r.st.h * 4, lw, Ht); }
       const s = canopy && i === 0 && r.st.pulledAt !== null ? Math.sqrt((area - d.cdA) / (canopy.cdA - d.cdA)) : 0;
+      if (canopy && i === 0 && r.st.pulledAt !== null && r.st.t - r.st.pulledAt < DEPLOY_DELAY_S && r.landed === null) {
+        const k = (r.st.t - r.st.pulledAt) / DEPLOY_DELAY_S, py = cy - 24 - 70 * k;
+        g.strokeStyle = c.soft; g.lineWidth = 1; g.beginPath(); g.moveTo(cx, cy - 6); g.lineTo(cx, py); g.stroke();
+        g.fillStyle = c.soft; g.fillRect(cx - 5, cy - 14 - 40 * k, 10, 8);
+        g.strokeStyle = c.ink; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, py, 8, Math.PI, 0); g.closePath(); g.stroke();
+      }
       if (s > 0.01) {
         const cw = 18 + 52 * s, chy = cy - 46 - 30 * s;
         g.strokeStyle = c.soft; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - cw, chy); g.lineTo(cx, cy - 6); g.lineTo(cx + cw, chy); g.stroke();
@@ -154,6 +159,11 @@ export default function PullTheRipcord({
       g.fillStyle = c.soft; g.font = '13px Inter, sans-serif'; g.textAlign = 'center';
       g.fillText(d.label, cx - 20, top - 8);
     });
+    const r0s = runs.current[0].st;
+    if (canopy && r0s.pulledAt !== null && r0s.t - r0s.pulledAt < tOpen && runs.current[0].landed === null) {
+      g.fillStyle = c.f; g.textAlign = 'left'; g.font = '12px Inter, sans-serif';
+      g.fillText(r0s.t - r0s.pulledAt < DEPLOY_DELAY_S ? 'deploying: bag and lines coming out' : 'line stretch: canopy filling', l0 + 4, bot + 18);
+    }
     if (ff) { g.fillStyle = c.faint; g.textAlign = 'left'; g.font = '12px Inter, sans-serif'; g.fillText('steady under canopy: shown at 8× speed', l0 + 4, bot + 18); }
 
     // ── speed trace: the record of the same run
@@ -185,17 +195,15 @@ export default function PullTheRipcord({
   const r0 = runs.current[0], st = r0.st;
   const W0 = divers[0].mass * G_EARTH, D0 = dragForce(st.v, areaOf(0));
   const pa = pullAlt.current, lv = r0.landed;
-  const check = () => {
-    if (lv === null || pa === null) return task.check(false);
-    const low = lowestSafePull(divers[0], canopy!, h0, v0s[0], limit!);
-    task.check(lv <= limit! && pa <= low + win, { pa, lv });
-  };
-  const open = canopy && st.pulledAt !== null ? Math.min(1, (st.t - st.pulledAt) / inflate) : 0;
+  const check = () => task.check(lv !== null && pa !== null && lv <= limit!, { pa, lv });
+  const since = st.pulledAt !== null ? st.t - st.pulledAt : 0;
+  const stage = since < DEPLOY_DELAY_S ? 'the canopy had not even reached line stretch'
+    : since < tOpen ? `the canopy was still filling, ${(tOpen - since).toFixed(1)} s short of fully open`
+      : 'the canopy was open but had not finished slowing you';
   const miss = phase.current === 'ready' ? 'Jump first.'
     : lv === null ? 'Still in the air. Check once you land.'
       : pa === null ? `You never pulled, and hit the ground at ${lv.toFixed(1)} m/s.`
-        : lv > limit! ? `You pulled at ${pa.toFixed(0)} m and hit the ground at ${lv.toFixed(1)} m/s: ${open < 1 ? `the canopy had been opening for only ${(open * inflate).toFixed(1)} of its ${inflate} s` : 'the canopy was open but had not finished slowing you'}.`
-          : `A soft ${lv.toFixed(1)} m/s, but you pulled at ${pa.toFixed(0)} m and spent ${(st.t - st.pulledAt!).toFixed(0)} s drifting under the canopy. You can fall further first.`;
+        : `You pulled at ${pa.toFixed(0)} m and hit the ground at ${lv.toFixed(1)} m/s. The opening ate all ${pa.toFixed(0)} m, and ${stage}.`;
   const label = phase.current === 'ready' ? 'Jump' : phase.current === 'done' ? 'Jump again' : canopy && st.pulledAt === null ? 'Pull' : canopy ? 'Canopy pulled' : 'Falling…';
 
   return (

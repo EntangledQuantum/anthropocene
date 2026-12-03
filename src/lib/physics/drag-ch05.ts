@@ -16,7 +16,7 @@
  *
  *  Three worlds, all one-dimensional:
  *    · a fall from rest, with the closed form v = v_t tanh(g t / v_t);
- *    · a skydiver who pulls a canopy that takes a few seconds to inflate
+ *    · a skydiver who pulls a canopy that takes seconds to deploy and inflate
  *      (down is positive, altitude h above the ground);
  *    · a flyer in a vertical wind tunnel, where the air moves and the body
  *      hangs still (up is positive).
@@ -58,14 +58,39 @@ export const timeToFraction = (f: number, vt: number, g = G_EARTH): number => (v
 /* ── the skydiver ───────────────────────────────────────────────────────── */
 
 export interface Diver { mass: number; /** belly-down drag area, m² */ cdA: number }
-export interface Canopy { /** fully open drag area, m² */ cdA: number; /** seconds from pull to fully open */ inflate: number }
+/** A ram-air sport canopy does not brake the moment you pull. Real openings
+ *  run in two stages, and these are rough, typical values:
+ *    · deployment — the pilot chute catches air, drags the bag out, and the
+ *      lines unstow to full stretch: about 1.5–2 s, during which the jumper
+ *      is still at very nearly free-fall speed and the drag area barely changes;
+ *    · inflation — the fabric fills and spreads, held back by the slider so
+ *      most of the area arrives late: about 2–3 s.
+ *  Together a real opening eats roughly 200–300 m of height. The values below
+ *  sit at the slow end of deployment and inflation, and the model's opening
+ *  then eats about 200 m (pinned in drag-ch05.test.ts), with a peak braking
+ *  near 4 g, also typical of a real sport opening. */
+export const DEPLOY_DELAY_S = 2;
+export const INFLATE_S = 3;
+/** Added area grows as s³ through the inflation (s from 0 to 1): the slider keeps the canopy small until late. */
+export const INFLATE_POWER = 3;
 
-/** Drag area `since` seconds after the pull (negative: not pulled yet). The
- *  canopy opens slowly at first and fast at the end: area grows as s². */
+export interface Canopy {
+  /** fully open drag area, m² */ cdA: number;
+  /** seconds from pull to line stretch, drag area unchanged (default DEPLOY_DELAY_S) */ delay?: number;
+  /** seconds from line stretch to fully open (default INFLATE_S) */ inflate?: number;
+  /** how late in the inflation the area arrives: added area grows as s^power (default INFLATE_POWER) */ power?: number;
+}
+
+/** Seconds from the pull until the canopy is fully open. */
+export const openingTime = (c: Canopy): number => (c.delay ?? DEPLOY_DELAY_S) + (c.inflate ?? INFLATE_S);
+
+/** Drag area `since` seconds after the pull (negative: not pulled yet). Until
+ *  line stretch nothing changes; then the canopy fills slowly at first and fast
+ *  at the end: added area grows as s^INFLATE_POWER. */
 export function canopyCdA(body: number, canopy: Canopy | null, since: number): number {
   if (!canopy || since < 0) return body;
-  const s = Math.min(1, since / canopy.inflate);
-  return body + (canopy.cdA - body) * s * s;
+  const s = Math.min(1, Math.max(0, since - (canopy.delay ?? DEPLOY_DELAY_S)) / (canopy.inflate ?? INFLATE_S));
+  return body + (canopy.cdA - body) * s ** (canopy.power ?? INFLATE_POWER);
 }
 
 export interface FallState {

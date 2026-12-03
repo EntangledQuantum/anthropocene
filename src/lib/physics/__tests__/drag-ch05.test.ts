@@ -6,12 +6,12 @@
 import { describe, expect, it } from 'vitest';
 import { G_EARTH } from '../dynamics.ts';
 import {
-  RHO_AIR, beltToMatch, canopyCdA, cdAForTerminal, dragForce, dropFromRest, fallAccel, fallStep, jump,
+  DEPLOY_DELAY_S, INFLATE_S, RHO_AIR, beltToMatch, openingTime, canopyCdA, cdAForTerminal, dragForce, dropFromRest, fallAccel, fallStep, jump,
   lowestSafePull, reynolds, speedFromRest, stokesTerminal, terminalSpeed, timeToFraction, tunnelAccel, type FallState,
 } from '../drag-ch05.ts';
 
 const JUMPER = { mass: 80, cdA: 0.43 };
-const CANOPY = { cdA: cdAForTerminal(80, 5), inflate: 5 };
+const CANOPY = { cdA: cdAForTerminal(80, 5) }; // deployment and inflation at the library defaults
 const VJ = terminalSpeed(JUMPER.mass, JUMPER.cdA);
 
 describe('drag and the terminal speed', () => {
@@ -103,9 +103,19 @@ describe('the canopy', () => {
     expect(terminalSpeed(JUMPER.mass, CANOPY.cdA)).toBeCloseTo(5, 9);
   });
 
-  it('the canopy opens slowly: a fifth of the way through, it adds 4% of its area', () => {
-    const a = canopyCdA(JUMPER.cdA, CANOPY, 1);
-    expect((a - JUMPER.cdA) / (CANOPY.cdA - JUMPER.cdA)).toBeCloseTo(0.04, 12);
+  it('the opening follows real sport canopies: about 2 s of deployment, then about 3 s of inflation', () => {
+    expect(DEPLOY_DELAY_S).toBeGreaterThanOrEqual(1.5);
+    expect(DEPLOY_DELAY_S).toBeLessThanOrEqual(2);
+    expect(INFLATE_S).toBeGreaterThanOrEqual(2);
+    expect(INFLATE_S).toBeLessThanOrEqual(3);
+    expect(openingTime(CANOPY)).toBe(5);
+  });
+
+  it('nothing changes until line stretch, and the slider keeps the canopy small until late', () => {
+    expect(canopyCdA(JUMPER.cdA, CANOPY, 1.9)).toBe(JUMPER.cdA);
+    const half = canopyCdA(JUMPER.cdA, CANOPY, DEPLOY_DELAY_S + INFLATE_S / 2);
+    expect((half - JUMPER.cdA) / (CANOPY.cdA - JUMPER.cdA)).toBeCloseTo(1 / 8, 12);
+    expect(canopyCdA(JUMPER.cdA, CANOPY, 5)).toBeCloseTo(CANOPY.cdA, 12);
   });
 
   it('after the pull the acceleration points UP while the velocity still points down', () => {
@@ -115,26 +125,41 @@ describe('the canopy', () => {
     expect(pulled.every((p) => p.v > 0)).toBe(true); // never rises
   });
 
+  it('the slowing peaks near 4 g: drag grows to nearly five times the weight, though nothing else pushes up', () => {
+    const run = jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: 400 });
+    const peakDragOverWeight = 1 + run.peakBraking / G_EARTH;
+    expect(run.peakBraking / G_EARTH).toBeGreaterThan(3.5);
+    expect(run.peakBraking / G_EARTH).toBeLessThan(4);
+    expect(peakDragOverWeight).toBeGreaterThan(4.5);
+    expect(peakDragOverWeight).toBeLessThan(5);
+  });
+
   it('fully open at 55 m/s, drag would be over a hundred times the weight', () => {
     expect(dragForce(VJ, CANOPY.cdA) / (JUMPER.mass * G_EARTH)).toBeGreaterThan(100);
   });
 
-  it('the lowest safe pull from 700 m is about 110 m; lower lands too fast, higher lands at 5 m/s', () => {
+  it('the opening eats about 200 m: from 700 m, any pull at or above that lands under 6 m/s, any below does not', () => {
     const low = lowestSafePull(JUMPER, CANOPY, 700, VJ, 6);
-    expect(low).toBeGreaterThan(100);
-    expect(low).toBeLessThan(115);
-    expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low - 10 }).landingSpeed!).toBeGreaterThan(6);
-    expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low + 1 }).landingSpeed!).toBeLessThanOrEqual(6);
-    expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: 300 }).landingSpeed!).toBeCloseTo(5, 3);
+    expect(low).toBeGreaterThan(195);
+    expect(low).toBeLessThan(210);
+    for (const pull of [low + 1, 300, 500, 690]) {
+      expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: pull }).landingSpeed!).toBeLessThanOrEqual(6);
+    }
+    for (const pull of [low - 10, 150, 60]) {
+      expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: pull }).landingSpeed!).toBeGreaterThan(6);
+    }
+    expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: 500 }).landingSpeed!).toBeCloseTo(5, 3);
   });
 
-  it('from the lowest safe pull, three quarters of the height goes in the first 2 s, while the canopy is small', () => {
+  it('about half of that height goes before the canopy starts to fill, still at free-fall speed', () => {
     const low = lowestSafePull(JUMPER, CANOPY, 700, VJ, 6);
     const run = jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low });
     const tPull = run.trace.find((p) => p.h <= low)!.t;
-    const at2 = run.trace.find((p) => p.t >= tPull + 2)!;
-    expect((low - at2.h) / low).toBeGreaterThan(0.75);
-    expect(canopyCdA(JUMPER.cdA, CANOPY, 2) / CANOPY.cdA).toBeLessThan(0.2);
+    const stretch = run.trace.find((p) => p.t >= tPull + DEPLOY_DELAY_S)!;
+    const share = (low - stretch.h) / low;
+    expect(share).toBeGreaterThan(0.5);
+    expect(share).toBeLessThan(0.6);
+    expect(stretch.v).toBeGreaterThan(54.5);
   });
 
   it('never pulling, the jumper hits the ground at terminal speed', () => {
