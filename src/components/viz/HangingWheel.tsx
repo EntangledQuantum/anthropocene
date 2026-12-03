@@ -77,7 +77,7 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
         r.phi += azimuthStep(r.prev, a); r.prev = a;
         r.lowest = Math.min(r.lowest, elevation(s.current.n));
       }
-      if (canvas.current) draw(view(canvas.current, 28, 22, [0, 0, -0.02], 330), c);
+      if (canvas.current) draw(view(canvas.current, 28, 22, [0.06, 0, -0.06], 400), c);
       if (now - lastShown > 120) {
         lastShown = now;
         setShown({ rev: radToRev(spinOf(HANGING, s.current)), L: mag3(s.current.L), t: r.t, rate: r.t > 0 ? r.phi / r.t : 0, lowest: r.lowest, held: held.current, cranking: cranking.current });
@@ -90,7 +90,7 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
 
   const draw = (v: View, c: Palette) => {
     const st = s.current, hub = scale3(st.n, HANGING.r), pivot: Vec3 = [0, 0, 0];
-    const top: Vec3 = [0, 0, 0.62];
+    const top: Vec3 = [0, 0, 0.42];
     // the hub's level circle: where the axle would sweep if it went round
     poly(v, circle3(pivot, [0, 0, 1], HANGING.r), c.grid, 1.2, undefined, [4, 6]);
     if (period !== undefined) {
@@ -99,7 +99,7 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
       poly(v, circle3(scale3(g, HANGING.r), g, WHEEL.R), c.iris, 1.5, undefined, [5, 7]);
     }
     const rope = () => {
-      line(v, [-0.12, 0, 0.62], [0.12, 0, 0.62], c.rule, 4);
+      line(v, [-0.12, 0, 0.42], [0.12, 0, 0.42], c.rule, 4);
       line(v, top, pivot, c.soft, 2);
       const [px, py] = v.p(pivot);
       v.g.strokeStyle = c.ink; v.g.lineWidth = 2; v.g.beginPath(); v.g.arc(px, py, 6, 0, TWO_PI); v.g.stroke();

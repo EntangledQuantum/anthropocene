@@ -1,0 +1,14 @@
+title: 'Centre of gravity'
+blurb: 'The point through which an object''s whole weight acts. In uniform gravity it is the centre of mass, and the vertical line through it, the plumb line, says whether the object stands.'
+notation: '\vec r_{\text{cg}} = \frac{\sum_i m_i \vec r_i}{\sum_i m_i}\quad(\text{uniform } \vec g)'
+tags:
+  - 'up-ch11'
+misconceptions:
+  - id: 'cg-sits-where-it-looks'
+    name: 'Leaning forward a little is enough to get the weight over your feet.'
+    signal: 'Tries to stand from a chair after a slight lean, and expects to rise.'
+    correction: 'Your legs, the heaviest stretch of you after your trunk, stay behind your heels on the seat. The trunk and head have to swing a long way forward, about 34°, before the mass-weighted average of all of you is over your feet.'
+  - id: 'strong-legs-stand-anyway'
+    name: 'Strong enough legs can lift you straight up out of a chair.'
+    signal: 'Explains a failed stand by weak legs rather than by where the body''s weight is.'
+    correction: 'The moment you leave the seat, your feet are the only base. If the plumb line from your centre of gravity lands behind your heels, your weight and the floor''s push make a couple that sits you back down, however hard the legs push.'

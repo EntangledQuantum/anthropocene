@@ -54,11 +54,12 @@ export const HANGING = rimWheel(WHEEL.m, WHEEL.R, WHEEL.r);
 
 /**
  * The same wheel on a balanced arm: the axle rests on a post at its middle,
- * hub 0.25 m out on one side and a 2 kg counterweight 0.25 m out on the other.
+ * hub 0.2 m out on one side and a 2 kg counterweight 0.2 m out on the other.
+ * You push on the axle's free end, 0.5 m from the post.
  * The two weights twist equally and oppositely, so the net gravity torque is
  * zero (m = 0 here); the counterweight still adds to I1.
  */
-export const ARM = { hub: 0.25, counter: 2, push: 0.45, force: 4, spinRev: 8 } as const;
+export const ARM = { hub: 0.2, counter: 2, push: 0.5, force: 4, spinRev: 8 } as const;
 export const BALANCED: Top = {
   m: 0, r: ARM.hub, I3: WHEEL.m * WHEEL.R ** 2,
   I1: 0.5 * WHEEL.m * WHEEL.R ** 2 + WHEEL.m * ARM.hub ** 2 + ARM.counter * ARM.hub ** 2,

@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, the scene checks itself.
+import Island, { type TrimTheSubProps } from '../viz/TrimTheSub.tsx';
+const props = Astro.props as TrimTheSubProps;
+---
+<Island client:visible {...props} />

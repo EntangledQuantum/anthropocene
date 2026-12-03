@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, the scene checks itself: lean until you can stand up.
+import Island, { type StandFromChairProps } from '../viz/StandFromChair.tsx';
+const props = Astro.props as StandFromChairProps;
+---
+<Island client:visible {...props} />

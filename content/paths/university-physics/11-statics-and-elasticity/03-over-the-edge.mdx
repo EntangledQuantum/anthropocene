@@ -1,0 +1,126 @@
+---
+title: 'Over the edge'
+blurb: 'Read the plumb line from the centre of gravity to say whether a body stands, tips or slides, and use it to stand up from a chair.'
+order: 3
+tier: 'foundation'
+minutes: 10
+teaches:
+  - 'center-of-gravity'
+  - 'tipping-stability'
+requires:
+  - 'static-equilibrium'
+  - 'torque'
+  - 'static-friction'
+  - 'center-of-mass'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+Two 20 kg crates stand on a rubber mat: one tall and narrow, 0.3 m by 1.2 m, and one a
+0.6 m cube. You lift one end of the mat, slowly.
+
+<Predict
+  id="up-ch11-l3-tip-or-slide"
+  question="As the mat tilts, what happens first to each crate?"
+  options={[
+    { key: 'a', misconception: 'tilt-only-friction-decides', label: 'Both slide, at the same angle: they stand on the same rubber', why: 'Right about sliding: the rubber lets either one go at 31°. But the tall crate never gets that far. Its plumb line passes its lower edge at 14°, and over it goes.' },
+    { key: 'b', label: 'The tall crate tips over at about 14°; the cube slides at about 31°', why: "Right. The tall crate's centre of gravity is 0.6 m up and only 0.15 m from its lower edge, so a small tilt carries the plumb line past that edge. The cube would need 45°, and the rubber lets go first." },
+    { key: 'c', misconception: 'narrow-slides-first', label: 'The tall crate slides first: it has less rubber under it', why: 'Grip does not depend on contact area: the same weight on less rubber presses harder on each square centimetre. Both would slip at 31°, and the tall one tips long before that.' },
+    { key: 'd', label: 'Both tip over, the tall one first', why: "The cube's plumb line reaches its edge only at 45°. The rubber lets go at 31°, so the cube slides before it can tip." },
+  ]}
+  correct="b"
+>
+
+<TipOrSlide prompt="Raise the far end of the mat and watch both plumb lines." crates={[{ w: 0.3, h: 1.2, mass: 20, at: 1.35 }, { w: 0.6, h: 0.6, mass: 20, at: 2.1 }]} muS={0.6} muK={0.45} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Balance it on its edge
+
+An empty filing cabinet, 0.5 m deep and 1.3 m tall. Tip it forward onto its front edge:
+somewhere between standing and falling over, it does neither.
+
+<BalanceOnEdge
+  id="up-ch11-l3-balance-cabinet"
+  prompt="Tilt the cabinet and let go at the angle where it balances on its edge."
+  explanation="21°. There the plumb line from the centre of gravity, 0.65 m up and 0.25 m back, passes exactly through the edge, so the weight has no arm and no turning effect. A hair either side and it has one. It is the pencil-on-its-tip kind of balance: real, and it never lasts."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+The point a body's whole weight acts through is its **centre of gravity**; in uniform
+gravity it is the centre of mass. The weight turns the body about its edge by the weight
+times how far the plumb line lands past that edge, so the body tips the moment the line
+crosses. Friction lets go at an angle of its own, and the smaller angle wins.
+
+$$\tan\theta_{\text{tip}} = \frac{\text{CG to edge}}{\text{CG height}} \qquad\qquad \tan\theta_{\text{slip}} = \mu_s$$
+
+<Recall id="up-ch11-l3-recall-tip-or-slide" concept="tipping-stability">
+  <div slot="front">A tall bookcase and a low chest stand on the same floor, and the floor tilts. Which tips, and which slides?</div>
+
+  The bookcase tips: its half-width over its centre-of-gravity height is small, smaller than
+  μs. The chest is wide and low, so its tipping angle is steeper than the slipping angle,
+  and it slides first. The mass decides neither.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Low is not low enough
+
+The tall crate now holds a 40 kg motor that you can slide up or down inside it. The ramp is
+wood, μs = 0.5, and the crate has to slide down it, not tip.
+
+<TipOrSlide
+  id="up-ch11-l3-motor-crate"
+  prompt="Place the motor, then raise the ramp until the crate moves."
+  motor={{ at: 1.4, start: 1.05 }}
+  length={2.4}
+  muS={0.5}
+  muK={0.35}
+  explanation="Anywhere below 0.35 m, the bottom fifth of the crate. There the centre of gravity is under 0.40 m, so its plumb line is still inside the base when the wood lets go at 26.6°. Merely below the middle is not enough: with the motor at 0.45 m the crate still tips, at 22.6°."
+/>
+
+</Step>
+
+<Step>
+
+## Stand up
+
+Sit up straight on a chair with your feet tucked in, and try to stand without leaning.
+Once you leave the seat, your feet are the only base you have.
+
+<StandFromChair
+  id="up-ch11-l3-stand-up"
+  prompt="Lean as far as you think you need, then stand up."
+  explanation="About 34° of lean. Sitting upright, the centre of gravity of all of you is 13 cm behind your heels, held back by your thighs on the seat. Only when your trunk and head swing far enough forward does the plumb line reach your feet, and then your legs lift you straight up. A quick lurch borrows momentum, which is why it feels easier."
+/>
+
+<Recall id="up-ch11-l3-recall-chair" concept="center-of-gravity">
+  <div slot="front">Why can't you stand up from a chair while keeping your back upright?</div>
+
+  The moment you leave the seat, your feet are your only base, and your centre of gravity is
+  still over the chair, about 13 cm behind your heels. Your weight and the floor's push on
+  your feet turn you back down. Lean until the plumb line reaches your feet.
+</Recall>
+
+## What to carry forward
+
+- **A body stands while the plumb line from its centre of gravity lands inside its base.** Tilt it past the edge and it goes.
+- **Tipping races slipping.** $\tan\theta_{\text{tip}}$ is set by shape, $\tan\theta_{\text{slip}} = \mu_s$ by the surfaces, and mass cancels from both.
+- **Low and wide is stable.** Lower the heavy part far enough, or widen the base.
+
+Next: fluids, where force per area gets a new name, pressure, and pushes in every direction at once.
+
+</Step>

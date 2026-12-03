@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, the scene checks itself.
+import Island, { type HammerTheBowlProps } from '../viz/HammerTheBowl.tsx';
+const props = Astro.props as HammerTheBowlProps;
+---
+<Island client:visible {...props} />

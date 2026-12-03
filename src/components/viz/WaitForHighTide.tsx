@@ -50,7 +50,8 @@ export default function WaitForHighTide({ id, prompt, tolerance = 0.6, explanati
       const deg = (x: number) => (-x * 180) / Math.PI; // SVG turns clockwise
       const cx = s.sx(0), cy = s.sy(0);
       spin.current?.setAttribute('transform', `rotate(${deg(cityAngle(h * HOUR))} ${cx} ${cy})`);
-      moon.current?.setAttribute('transform', `rotate(${deg(moonAngle(h * HOUR))} ${cx} ${cy})`);
+      const m = moonAngle(h * HOUR); // move the Moon without turning its label
+      moon.current?.setAttribute('transform', `translate(${s.sx(R_MOON * Math.cos(m)) - s.sx(R_MOON)},${s.sy(R_MOON * Math.sin(m)) - cy})`);
       sea.current?.setAttribute('transform', `rotate(${deg(moonAngle(h * HOUR))} ${cx} ${cy})`);
     }
     if (g && trace.current) {

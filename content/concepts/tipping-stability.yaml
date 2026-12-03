@@ -1,0 +1,18 @@
+title: 'Tipping: the plumb line and the edge'
+blurb: 'An object on a base stands while the plumb line from its centre of gravity lands inside the base. Tilted, it tips when that line passes an edge, at tan θ = (CG to edge) / (CG height), and that angle races the slipping angle tan θ = μs.'
+notation: '\tan\theta_{\text{tip}} = \frac{d_{\text{edge}}}{h_{\text{cg}}}, \qquad \tan\theta_{\text{slip}} = \mu_s'
+tags:
+  - 'up-ch11'
+misconceptions:
+  - id: 'narrow-slides-first'
+    name: 'A narrow object has less contact, so it slides off a tilt first.'
+    signal: 'Predicts the tall, narrow crate on a tilting mat slides before the wide one.'
+    correction: 'Grip does not depend on contact area, so both would start to slip at the same angle. The narrow crate never gets there: its plumb line passes its lower edge at a much smaller tilt, and it tips.'
+  - id: 'tilt-only-friction-decides'
+    name: 'On a tilted floor, friction alone decides when something moves.'
+    signal: 'Gives the same angle for every object on the same surface, whatever its shape.'
+    correction: 'Friction decides when it slides. Shape decides when it tips. Whichever angle is smaller wins: tall things on grippy floors tip, squat things on slippery floors slide.'
+  - id: 'low-enough-is-anywhere-low'
+    name: 'Putting the heavy part in the lower half is enough to stop a tall crate tipping.'
+    signal: 'Moves the load just below halfway and expects the crate to slide rather than tip.'
+    correction: 'The centre of gravity must drop below (half-width) / μs. For a narrow crate that is very low: the load has to sit near the floor, not merely below the middle.'

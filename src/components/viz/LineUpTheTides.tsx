@@ -24,7 +24,7 @@ export interface LineUpTheTidesProps {
 }
 
 const SUN_AT = Math.PI; // the Sun's direction: off to the left
-const ORBIT = 2.3; // stage radius of the Moon's orbit, not to scale
+const ORBIT = 1.8; // stage radius of the Moon's orbit, not to scale
 const SEA = 0.2 / (equilibriumTide(MOON, 0) + equilibriumTide(SUN, 0)); // stage units per metre
 const DEG = 180 / Math.PI;
 
@@ -69,14 +69,14 @@ export default function LineUpTheTides({ id, prompt, start = 25, tolerance = 12,
         </div>
         {id && <CheckBar verdict={task.verdict} done={live && task.done} onCheck={() => task.check(hit, { psi })} miss={miss} hit={explanation} />}
       </div>}>
-      <Stage x={[-3.2, 3.2]} y={[-1.75, 1.75]} height={340} equal
+      <Stage x={[-3.2, 3.2]} y={[-2.1, 2.1]} height={390} equal
         label={`Earth from above the pole, Sun to the left. The Moon is ${psi} degrees from the Sun's direction; the tide range is ${range.toFixed(2)} metres.`}>
         {(s) => {
           const r = s.len(0.24), mx = s.sx(m[0]), my = s.sy(m[1]);
           return <>
-            <circle cx={s.sx(-3.55)} cy={s.sy(0)} r={s.len(0.75)} fill="var(--color-warn)" fillOpacity={0.25} stroke="var(--color-warn)" strokeWidth={1.5} />
-            <text x={s.sx(-3.3)} y={s.sy(-1.0)} fontSize={13} fill={C.soft}>Sun</text>
-            <text x={s.sx(-3.3)} y={s.sy(-1.0) + 16} fontSize={12} fill={C.faint}>23,500 Earth radii away</text>
+            <circle cx={s.sx(-3.9)} cy={s.sy(0)} r={s.len(0.8)} fill="var(--color-warn)" fillOpacity={0.25} stroke="var(--color-warn)" strokeWidth={1.5} />
+            <text x={s.sx(-3.45)} y={s.sy(-1.6)} fontSize={13} fill={C.soft}>Sun</text>
+            <text x={s.sx(-3.45)} y={s.sy(-1.6) + 16} fontSize={12} fill={C.faint}>23,500 Earth radii away</text>
             <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(ORBIT)} fill="none" stroke={C.grid} strokeDasharray="3 6" />
             <path d={shape(s, (th) => combinedTide(th, phi, SUN_AT))} fill="var(--color-ink-ghost)" fillOpacity={0.35} stroke={C.soft} strokeWidth={1.5} />
             <path d={shape(s, (th) => equilibriumTide(MOON, th - phi))} fill="none" stroke={C.faint} strokeWidth={1.2} strokeDasharray="5 4" />

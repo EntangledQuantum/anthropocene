@@ -57,8 +57,7 @@ export default function TideProbe({ id, prompt, start = 35, tolerance = 10, expl
   const { up, along } = tidalUpAlong(MOON, theta);
   const leftover = Math.hypot(up, along);
   const a: Vec = [up * Math.cos(theta) - along * Math.sin(theta), up * Math.sin(theta) + along * Math.cos(theta)];
-  const deg = Math.round(Math.abs(((theta * DEG + 540) % 360) - 180));
-  const fromMoon = 180 - deg; // 0 under the Moon, 180 on the far side
+  const fromMoon = Math.round(Math.abs(((theta * DEG + 540) % 360) - 180)); // 0 under the Moon, 180 on the far side
   const hit = Math.abs(Math.cos(theta)) <= Math.sin((tolerance * Math.PI) / 180);
   const dir = direction(up, along, theta);
   const miss = `${fromMoon}° round from the Moon, the leftover is ${(leftover * MICRO).toFixed(2)} µm/s², ${dir}.`;

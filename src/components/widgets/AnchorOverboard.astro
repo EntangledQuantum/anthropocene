@@ -1,0 +1,6 @@
+---
+// Ungraded picture: the payoff of the opening bet.
+import Island, { type AnchorOverboardProps } from '../viz/AnchorOverboard.tsx';
+const props = Astro.props as AnchorOverboardProps;
+---
+<Island client:visible {...props} />

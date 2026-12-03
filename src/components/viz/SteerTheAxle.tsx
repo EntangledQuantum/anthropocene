@@ -29,12 +29,12 @@ export interface SteerTheAxleProps {
   explanation?: string;
 }
 
-const PHI0 = (-20 * Math.PI) / 180;   // the free end points right and toward you
+const PHI0 = (-12 * Math.PI) / 180;   // the free end points right and toward you
 const N0 = axle(PHI0);
 const RING = 0.1;                     // radius of the aiming ring round the axle end, m
 const DT = 1 / 1500;
-const KL = 0.05;                      // metres of arrow per kg·m²/s (τ drawn as what it adds in 1 s)
-const AZ = 28, EL = 22, CENTRE: Vec3 = [0.12, -0.05, -0.1], SCALE = 340;
+const KL = 0.03;                      // metres of arrow per kg·m²/s (τ drawn as what it adds in 1 s)
+const AZ = 28, EL = 30, CENTRE: Vec3 = [0.1, 0, -0.08], SCALE = 360;
 const deg = (r: number) => (r * 180) / Math.PI;
 
 export default function SteerTheAxle({ id, prompt, rise = 20, tolerance = 4, explanation }: SteerTheAxleProps) {
@@ -79,19 +79,21 @@ export default function SteerTheAxle({ id, prompt, rise = 20, tolerance = 4, exp
   const draw = (v: View, c: Palette) => {
     const st = s.current, n = st.n, hub = scale3(n, ARM.hub), end = scale3(n, ARM.push), pivot: Vec3 = [0, 0, 0];
     // where the free end would be if the axle stayed level
-    poly(v, circle3(pivot, [0, 0, 1], ARM.push), c.grid, 1.2, undefined, [4, 6]);
+    poly(v, circle3(pivot, [0, 0, 1], ARM.push), c.rule, 1.4, undefined, [4, 6]);
+    const [lx, ly] = v.p(scale3(axle(PHI0 - 0.6), ARM.push));
+    text(v, lx + 8, ly + 16, 'level', c.faint, 'left', 12);
     // the mark
     const mark = scale3(target, ARM.push), [mx, my] = v.p(mark);
     line(v, pivot, mark, c.iris, 1.5, [5, 7]);
     v.g.strokeStyle = c.iris; v.g.lineWidth = 3; v.g.beginPath(); v.g.arc(mx, my, 12, 0, TWO_PI); v.g.stroke();
-    text(v, mx + 18, my - 8, `${rise}° up`, c.iris, 'left', 13);
+    text(v, mx, my - 20, `${rise}° up`, c.iris, 'center', 13);
     // post and base
     line(v, [0, 0, -0.55], [0, 0, -0.02], c.soft, 6);
     poly(v, circle3([0, 0, -0.55], [0, 0, 1], 0.12), c.rule, 2);
     // the path the free end has taken
     if (trail.current.length > 1) poly(v, trail.current, c.faint, 1.5);
     // axle, counterweight, wheel
-    line(v, scale3(n, -0.33), end, c.ink, 4);
+    line(v, scale3(n, -0.3), end, c.ink, 4);
     const [cx, cy] = v.p(scale3(n, -ARM.hub));
     v.g.fillStyle = c.surf; v.g.strokeStyle = c.soft; v.g.lineWidth = 2;
     v.g.beginPath(); v.g.rect(cx - 13, cy - 13, 26, 26); v.g.fill(); v.g.stroke();
