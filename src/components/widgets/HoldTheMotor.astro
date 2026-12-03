@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, hold the motor, let go, check the coasting rate.
+import Island, { type HoldTheMotorProps } from '../viz/HoldTheMotor.tsx';
+const props = Astro.props as HoldTheMotorProps;
+---
+<Island client:visible {...props} />
