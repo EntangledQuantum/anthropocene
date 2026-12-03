@@ -60,7 +60,7 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
       const a = st[i], b = st[i + 1] ?? a;
       const f = b.t > a.t ? (t - a.t) / (b.t - a.t) : 1;
       const x = a.x + f * (b.x - a.x), vv = a.v + f * (b.v - a.v);
-      if (marks.current && stage.current) marks.current.setAttribute('transform', `translate(${-stage.current.len((x % 3) * Math.cos(Math.atan(grade)))},0)`);
+      if (marks.current && stage.current) marks.current.setAttribute('transform', `translate(${-stage.current.len(x % 3)},0)`);
       if (reveal.current && trace.current) reveal.current.setAttribute('width', String(Math.max(0, trace.current.sx(t) - trace.current.sx(0))));
       if (t >= end.t) { setV(end.v); setPhase('done'); return; }
       if (now - lastShown > 120) { lastShown = now; setV(vv); }
@@ -68,7 +68,7 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [phase, run, grade]);
+  }, [phase, run]);
 
   const tilt = (p: Vec) => {
     const g = Math.max(0, Math.min(MAX_GRADE, Math.round((p[1] / ROAD) * 100) / 100));

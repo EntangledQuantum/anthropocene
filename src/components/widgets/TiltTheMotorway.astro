@@ -1,0 +1,6 @@
+---
+// @graded — when given `id`, the scene checks itself.
+import Island, { type TiltTheMotorwayProps } from '../viz/TiltTheMotorway.tsx';
+const props = Astro.props as TiltTheMotorwayProps;
+---
+<Island client:visible {...props} />

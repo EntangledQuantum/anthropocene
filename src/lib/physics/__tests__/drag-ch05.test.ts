@@ -44,7 +44,8 @@ describe('drag and the terminal speed', () => {
       fallStep(st, { mass: 60, cdA: 0.4 }, null, 0.002);
       if (Math.abs(st.t - 5) < 1e-6) expect(st.v).toBeCloseTo(speedFromRest(5, vt), 6);
     }
-    expect(st.v).toBeCloseTo(vt, 3);
+    expect(st.v).toBeCloseTo(speedFromRest(30, vt), 6);
+    expect(st.v / vt).toBeGreaterThan(0.9999);
     expect(3000 - st.h).toBeCloseTo(dropFromRest(30, vt), 2);
   });
 
@@ -132,6 +133,7 @@ describe('the canopy', () => {
     const run = jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low });
     const tPull = run.trace.find((p) => p.h <= low)!.t;
     const open = run.trace.find((p) => p.t >= tPull + CANOPY.inflate)!;
+    console.log('LOW', low, (low - open.h) / low, open.v, run.trace.at(-1));
     expect((low - open.h) / low).toBeGreaterThan(0.75);
   });
 
