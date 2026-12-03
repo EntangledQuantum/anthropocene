@@ -24,10 +24,24 @@ the known out-of-scope `src/lib/numerics/sph.ts(298)`.
   Wien's law), which closed the last gap.
 
 **In progress (2026-10-02): third lessons.** One agent per chapter adds `03-<slug>.mdx`
-following [`THIRD-LESSON-BRIEF.md`](THIRD-LESSON-BRIEF.md). Chapters 1–16 launched; 17–44
+following [`THIRD-LESSON-BRIEF.md`](THIRD-LESSON-BRIEF.md). Chapters 1–16 planned; 17–44
 not yet. A chapter is done when `03-*.mdx` exists, its preview has been reviewed and a
 `university-physics chNN lesson 3: …` commit exists (`git log --oneline | grep "lesson 3"`).
 Any `03-*.mdx` without that commit is unreviewed agent work: run the review recipe on it.
+
+The first launch (chapters 1–16) was killed by a usage limit and the container was then
+replaced, so all of it was lost. **Lesson: keep a checkpoint loop running** (commit and push
+`wip:` every 10 minutes) whenever agents are writing. Relaunched 2026-12-03: chapters 1–7 and 16.
+Ideas for the next ones (the agent may pick better, and must if the idea is already taught):
+- 08 the centre of mass carries on after an explosion; walking on a floating raft
+- 09 rolling race down a ramp (hoop, disc, ball, sliding block)
+- 10 gyroscope precession, τ = dL/dt
+- 11 tilt until it tips: CG over the base; tip versus slide
+- 12 buoyancy: load the boat to the waterline; the anchor dropped into the pond
+- 13 Kepler's third law; the orbit that hangs over one city
+- 14 damping: the shock absorber that stops the bounce fastest
+- 15 standing waves: shake the rope until it stands still in places
+- 16 (done idea) decibels and the inverse square: ten mowers make ten decibels
 
 **What is worth doing next, if anyone continues** (none of it is broken):
 1. A human read-through of the later chapters (30–44). Their agents drove every graded
