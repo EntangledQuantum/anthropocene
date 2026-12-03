@@ -32,7 +32,7 @@ Any `03-*.mdx` without that commit is unreviewed agent work: run the review reci
 The first launch (chapters 1–16) was killed by a usage limit and the container was then
 replaced, so all of it was lost. **Lesson: keep a checkpoint loop running** (commit and push
 `wip:` every 10 minutes) whenever agents are writing. Relaunched 2026-12-03: chapters 1–7 and 16.
-**Third lessons committed:** 4, 16.
+**Third lessons committed:** 1, 4, 16.
 Ideas for the next ones (the agent may pick better, and must if the idea is already taught):
 - 08 the centre of mass carries on after an explosion; walking on a floating raft
 - 09 rolling race down a ramp (hoop, disc, ball, sliding block)
