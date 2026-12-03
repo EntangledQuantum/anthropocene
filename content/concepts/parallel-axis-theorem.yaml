@@ -1,0 +1,18 @@
+title: 'Parallel-axis theorem'
+blurb: 'A body has a moment of inertia for every axis, smallest through its centre of mass. Move the axis a distance d and you add M d²: the cost of carrying the centre of mass round a circle of radius d.'
+notation: 'I_{\text{pin}} = I_{\text{cm}} + M d^2'
+tags:
+  - 'up-ch09'
+misconceptions:
+  - id: 'inertia-ignores-axis'
+    name: 'A body has one moment of inertia, set by its mass and shape.'
+    signal: 'Expects a stick to cost the same to spin whether it is pinned at its middle or at its end.'
+    correction: 'I is Σ m r², and every r is measured from the axis. Move the axis and every distance changes. The same stick costs four times as much to spin about its end as about its middle.'
+  - id: 'axis-shift-linear'
+    name: 'Moving the axis twice as far costs twice as much.'
+    signal: 'Predicts that pinning a stick at its end, where the far tip swings twice as far out, doubles the energy of the spin.'
+    correction: 'The extra is ½ M (ωd)², the centre of mass carried round at speed ωd. Speed grows with d and energy with speed squared, so the extra grows as d². From the middle to the end of a stick, it is three times the original, for four times in all.'
+  - id: 'axis-shift-from-any-axis'
+    name: 'You can shift from any known axis by adding M d².'
+    signal: 'Adds M L² to a stick''s I about one end to get its I about the other end.'
+    correction: 'The theorem starts from the centre of mass, where the cross term Σ m (r − r_cm) vanishes. From any other axis it does not. Go back to the centre of mass first, then out to the new axis.'

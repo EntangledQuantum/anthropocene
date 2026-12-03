@@ -131,7 +131,6 @@ export default function WaitForHighTide({ id, prompt, tolerance = 0.6, explanati
               {[0, 45, 90, 135].map((d) => <line key={d} x1={cx - R * Math.cos(d * Math.PI / 180)} y1={cy - R * Math.sin(d * Math.PI / 180)}
                 x2={cx + R * Math.cos(d * Math.PI / 180)} y2={cy + R * Math.sin(d * Math.PI / 180)} stroke={C.grid} />)}
               <circle cx={cx + R * 1.06} cy={cy} r={7} fill={C.position} />
-              <text x={cx + R * 1.06 - 12} y={cy + 5} textAnchor="end" fontSize={13} fill={C.position}>city</text>
             </g>
             <circle cx={cx} cy={cy} r={5} fill={C.soft} />
             <circle cx={cx} cy={cy} r={s.len(R_MOON)} fill="none" stroke={C.grid} strokeDasharray="3 6" />
@@ -150,7 +149,7 @@ export default function WaitForHighTide({ id, prompt, tolerance = 0.6, explanati
         {(s) => { gauge.current = s; return <polyline ref={trace} points="" fill="none" stroke={C.position} strokeWidth={2.2} />; }}
       </Stage>
       <p className="hud-label" style={{ margin: '6px 0 0' }}>
-        grey: the sea, heights exaggerated · the bulges stay lined up with the Moon while the Earth turns inside them · below: the city's tide gauge
+        iris dot: the city · grey: the sea, heights exaggerated · the bulges stay lined up with the Moon while the Earth turns inside them · below: the city's tide gauge
       </p>
     </SceneCard>
   );

@@ -1,0 +1,6 @@
+---
+// @graded — drag the Moon to where the tides are weakest.
+import Island, { type LineUpTheTidesProps } from '../viz/LineUpTheTides.tsx';
+const props = Astro.props as LineUpTheTidesProps;
+---
+<Island client:visible {...props} />

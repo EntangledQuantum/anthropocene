@@ -1,0 +1,140 @@
+---
+title: 'Move the pin'
+blurb: 'Find the one pin a hammer spins about most cheaply, spin a flywheel up on a pin through its rim, and say why moving the axis a distance d adds M d².'
+order: 3
+tier: 'core'
+minutes: 10
+teaches:
+  - 'parallel-axis-theorem'
+requires:
+  - 'moment-of-inertia'
+  - 'rotational-kinetic-energy'
+  - 'rolling-without-slipping'
+  - 'angular-velocity'
+  - 'center-of-mass'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A hammer lies on frictionless ice with a pin through it. A motor will spin it about the
+pin at two turns a second, and you pay for that spin in joules.
+
+<MoveThePin
+  id="up-ch09-l3-easy-pin"
+  prompt="Put the pin where the spin costs least, spin it, then check."
+  body="hammer"
+  pin={0.08}
+  explanation="At the balance point, 28 cm from the butt and 3.5 cm short of the head: 0.31 J. Through the head it costs 0.37 J, because the balance point still rides a small circle round the pin. Every pin pays the same 0.31 J to turn the hammer about its balance point, plus whatever it costs to carry that point round."
+/>
+
+</Step>
+
+<Step>
+
+## Same stick, other end
+
+A 300 g metre stick lies on the ice, pinned through its middle. One turn a second costs
+0.49 J.
+
+<Predict
+  id="up-ch09-l3-stick-end"
+  question="Move the pin to one end. What does the same spin cost now?"
+  options={[
+    { key: 'same', misconception: 'inertia-ignores-axis', label: '0.49 J: same stick, same mass', why: 'Same mass, but not the same distances. Every piece is now measured from the end, and on average they sit much farther out. Drag the pin to the end and spin it.' },
+    { key: 'less', label: 'Less: the half near the pin hardly moves', why: 'That half moves slowly, but the far half now swings out to a full metre, and a piece moves faster the farther out it sits. The far tip does 6.3 m/s, twice what either tip did before.' },
+    { key: 'twice', misconception: 'axis-shift-linear', label: '0.99 J: the far tip now reaches twice as far', why: 'It does reach twice as far. But the turn about the middle still costs 0.49 J, and on top of it the middle now rides a 50 cm circle at 3.1 m/s. Energy grows as speed squared.' },
+    { key: 'four', label: '1.97 J: four times as much', why: 'Yes. 0.49 J still turns the stick about its middle. The other 1.48 J carries the middle round a circle of radius 50 cm at 3.1 m/s: ½ × 0.3 kg × (3.1 m/s)².' },
+  ]}
+  correct="four"
+>
+
+<MoveThePin body="stick" pin={0.5} prompt="Spin it about the middle, stop, then pin it at an end and spin again." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Name it
+
+Pinned anywhere, a body does two things at once: it turns about its own balance point, and
+that point rides a circle of radius $d$ round the pin at speed $\omega d$. The two costs
+simply add:
+
+$$\tfrac12 I_{\text{pin}}\,\omega^2 = \tfrac12 I_{\text{cm}}\,\omega^2 + \tfrac12 M(\omega d)^2
+\quad\Longrightarrow\quad I_{\text{pin}} = I_{\text{cm}} + M d^2$$
+
+This is the **parallel-axis theorem**. The balance point is the centre of mass, and since
+$Md^2$ is never negative, the cheapest axis always runs through it.
+
+<Recall id="up-ch09-l3-recall-shift" concept="parallel-axis-theorem">
+  <div slot="front">A metre stick's moment of inertia about its middle is $\tfrac1{12}ML^2$. What is it about one end, and why?</div>
+
+  $\tfrac1{12}ML^2 + M(\tfrac L2)^2 = \tfrac13 ML^2$, four times as much. Spun about its end,
+  the stick still turns about its middle, and its middle also rides a circle of radius
+  $L/2$.
+</Recall>
+
+</Step>
+
+<Step>
+
+## A pin through the rim
+
+Pinned through its centre, this 2 kg flywheel turns at 60 rpm on 0.44 J. Now the pin goes
+through a hole at its rim, and a 0.5 W motor runs for as long as you hold it.
+
+<HoldTheMotor
+  id="up-ch09-l3-rim-pin"
+  prompt="Hold the motor until the flywheel will turn at 60 rpm, let go, then check."
+  offset={0.15}
+  targetRpm={60}
+  explanation="1.33 J, three times the centre pin's 0.44 J: about 2.7 s of motor. The wheel still turns about its own centre for 0.44 J, and that centre now rides a 15 cm circle at 0.94 m/s, which costs ½ × 2 kg × (0.94 m/s)² = 0.89 J more. About the rim, I = ½MR² + MR² = 3/2 MR²."
+/>
+
+</Step>
+
+<Step>
+
+## Start from the balance point
+
+The shortcut is tempting from any axis you happen to know. It works only from the centre
+of mass, the one axis about which the body turns without being carried.
+
+<Classify
+  id="up-ch09-l3-which-shift"
+  prompt="Which of these shortcuts gives the right moment of inertia?"
+  buckets={[
+    { key: 'right', label: 'Gives the right I', accent: 'ok' },
+    { key: 'wrong', label: 'Gives a wrong I', accent: 'magenta' },
+  ]}
+  items={[
+    { key: 'stick-mid-end', label: 'Metre stick: I about its middle, plus M × (0.5 m)², for I about one end', bucket: 'right', why: 'From the balance point out to the end: one twelfth plus one quarter makes a third of ML², the 1.97 J you measured.' },
+    { key: 'stick-end-end', label: 'Metre stick: I about one end, plus M × (1 m)², for I about the other end', bucket: 'wrong', why: 'The two ends are mirror images, so they have the same I, a third of ML². Adding ML² makes it four times too big. The starting axis was not the balance point.' },
+    { key: 'wheel-contact', label: 'Rolling disc: I about its centre, plus MR², for I about the point touching the road', bucket: 'right', why: 'The centre is the balance point, and the contact point is a pin through the rim: 3/2 MR², just like the flywheel.' },
+    { key: 'hammer-head-butt', label: 'Hammer: I with the pin through the head, plus M × (32 cm)², for I about the butt', bucket: 'wrong', why: 'The head is not the balance point. The sum comes out 26% too large, because a step that starts off the centre of mass picks up a cross term the balance point would have cancelled.' },
+    { key: 'hammer-cm-butt', label: 'Hammer: I about its balance point, plus M × (28 cm)², for I about the butt', bucket: 'right', why: 'Starting from the balance point, the sum is exact: 3.90 J at two turns a second, the dearest pin on the hammer.' },
+  ]}
+  explanation="Every shift goes through the centre of mass. To move between two other axes, step back to the centre of mass first (subtract M d₁²), then out to the new axis (add M d₂²)."
+/>
+
+<Recall id="up-ch09-l3-recall-rolling" concept="parallel-axis-theorem">
+  <div slot="front">A disc rolls without slipping. About which point is all of its motion pure spin, and what is its moment of inertia about that point?</div>
+
+  The contact point, which is momentarily at rest: the wheel pivots about it, as the pebble
+  showed. $I = \tfrac12 MR^2 + MR^2 = \tfrac32 MR^2$, and $\tfrac12 I\omega^2$ splits back into
+  $\tfrac12 Mv^2 + \tfrac12 I_{\text{cm}}\omega^2$, the two lockers of the ramp race.
+</Recall>
+
+## What to carry forward
+
+- **A body has a moment of inertia for every axis.** The smallest runs through its centre of mass.
+- **Moving the axis a distance $d$ adds $Md^2$**: the cost of carrying the centre of mass round a circle at $\omega d$. Shift only from the centre of mass.
+- The picture: a hammer turning about its balance point, then about its butt, with the balance point swinging a wide dashed circle.
+
+Next: where you push on a door decides how hard it turns.
+
+</Step>

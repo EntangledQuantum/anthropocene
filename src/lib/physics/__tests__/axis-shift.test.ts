@@ -106,6 +106,11 @@ describe('step 2: a metre stick moved from its middle to its end', () => {
     expect(end.carry).toBeCloseTo(0.5 * STICK.M * Math.PI ** 2, 12);
     expect(end.carry).toBeCloseTo(1.48, 2);
   });
+
+  it('pinned at an end, the far tip does 6.3 m/s, twice what either tip did about the middle', () => {
+    expect(omegaStick * STICK.L).toBeCloseTo(6.28, 2);
+    expect((omegaStick * STICK.L) / (omegaStick * STICK.L / 2)).toBe(2);
+  });
 });
 
 describe('step 4: the flywheel on a rim pin, spun by a 0.5 W motor', () => {
@@ -183,7 +188,7 @@ describe('step 6: the shift only starts from the centre of mass', () => {
     const cm = centreOfMass(hammer), M = totalMass(hammer);
     const Ibutt = inertiaAbout(hammer, [0, 0]);
     const fromHead = inertiaAbout(hammer, [hammerHeadCentre, 0]) + M * hammerHeadCentre ** 2;
-    expect(Math.abs(fromHead - Ibutt) / Ibutt).toBeGreaterThan(0.2);
+    expect(fromHead / Ibutt).toBeCloseTo(1.26, 2);
     expect(inertiaAbout(hammer, cm) + M * cm[0] ** 2).toBeCloseTo(Ibutt, 12);
   });
 });

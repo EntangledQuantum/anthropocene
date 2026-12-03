@@ -1,0 +1,6 @@
+---
+// @graded — drag a probe round the coast to where the sea is pulled straight down.
+import Island, { type TideProbeProps } from '../viz/TideProbe.tsx';
+const props = Astro.props as TideProbeProps;
+---
+<Island client:visible {...props} />

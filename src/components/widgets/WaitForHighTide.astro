@@ -1,0 +1,6 @@
+---
+// @graded — run the clock and stop it at the city's next high tide.
+import Island, { type WaitForHighTideProps } from '../viz/WaitForHighTide.tsx';
+const props = Astro.props as WaitForHighTideProps;
+---
+<Island client:visible {...props} />
