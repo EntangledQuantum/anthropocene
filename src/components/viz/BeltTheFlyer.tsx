@@ -72,7 +72,7 @@ export default function BeltTheFlyer({
         <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}>
           <Meter label="Fan, fixed" value={air.toFixed(1)} unit="m/s" color={C.velocity} />
           <Meter label={`${light.label}: drag, against weight`} value={`${D.toFixed(0)} / ${W.toFixed(0)}`} unit="N" color={C.force} />
-          <Meter label={`${light.label} moves`} value={Math.abs(drift) < 0.05 ? 'still' : `${Math.abs(drift).toFixed(1)} ${drift > 0 ? 'up' : 'down'}`} unit={Math.abs(drift) < 0.05 ? '' : 'm/s'} color={C.position} />
+          <Meter label={`${light.label} moves`} value={Math.abs(drift) < 0.05 ? 'still' : Math.abs(drift).toFixed(1)} unit={Math.abs(drift) < 0.05 ? '' : `m/s ${drift > 0 ? 'up' : 'down'}`} color={C.position} />
           <button type="button" className="anth-btn" style={{ marginLeft: 'auto' }} onClick={restart}>Back to the middle</button>
         </div>
         {id && <CheckBar verdict={task.verdict} done={task.done} onCheck={() => task.check(hitNow, { b })} miss={miss} hit={explanation} />}

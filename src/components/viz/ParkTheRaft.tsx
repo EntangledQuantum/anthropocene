@@ -132,7 +132,7 @@ export default function ParkTheRaft({
             <g ref={push} style={{ display: 'none' }}>
               <Arrow s={s} from={[0, 0.08]} to={[1.6, 0.08]} color={C.force} label="dock pushes" labelSide={-1} />
             </g>
-            {!shown.walking && <Handle s={s} at={[shown.gapNow + length / 2, 0.08]} step={0.1} label="Raft: drag to park it"
+            {!shown.walking && <Handle s={s} at={[(shown.walked ? shown.gapNow : gap) + length / 2, 0.08]} step={0.1} label="Raft: drag to park it"
               onChange={(p: Vec) => { reset(); setGap(Math.round(Math.min(6, Math.max(0, p[0] - length / 2)) * 10) / 10); task.touch(); }} />}
           </>;
         }}

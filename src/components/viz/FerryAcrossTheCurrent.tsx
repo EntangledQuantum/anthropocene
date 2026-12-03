@@ -184,7 +184,7 @@ export default function FerryAcrossTheCurrent({
               <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} dash="6 4" />
               <Arrow s={s} from={tip} to={w} color={C.soft} />
               <Arrow s={s} from={[0, 0]} to={g} color={C.velocity} width={4} />
-              {tag([tip[0] / 2, tip[1] / 2], tip[0] < -1 ? -10 : 10, 0, tip[0] < -1 ? 'end' : 'start', C.velocity, `through water ${boat} m/s`)}
+              {tag([tip[0] / 2, tip[1] / 2], -10, 0, 'end', C.velocity, `through water ${boat} m/s`)}
               {tag([(tip[0] + w[0]) / 2, tip[1]], 0, -10, 'middle', C.soft, `+ water ${current} m/s`)}
               {tag([g[0] / 2, g[1] / 2], 12, 14, 'start', C.velocity, `= over ground ${run.groundSpeed.toFixed(1)} m/s`)}
             </g>;
