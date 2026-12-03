@@ -162,7 +162,7 @@ export default function PullTheRipcord({
     const r0s = runs.current[0].st;
     if (canopy && r0s.pulledAt !== null && r0s.t - r0s.pulledAt < tOpen && runs.current[0].landed === null) {
       g.fillStyle = c.f; g.textAlign = 'left'; g.font = '12px Inter, sans-serif';
-      g.fillText(r0s.t - r0s.pulledAt < DEPLOY_DELAY_S ? 'deploying: bag and lines coming out' : 'line stretch: canopy filling', l0 + 4, bot + 18);
+      g.fillText(r0s.t - r0s.pulledAt < DEPLOY_DELAY_S ? 'deploying: bag and lines' : 'canopy filling', l0 + 4, bot + 18);
     }
     if (ff) { g.fillStyle = c.faint; g.textAlign = 'left'; g.font = '12px Inter, sans-serif'; g.fillText('steady under canopy: shown at 8× speed', l0 + 4, bot + 18); }
 
