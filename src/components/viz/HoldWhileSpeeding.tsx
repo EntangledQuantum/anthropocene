@@ -83,12 +83,19 @@ export default function HoldWhileSpeeding({ id, prompt, pass = 0.8, explanation 
       text(g, label, left, ry - 9, c.faint, 'left', 12);
       g.strokeStyle = c.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(left, ry); g.lineTo(right, ry); g.stroke();
     }
-    g.fillStyle = c.ink;
-    for (let i = 1; i < s.samples.length; i++) if (s.samples[i - 1].held) g.fillRect(tx(s.samples[i - 1].t), H - 52, tx(s.samples[i].t) - tx(s.samples[i - 1].t) + 0.5, 10);
-    if (s.phase === 'done') {
-      g.fillStyle = c.ok;
-      for (let t = 0; t < DURATION; t += 0.02) if (speedingAt(t + 0.01)) g.fillRect(tx(t), H - 22, tx(t + 0.02) - tx(t) + 0.5, 10);
-    }
+    // merged runs, so each held stretch is one solid bar
+    const bars = (on: (i: number) => boolean, at: (i: number) => number, n: number, yTop: number, col: string) => {
+      g.fillStyle = col;
+      let from = -1;
+      for (let i = 0; i <= n; i++) {
+        const lit = i < n && on(i);
+        if (lit && from < 0) from = i;
+        if (!lit && from >= 0) { g.fillRect(tx(at(from)), yTop, tx(at(i)) - tx(at(from)), 10); from = -1; }
+      }
+    };
+    const smp = s.samples;
+    bars((i) => smp[i].held, (i) => smp[Math.min(i, smp.length - 1)].t, smp.length - 1, H - 52, c.ink);
+    if (s.phase === 'done') bars((i) => speedingAt(i * 0.02 + 0.01), (i) => i * 0.02, Math.round(DURATION / 0.02), H - 22, c.ok);
   };
 
   const start = () => {

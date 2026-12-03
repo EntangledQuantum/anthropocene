@@ -28,7 +28,7 @@ export interface TopplePencilProps {
 
 const L = PENCIL.length;
 const T_MAX = 3;
-const LOG: [number, number] = [-10.5, -0.5];
+const LOG: [number, number] = [-10.5, 1.0];
 const GRID: [number, string][] = [[-9, '1 nm'], [-6, '1 µm'], [-3, '1 mm']];
 const STRIP_X: [number, number] = [0, T_MAX];
 
@@ -164,7 +164,7 @@ export default function TopplePencil({ id, prompt, explanation, offsets = [0, 1e
           </>;
         }}
       </Stage>
-      <Stage x={STRIP_X} y={LOG} height={180} axes={{ x: 'time (s)', yTicks: [] }} label="How far the top is off-centre against time, on a scale of factors of a thousand.">
+      <Stage x={STRIP_X} y={LOG} height={200} axes={{ x: 'time (s)', yTicks: [] }} label="How far the top is off-centre against time, on a scale of factors of a thousand.">
           {(s) => {
             strip.current = s;
             return <>
@@ -183,7 +183,7 @@ export default function TopplePencil({ id, prompt, explanation, offsets = [0, 1e
                 return <path key={o} d={pathFor(s, r.t, r.th)} fill="none" stroke={C.ghost} strokeWidth={1.5} />;
               })}
               <path ref={trace} d="" fill="none" stroke={C.position} strokeWidth={2.5} />
-              <text x={s.sx(0) + 6} y={s.sy(LOG[1]) + 14} fontSize={12} fill={C.soft}>top off-centre</text>
+              <text x={s.sx(0) + 6} y={s.sy(0) - 5} fontSize={12} fill={C.soft}>top off-centre</text>
             </>;
           }}
       </Stage>

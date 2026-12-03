@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { G_EARTH } from '../dynamics.ts';
 import {
   RHO_AIR, beltToMatch, canopyCdA, cdAForTerminal, dragForce, dropFromRest, fallAccel, fallStep, jump,
-  lowestSafePull, speedFromRest, terminalSpeed, timeToFraction, tunnelAccel, type FallState,
+  lowestSafePull, reynolds, speedFromRest, stokesTerminal, terminalSpeed, timeToFraction, tunnelAccel, type FallState,
 } from '../drag-ch05.ts';
 
 const JUMPER = { mass: 80, cdA: 0.43 };
@@ -119,25 +119,34 @@ describe('the canopy', () => {
     expect(dragForce(VJ, CANOPY.cdA) / (JUMPER.mass * G_EARTH)).toBeGreaterThan(100);
   });
 
-  it('the lowest safe pull from 700 m is near 120 m; lower lands too fast, higher lands at 5 m/s', () => {
+  it('the lowest safe pull from 700 m is about 110 m; lower lands too fast, higher lands at 5 m/s', () => {
     const low = lowestSafePull(JUMPER, CANOPY, 700, VJ, 6);
     expect(low).toBeGreaterThan(100);
-    expect(low).toBeLessThan(140);
+    expect(low).toBeLessThan(115);
     expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low - 10 }).landingSpeed!).toBeGreaterThan(6);
     expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low + 1 }).landingSpeed!).toBeLessThanOrEqual(6);
     expect(jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: 300 }).landingSpeed!).toBeCloseTo(5, 3);
   });
 
-  it('most of the lowest safe pull is spent while the canopy is still opening', () => {
+  it('from the lowest safe pull, three quarters of the height goes in the first 2 s, while the canopy is small', () => {
     const low = lowestSafePull(JUMPER, CANOPY, 700, VJ, 6);
     const run = jump({ diver: JUMPER, canopy: CANOPY, h0: 700, v0: VJ, pullAt: low });
     const tPull = run.trace.find((p) => p.h <= low)!.t;
-    const open = run.trace.find((p) => p.t >= tPull + CANOPY.inflate)!;
-    console.log('LOW', low, (low - open.h) / low, open.v, run.trace.at(-1));
-    expect((low - open.h) / low).toBeGreaterThan(0.75);
+    const at2 = run.trace.find((p) => p.t >= tPull + 2)!;
+    expect((low - at2.h) / low).toBeGreaterThan(0.75);
+    expect(canopyCdA(JUMPER.cdA, CANOPY, 2) / CANOPY.cdA).toBeLessThan(0.2);
   });
 
   it('never pulling, the jumper hits the ground at terminal speed', () => {
     expect(jump({ diver: JUMPER, h0: 700, v0: VJ }).landingSpeed!).toBeCloseTo(VJ, 6);
+  });
+});
+
+describe('which drag law applies', () => {
+  it('a skydiver is deep in the quadratic regime; a 10 µm fog droplet is deep in the proportional (Stokes) one', () => {
+    expect(reynolds(VJ, 0.5)).toBeGreaterThan(1e5);
+    const vFog = stokesTerminal(5e-6);
+    expect(vFog).toBeCloseTo(0.003, 3);
+    expect(reynolds(vFog, 1e-5)).toBeLessThan(0.01);
   });
 });

@@ -1,0 +1,18 @@
+title: 'Relative velocity'
+blurb: 'Velocities measured by different narrators add tip to tail: the boat over the ground is the boat through the water plus the water over the ground. Aiming a ferry, a plane or an umbrella is choosing one arrow so the sum points where you need it.'
+notation: '\vec v_{B/G} = \vec v_{B/W} + \vec v_{W/G}'
+tags:
+  - 'up-ch3'
+misconceptions:
+  - id: 'aim-at-the-destination'
+    name: 'To reach a point across a current, point straight at it.'
+    signal: 'Points the ferry''s bow at the far jetty and expects to arrive there.'
+    correction: 'The bow sets only the velocity through the water. The water adds its own velocity on top, so a bow pointed at the jetty lands downstream. To land opposite, the bow must point upstream until its upstream part cancels the current: sin θ = u/v.'
+  - id: 'current-costs-crossing-time'
+    name: 'A current across your path makes the crossing take longer even when you head straight across.'
+    signal: 'Expects a straight-across crossing to take longer in a fast river because the boat travels further.'
+    correction: 'The current moves you along the bank, never across it. Heading straight across, the across part of your velocity is your full speed through the water, so the time is width / v whatever the current does. The path is longer, but you cover it faster.'
+  - id: 'steeper-aim-always-wins'
+    name: 'Point far enough into the current and you can always hold your line.'
+    signal: 'In a river faster than the boat, keeps turning the bow upstream to reach the point opposite.'
+    correction: 'The most your bow can cancel is your whole speed through the water, and only by pointing straight upstream, which leaves nothing for crossing. If the current is faster than the boat, every heading lands downstream. The best you can do is lose the least ground, at sin θ = v/u.'

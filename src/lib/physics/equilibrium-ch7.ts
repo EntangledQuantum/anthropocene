@@ -98,7 +98,7 @@ export const BEND = {
   /** How long the run is watched, s. */
   seconds: 4,
   /** Rail bend h″ the learner may choose, 1/m. */
-  range: [-1, 1.5] as [number, number],
+  range: [-1, 1.2] as [number, number],
   /** |h″| below this counts as flat. */
   flat: 0.02,
 };

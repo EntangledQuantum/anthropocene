@@ -38,7 +38,7 @@ const DT = 1 / 600;
 const PX_PER_M = 125;
 const PIVOTS = [210, 430];
 const PIVOT_Y = 22;
-const RULER = { left: 56, right: 604, lo: 1.75, hi: 2.35, axis: 330 };
+const RULER = { left: 56, right: 604, axis: 330 };
 const ROWS = [246, 292];
 const COLORS = [C.ink, 'var(--color-rose)'];
 
@@ -85,8 +85,10 @@ export default function GatherTheTimings({ id, prompt, lag = 0, showTruth = fals
   const sums = data.map((xs) => meanAndError(xs.slice(0, n)));
   const gap = n >= 2 ? barGap(sums[0], sums[1]) : NaN;
   const apart = n >= 2 && gap > 0;
-  const sx = (v: number) => RULER.left + ((Math.min(Math.max(v, RULER.lo), RULER.hi) - RULER.lo) / (RULER.hi - RULER.lo)) * (RULER.right - RULER.left);
-  const ticks = [1.8, 1.9, 2.0, 2.1, 2.2, 2.3];
+  // The ruler spans the readings' spread; a late watch moves them right, so the ruler follows.
+  const lo = 1.75, hi = 2.35 + Math.max(0, lag);
+  const sx = (v: number) => RULER.left + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * (RULER.right - RULER.left);
+  const ticks = Array.from({ length: Math.floor((hi - 1.8) / 0.1 + 1e-9) + 1 }, (_, k) => +(1.8 + 0.1 * k).toFixed(1));
   const jitter = (i: number) => (((i * 2654435761) >>> 0) % 1000) / 1000 - 0.5;
 
   const miss = shown.on ? 'Still timing. Let go first.'

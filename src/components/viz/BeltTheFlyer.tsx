@@ -49,7 +49,7 @@ export default function BeltTheFlyer({
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       scroll += air * dt;
-      const lit = { ...light, mass: light.mass + belt.current, note: belt.current > 0 ? `+${belt.current.toFixed(1)} kg` : undefined };
+      const lit = { ...light, mass: light.mass + belt.current, belt: belt.current };
       advance(states.current[0], lit, air, dt);
       advance(states.current[1], heavy, air, dt);
       if (canvas.current) drawTunnel(canvas.current, col, air, [lit, heavy], states.current, scroll);

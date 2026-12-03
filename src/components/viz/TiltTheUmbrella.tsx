@@ -79,7 +79,7 @@ export default function TiltTheUmbrella({ id, prompt, tilt = 0, explanation }: T
         person.current?.setAttribute('transform', tx);
         marks.current?.setAttribute('transform', tx);
         if (S.walking && marks.current) {
-          marks.current.innerHTML = S.hits.map((h) => `<circle cx="${s.sx(h[0] + STROLL.start)}" cy="${s.sy(h[1])}" r="2.6" fill="${SPLASH}"/>`).join('');
+          marks.current.innerHTML = S.hits.map((h) => `<circle cx="${s.sx(h[0] + STROLL.start)}" cy="${s.sy(h[1])}" r="2.6" style="fill:${SPLASH}"/>`).join('');
         }
       }
       raf = requestAnimationFrame(frame);
@@ -104,8 +104,8 @@ export default function TiltTheUmbrella({ id, prompt, tilt = 0, explanation }: T
     if (phase === 'walk') return;
     const a = Math.max(-40, Math.min(60, (Math.atan2(p[0] - WALKER.hand[0], p[1] - WALKER.hand[1]) * 180) / Math.PI));
     setDeg(Math.round(a)); task.touch();
-    if (phase === 'done') {
-      sim.current.x = STROLL.start; setPhase('idle'); setWet([]); setShownWet(0);
+    if (wet.length || shownWet) {
+      setWet([]); setShownWet(0);
       if (marks.current) marks.current.innerHTML = '';
     }
   };

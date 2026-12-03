@@ -1,0 +1,167 @@
+---
+title: 'One crossing, two narrators'
+blurb: 'Aim a ferry across a flowing river so it lands where you want, tilt an umbrella into rain that falls straight down, and say whose velocity each number is.'
+order: 3
+tier: 'foundation'
+minutes: 11
+teaches:
+  - 'relative-velocity'
+  - 'reference-frame'
+requires:
+  - 'vector-components'
+  - 'projectile-independence'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A ferry leaves its jetty with the bow pointed straight across a river. A raft is let go beside it at the same moment and drifts with the water.
+
+<Predict
+  id="up-ch03-l3-narrators-predict"
+  question="The raft's skipper says the ferry goes straight across. A walker on the bank says it goes diagonally downstream. Who is right?"
+  options={[
+    { key: 'a', misconception: 'relative-velocity-is-a-trick', label: 'The walker. The bank is what is really standing still', why: 'The bank is still for the walker, and the water is still for the raft. Each reports the trip from where they are. Watch the faint lines from the raft: the ferry stays dead ahead along its bow the whole way.' },
+    { key: 'b', label: 'The skipper. The ferry is only steering straight across', why: 'The skipper is right about the view from the raft. But the bank sees the water carry raft and ferry downstream together, and that is just as real: the ferry comes ashore 75 m from the far jetty.' },
+    { key: 'c', label: 'Both. They describe one trip from two places', why: 'Right. The raft moves with the water, so it sees only the boat through the water: straight out along the bow. The bank adds the water’s own 3 m/s and sees a diagonal.' },
+    { key: 'd', label: 'Neither. The ferry curves as the current builds up its sideways speed', why: 'The current does not build up. It gives the ferry a steady 3 m/s along the bank from the moment it leaves, so the bank sees a straight diagonal.' },
+  ]}
+  correct="c"
+>
+
+<FerryAcrossTheCurrent prompt="Cast off, and watch the faint lines drawn from the raft to the ferry." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Land at the jetty
+
+Now you want to come ashore at the far jetty, directly opposite. The ferry still does 4 m/s through the water; the river still runs at 3 m/s.
+
+<FerryAcrossTheCurrent
+  id="up-ch03-l3-land-opposite"
+  goal="opposite"
+  prompt="Turn the bow, then cast off. Land on the far jetty."
+  explanation="About 48.6° upstream. The bow's upstream part, 4 sin θ, has to cancel the river's 3 m/s, so sin θ = 3/4. That leaves 2.65 m/s for crossing, which is why the trip takes 37.8 s instead of 25. On the river, the bow arrow plus the water arrow now points straight across."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+Every velocity has a narrator. The triangle on the river is the rule for changing narrator:
+
+$$
+\vec v_{\text{boat/ground}} = \vec v_{\text{boat/water}} + \vec v_{\text{water/ground}}
+$$
+
+The inner names cancel, like a chain of unit conversions.
+
+<Recall id="up-ch03-l3-recall-addition" concept="relative-velocity">
+  <div slot="front">A plane points due north and flies at 250 m/s through the air. The wind blows east at 30 m/s. What is its velocity over the ground?</div>
+
+  About 252 m/s, aimed 6.8° east of north. Plane through the air plus air over the ground,
+  tip to tail.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Get there first
+
+Forget the jetty. You only need to reach the far bank as soon as possible, anywhere along it.
+
+<FerryAcrossTheCurrent
+  id="up-ch03-l3-quickest"
+  goal="quickest"
+  heading={48.6}
+  prompt="Set the bow for the quickest crossing, then cast off."
+  explanation="Straight across: 25 s, the same as on a still lake. The current carries you 75 m downstream, but it pushes along the bank, never across it, so it costs no time. It is last lesson's throw again: two motions sharing one clock."
+/>
+
+</Step>
+
+<Step>
+
+## When the river wins
+
+Spring flood: the river now runs at 5 m/s, faster than the ferry's 4.
+
+<Predict
+  id="up-ch03-l3-flood-predict"
+  question="Which heading lands you on the far jetty now?"
+  options={[
+    { key: 'a', misconception: 'steeper-aim-always-wins', label: 'Further upstream than before, about 70°', why: 'At 70° the bow cancels 3.8 m/s of the river’s 5 and keeps only 1.4 m/s for crossing. You still slide downstream and land about 91 m from the jetty.' },
+    { key: 'b', label: 'Straight upstream, so all 4 m/s fights the current', why: 'Then nothing is left for crossing, and the river still wins by 1 m/s. You drift downstream along the near bank and never reach the far one.' },
+    { key: 'c', label: 'None. The best any heading can do is lose the least ground', why: 'Right. The bow can cancel at most 4 of the river’s 5 m/s, and only by giving up all its crossing speed. The least drift, 75 m, comes from pointing 53° upstream.' },
+    { key: 'd', misconception: 'aim-at-the-destination', label: 'None, so point straight at the jetty and lose the least', why: 'Straight across is the quickest trip, not the closest landing. It loses 125 m. Pointing 53° upstream spends longer in the water but cuts the drift to 75 m.' },
+  ]}
+  correct="c"
+>
+
+<FerryAcrossTheCurrent prompt="Try headings. After each run, the dotted circle holds every velocity your bow can give you." current={5} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Lean into the rain
+
+Rain falls straight down at 5 m/s, and the pavement is dry under every umbrella standing still. You walk to the bus at 2 m/s.
+
+<TiltTheUmbrella
+  id="up-ch03-l3-umbrella"
+  prompt="Tilt the umbrella, then walk. Arrive dry."
+  explanation="About 22° forward; anything from 15° to 27° works. For you, every drop also moves backward at your 2 m/s, so the rain arrives slanted from the front: rain over the ground minus you over the ground. Run, and you would have to lean it further."
+/>
+
+<Recall id="up-ch03-l3-recall-rain" concept="reference-frame">
+  <div slot="front">Rain streaks slant across a train window at 45°. Outside, the rain falls straight down. How fast is the train going?</div>
+
+  As fast as the rain falls. For the train, each drop moves down at the rain's speed and
+  backward at the train's speed. Equal parts make 45°.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Whose number is it?
+
+<Classify
+  id="up-ch03-l3-classify-narrators"
+  prompt="Each instrument reports a velocity. Sort them by narrator."
+  buckets={[
+    { key: 'through', label: 'Through the water or air', accent: 'cyan' },
+    { key: 'medium', label: 'The water or air itself', accent: 'iris' },
+    { key: 'ground', label: 'Over the ground', accent: 'ok' },
+  ]}
+  items={[
+    { key: 'log', label: 'A ferry’s log: a small propeller trailing in the water', bucket: 'through', why: 'It spins because water streams past it, so it reads the boat relative to the water.' },
+    { key: 'gps', label: 'The ferry’s GPS', bucket: 'ground', why: 'Satellites fix your position on the Earth, so GPS reports velocity over the ground.' },
+    { key: 'stick', label: 'A stick dropped off the jetty, timed between two posts on the bank', bucket: 'medium', why: 'The stick rides the water, and the posts are on the ground: it measures the current itself.' },
+    { key: 'airspeed', label: 'An airliner’s airspeed indicator', bucket: 'through', why: 'It reads the air ramming into a forward-facing tube: the plane relative to the air.' },
+    { key: 'map', label: 'The airliner’s dot crawling across the in-flight map', bucket: 'ground', why: 'The map is pinned to the ground, so the dot moves at airspeed plus wind.' },
+    { key: 'forecast', label: 'The forecast: wind 20 m/s from the west', bucket: 'medium', why: 'That is the air over the ground, the arrow you add to airspeed to get ground speed.' },
+  ]}
+  explanation="Every number has a narrator. To change narrator, add the arrow that links them: through the medium, plus the medium over the ground."
+/>
+
+## What to carry forward
+
+- **A velocity needs a narrator.** The bank, the raft and the walker all tell the truth about the same motion.
+- **Changing narrator is adding arrows tip to tail.** Aim the arrow you control, the bow or the umbrella, so the sum points where you need it.
+- **A current faster than you cannot be beaten,** only lost to as little as possible.
+
+Next: chapter 4 starts with a puck on ice and asks whether motion needs anything to keep it going.
+
+</Step>

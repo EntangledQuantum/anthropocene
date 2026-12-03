@@ -109,7 +109,7 @@ export default function KeepTimeWithTheValley({ id, prompt, explanation, release
         </div>
         {id ? <CheckBar verdict={task.verdict} done={task.done} label="Let both go" disabled={phase === 'run'} onCheck={letGo}
           miss={miss} hit={explanation} />
-          : <button type="button" className="anth-btn anth-btn-primary" onClick={letGo} disabled={phase === 'run'}>Let both go</button>}
+          : <div><button type="button" className="anth-btn anth-btn-primary" onClick={letGo} disabled={phase === 'run'}>Let both go</button></div>}
       </div>}>
       <Stage x={X} y={Y} height={H} equal label={`A cart in a valley and a cart on a spring, both let go ${x0} metres from rest. Spring stiffness ${k.toFixed(0)} newtons per metre.`}>
         {(s) => {

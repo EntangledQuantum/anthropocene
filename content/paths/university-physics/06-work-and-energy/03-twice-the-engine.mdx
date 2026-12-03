@@ -1,0 +1,124 @@
+---
+title: 'Twice the engine, not twice the speed'
+blurb: 'Pick the gear that puts a rider''s 250 W into a hill, and see why doubling a car''s engine buys only a quarter more top speed.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches: ['mechanical-power']
+requires: ['mechanical-work', 'work-energy-theorem', 'inclined-plane', 'terminal-velocity-preview']
+runtime: 'none'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A small car's 60 kW engine, flat out on a level motorway, holds 50 m/s. You fit an engine
+with twice the power and change nothing else.
+
+<Predict
+  id="up-ch06-l3-double-power-bet"
+  question="What top speed does the car reach now?"
+  options={[
+    { key: '100', misconception: 'up-power-sets-speed', label: 'About 100 m/s: twice the power, twice the speed', why: 'Twice the speed means four times the drag, met at twice the speed: eight times the power. 120 kW runs out at 63 m/s.' },
+    { key: '71', label: 'About 71 m/s: drag grows as v², so twice the push gives √2 the speed', why: 'Sharp, but the engine does not give twice the push at every speed. Its push is P / v and fades as the car speeds up, so the bigger engine tops out at 63 m/s, not 71.' },
+    { key: '63', label: 'About 63 m/s, roughly a quarter faster', why: 'Right. The air takes drag times speed, k v³, so the top speed grows only as the cube root of the power: ∛2 ≈ 1.26.' },
+    { key: '50', misconception: 'up-power-only-accelerates', label: 'Still 50 m/s: more power only gets it there sooner', why: 'At 50 m/s the old engine just matched the drag, 1200 N each way. The new one pushes 2400 N at that speed, so the car keeps gaining.' },
+  ]}
+  correct="63"
+>
+
+<TopSpeedRace prompt="Floor both, and watch each engine's push shrink as its car speeds up." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Find the gear
+
+A rider's legs make 250 W at most, and only near 90 rpm. She reaches a 10 % hill still in
+the top gear she used on the flat.
+
+<GearUpTheGrade
+  id="up-ch06-l3-gear-hill"
+  prompt="Shift into the gear that climbs as fast as her legs allow, then ride."
+  explanation="Gear 2 or 3. There her legs turn near 90 rpm and make their full 250 W, and 250 W against the hill's 83 N is 3.0 m/s. In the top gears the push at the wheel never reaches what the hill takes; in the lowest her legs spin too fast to push hard. No gear changed her power, only how it split into push and speed."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+A push $F$ moving its point at speed $v$ does $F v$ of work every second. That rate is the
+**power**:
+
+$$P = \frac{dW}{dt} = \vec F\cdot\vec v$$
+
+A fixed power is a fixed product: a big push slowly, or a small push fast.
+
+<Recall id="up-ch06-l3-recall-gear" concept="mechanical-power">
+  <div slot="front">A low gear adds no power. Why does a cyclist shift down for a hill?</div>
+
+  The hill needs a big push, and with a fixed power a big push only comes at a low speed. The
+  low gear lets her legs keep turning at the rate where they make their power while the
+  wheel turns slowly.
+</Recall>
+
+</Step>
+
+<Step>
+
+## A hill eats the push
+
+The 60 kW car from the race reaches a long hill doing 25 m/s, flat out.
+
+<TiltTheMotorway
+  id="up-ch06-l3-tilt-hill"
+  prompt="Tilt the road to the steepest grade on which the car still holds 25 m/s, then drive."
+  explanation="18 %. At 25 m/s, 60 kW pushes only 60 000 W ÷ 25 m/s = 2400 N. The air takes 300 N, which leaves 2100 N for gravity along the road. A car twice as heavy with the same engine would hold 25 m/s on barely 9 %."
+/>
+
+</Step>
+
+<Step>
+
+## Buy top speed
+
+Back on the level motorway, the 60 kW car tops out at 50 m/s.
+
+<RankOrder
+  id="up-ch06-l3-rank-top-speed"
+  prompt="Rank these changes by the top speed they give the car on a level road."
+  lowLabel="slowest"
+  highLabel="fastest"
+  items={[
+    { key: 'trailer', label: 'Tow a trailer that doubles the drag', why: '39.7 m/s. Twice the drag at every speed needs twice the power, so the top speed falls by ∛2.' },
+    { key: 'lighter', label: 'Strip out half its mass', why: '50.0 m/s, unchanged. At a steady speed on the level nothing is lifted or sped up, so mass is not in P = k v³. It mattered on the hill.' },
+    { key: 'power', label: 'Fit an engine with 50 % more power', why: '57.2 m/s. ∛1.5 ≈ 1.14: half again the power buys a seventh more speed.' },
+    { key: 'sleeker', label: 'Reshape the body so the air drags half as hard', why: '63.0 m/s, exactly what doubling the engine gives. Only the ratio of power to drag sets the top speed.' },
+  ]}
+  correct={['trailer', 'lighter', 'power', 'sleeker']}
+  explanation="At top speed on the level every watt goes into the air, P = k v³. Mass is not in it, and halving the drag is worth exactly as much as doubling the engine."
+/>
+
+<Recall id="up-ch06-l3-recall-cube" concept="mechanical-power">
+  <div slot="front">How much more power does a car need to double its top speed on a level road?</div>
+
+  Eight times as much. Drag grows as v² and is met at speed v, so the power it takes grows as
+  v³, and 2³ = 8.
+</Recall>
+
+## What to carry forward
+
+- **Power is a rate:** $P = F v$. A fixed power buys a big push slowly or a small push fast,
+  and a gear only picks which.
+- **Whatever resists takes the power.** On the level the air takes it as $k v^3$, so twice
+  the engine is about 1.26 times the speed; on a hill gravity takes it, and mass counts.
+
+Next: for some forces the account can be kept in advance, as a landscape, and height is not force.
+
+</Step>

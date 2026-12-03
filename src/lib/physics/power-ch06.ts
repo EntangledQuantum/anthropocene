@@ -229,7 +229,7 @@ export function bikeRun(dev: number, dt = 0.005, tMax = 60): BikeRun {
     t, x, v, force: wheelForce(v, dev), power: instantaneousPower([wheelForce(v, dev), 0], [v, 0]), rpm: cadenceRpm(v, dev),
   });
   const states = [snap(0, 0, BIKE.v0)];
-  let t = 0, x = 0, v = BIKE.v0, i = 0;
+  let t = 0, x = 0, v: number = BIKE.v0, i = 0;
   while (x < BIKE.hill && t < tMax) {
     const k1 = acc(v), k2 = acc(v + 0.5 * dt * k1), k3 = acc(v + 0.5 * dt * k2), k4 = acc(v + dt * k3);
     const vNext = v + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);

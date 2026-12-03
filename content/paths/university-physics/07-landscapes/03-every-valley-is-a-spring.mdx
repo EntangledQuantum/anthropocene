@@ -1,0 +1,136 @@
+---
+title: 'Every valley is a spring'
+blurb: 'Tell from the shape of a landscape whether a resting object survives a nudge, and predict how fast it wobbles from the curvature of the floor.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches: ['equilibrium-stability', 'small-oscillations']
+requires: ['potential-force-slope', 'turning-points']
+runtime: 'none'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A pencil stands on its sharpened tip, perfectly straight, its point in a tiny dent so it cannot slide. Nobody touches it.
+
+<Predict
+  id="up-ch07-l3-pencil-equilibrium"
+  question="Is the pencil in equilibrium?"
+  options={[
+    { key: 'a', misconception: 'up-ch07-equilibrium-means-stays', label: 'No: the slightest breath knocks it over, so it was never balanced', why: 'Falling needs a tilt to start it. Perfectly upright, the table pushes up exactly as hard as gravity pulls down, and nothing turns it. Let it go upright below: it stands.' },
+    { key: 'b', label: 'Yes, but any tilt grows instead of dying away', why: 'Right. Equilibrium only asks that nothing pushes it now. What a small tilt does next is a separate question, and here the answer is: it grows. Try both below.' },
+    { key: 'c', misconception: 'up-ch07-forces-mean-no-equilibrium', label: 'No: gravity is still pulling on it', why: 'Gravity pulls, and the table pushes back just as hard along the same line. Equilibrium means the pushes cancel, not that there are none.' },
+  ]}
+  correct="b"
+>
+
+<TopplePencil prompt="Let it go upright. Then start the top 1 mm off-centre and let go again." offsets={[0, 0.001]} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Bend it until it comes back
+
+This cart rests on the level middle of a short rail, so it is in equilibrium however you bend the rail. Then it gets a 0.5 m/s nudge.
+
+<BendTheRail
+  id="up-ch07-l3-bend-the-rail"
+  prompt="Bend the rail so the nudged cart never passes the marks."
+  explanation="A valley curving up by at least 0.41 /m holds it. Off-centre, the rail tilts back toward the middle, so the push points home, and the sharper the bend the harder it pushes. On a flat rail it coasts away; over a crest the push points outward and it speeds up as it goes."
+/>
+
+</Step>
+
+<Step>
+
+## The bend decides
+
+Every resting place is a flat spot, $U'(x_0) = 0$. What a nudge does there is read from how the landscape curves:
+
+$$U''(x_0) > 0 \;\text{stable}, \qquad U''(x_0) < 0 \;\text{unstable}, \qquad U''(x_0) = 0 \;\text{neutral}$$
+
+For a cart on a rail, $U'' = m g\,h''$, where $h''$ is the bend you set.
+
+<Recall id="up-ch07-l3-recall-stability" concept="equilibrium-stability">
+  <div slot="front">A cart rests on a crest, on a valley floor and on a flat shelf. All three are in equilibrium. What tells them apart?</div>
+
+  How U curves at the resting point. A valley ($U'' > 0$) pushes a nudged cart back, a crest ($U'' < 0$)
+  pushes it further out, and a flat stretch ($U'' = 0$) does neither, so it coasts off.
+</Recall>
+
+</Step>
+
+<Step>
+
+## The floor is a spring
+
+A new valley, whose walls flatten out higher up. Below it, a cart of the same mass sits on a spring on flat ground. Both are let go from rest at the same mark.
+
+<KeepTimeWithTheValley
+  id="up-ch07-l3-keep-time"
+  prompt="Choose the spring that keeps time with the valley cart."
+  explanation="About 38 N/m, which is the valley floor's own curvature: U″ = m g h″ = 2 kg × 9.8 m/s² × 1.94 /m. Close to the floor the rail is a parabola, so the push back is −U″ times the distance out. That is a spring."
+/>
+
+</Step>
+
+<Step>
+
+## Name it, then break it
+
+Near any minimum, $U \approx U_0 + \tfrac12 U''(x - x_0)^2$, so a small swing is a spring swing with $k = U''$:
+
+$$T = 2\pi\sqrt{\frac{m}{U''}}$$
+
+<Predict
+  id="up-ch07-l3-big-swing"
+  question="Now let both go from 0.95 m out, high on the wall. The spring stays at k = U″. What happens?"
+  options={[
+    { key: 'a', misconception: 'up-ch07-valley-keeps-spring-time', label: 'They stay in step: a spring keeps the same time however far you pull it', why: "True of the spring. The valley is a spring only near its floor. Up the wall it flattens out, so the push back there is weaker than the spring's." },
+    { key: 'b', label: 'The valley cart falls behind', why: "Right. Where the walls flatten, the push back is weaker than −U″x, so the swing is slower: 2.64 s against the spring's 1.44 s. The formula is a promise about small swings only." },
+    { key: 'c', misconception: 'up-ch07-higher-release-quicker-swing', label: 'The valley cart gets ahead: it drops from higher, so it moves faster', why: "It is faster at the bottom, but it also has much further to go, on walls that barely push it back. Each swing takes 2.64 s, nearly twice the spring's." },
+  ]}
+  correct="b"
+>
+
+<KeepTimeWithTheValley prompt="Let both go from high on the wall." release="far" />
+
+</Predict>
+
+<Recall id="up-ch07-l3-recall-small-swing" concept="small-oscillations">
+  <div slot="front">What sets how fast a cart wobbles at the bottom of a valley?</div>
+
+  The curvature of the floor. Near a minimum $U \approx \tfrac12 U'' x^2$, a spring with $k = U''$, so
+  $T = 2\pi\sqrt{m/U''}$. That holds only while the swing stays where the floor looks like a parabola.
+</Recall>
+
+</Step>
+
+<Step>
+
+## A crest is a spring that pushes out
+
+On a crest $U''$ is negative, so the spring turns inside out: instead of swinging back, a departure grows by a factor of e every $\sqrt{m/|U''|}$. For a pencil on its tip that time is 0.11 s.
+
+<TopplePencil
+  id="up-ch07-l3-pencil-stand"
+  prompt="Choose how well to balance it so it takes at least 2 s to hit the table."
+  offsets={[0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.0000001, 0.00000001, 0.000000001, 0.0000000001]}
+  target={2}
+  explanation="It takes a balance within 1 nm, about ten atoms. Every tenfold improvement buys the same 0.25 s, because the tilt multiplies by ten every 0.25 s however small it starts. Balanced to a single atom, it still falls in 2.5 s."
+/>
+
+## What to carry forward
+
+- **Resting needs a flat spot; staying needs a valley.** $U' = 0$ makes an equilibrium, and the sign of $U''$ says whether it survives a nudge.
+- **Every valley floor is a spring with $k = U''$**, for small swings. High on the walls the true shape takes over.
+- **On a crest a departure grows by e every $\sqrt{m/|U''|}$**, so balancing better buys time only slowly.
+
+Next: momentum, the quantity that survives a collision even when mechanical energy does not.
+
+</Step>

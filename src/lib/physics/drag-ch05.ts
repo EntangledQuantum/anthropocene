@@ -157,3 +157,16 @@ export function tunnelAccel(mass: number, cdA: number, air: number, vUp: number,
 export function beltToMatch(light: Diver, heavy: Diver): number {
   return (heavy.mass * light.cdA) / heavy.cdA - light.mass;
 }
+
+/* ── which drag law ─────────────────────────────────────────────────────── */
+
+/** Viscosity of air, Pa·s. */
+export const MU_AIR = 1.8e-5;
+
+/** Reynolds number ρ v L / μ: inertia of the air against its stickiness.
+ *  Far above 1000, drag is quadratic (everything in this file). Far below 1,
+ *  as for a fog droplet, drag is proportional to v (Stokes): D = 6π μ r v. */
+export const reynolds = (v: number, size: number, rho = RHO_AIR, mu = MU_AIR): number => (rho * v * size) / mu;
+
+/** Terminal speed of a small water droplet of radius r in the Stokes regime. */
+export const stokesTerminal = (r: number, g = G_EARTH, rhoWater = 1000, mu = MU_AIR): number => (2 / 9) * ((rhoWater - RHO_AIR) * g * r * r) / mu;

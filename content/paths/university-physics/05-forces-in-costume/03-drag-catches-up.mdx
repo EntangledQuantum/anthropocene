@@ -1,0 +1,158 @@
+---
+title: 'Drag catches up with weight'
+blurb: 'Float a flyer on rising air, ballast a friend to fall with you, and pull a canopy at the last safe moment.'
+order: 3
+tier: 'core'
+minutes: 11
+teaches:
+  - 'drag-force'
+  - 'terminal-speed'
+requires:
+  - 'newtons-second-law'
+  - 'free-body-diagram'
+  - 'force-superposition'
+  - 'terminal-velocity-preview'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+Two skydivers in identical suits jump together and hold the same spread posture all the way
+down. One weighs 60 kg; the other wears a weight belt and comes to 90 kg.
+
+<Predict
+  id="up-ch05-l3-two-divers"
+  question="Twenty seconds later neither is speeding up any more. How do their speeds compare?"
+  options={[
+    { key: 'a', misconception: 'same-shape-falls-together', label: 'The same: everything falls at the same rate', why: 'True in a vacuum, where weight is the only force. Air adds drag, which depends on size and speed but not on mass. Watch the drag arrow on the 60 kg diver catch her weight first.' },
+    { key: 'b', misconception: 'drag-grows-like-speed', label: 'The 90 kg diver is 1.5 times faster, in step with the mass', why: 'That needs drag to grow in proportion to speed. It grows with the square, so pushing back 1.5 times harder takes only √1.5 ≈ 1.22 times the speed.' },
+    { key: 'c', label: 'The 90 kg diver is faster, but by about a fifth, not by half', why: 'Right. Each falls until the air pushes back with its own weight. The heavier one needs 1.5 times the drag, and drag grows as speed squared, so it settles at √1.5 times the speed: 60.7 m/s against 49.5.' },
+    { key: 'd', label: 'The 60 kg diver is faster: there is less of her for the air to hold up', why: 'Less to hold up means the air finishes holding her up sooner, at a lower speed. She stops gaining at 49.5 m/s while the 90 kg diver keeps going.' },
+  ]}
+  correct="c"
+>
+
+<PullTheRipcord prompt="Jump, and watch each drag arrow grow until it matches the weight." divers={[{ label: '60 kg', mass: 60, cdA: 0.4 }, { label: '90 kg', mass: 90, cdA: 0.4 }]} h0={3000} tEnd={20} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Hang on the air
+
+A wind tunnel turns the fall inside out: the flyer stays put and the air rushes up past her.
+Drag only feels how fast the air goes by, so hanging still here is falling at terminal speed
+out there.
+
+<FloatTheFlyer
+  id="up-ch05-l3-float"
+  prompt="Set the fan so Mia, 70 kg, hangs still, then check."
+  flyer={{ label: 'Mia', mass: 70, cdA: 0.42 }}
+  start={30}
+  explanation="52.2 m/s. There the air pushes up with 687 N, her whole weight, and the net force is zero. Slower air drops her, faster air lifts her. On the plot it is the one point where her drag curve crosses her weight line."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+Drag grows with the square of the speed past the body, $D = \tfrac12\rho\,C_dA\,v^2$, where
+$C_dA$ is its drag area. Speed stops growing where drag meets weight:
+
+$$\tfrac12\rho\,C_dA\,v_t^2 = mg \quad\Longrightarrow\quad v_t = \sqrt{\frac{2mg}{\rho\,C_dA}}$$
+
+Four times the mass, twice the terminal speed.
+
+<Recall id="up-ch05-l3-recall-terminal" concept="terminal-speed">
+  <div slot="front">A 60 kg skydiver falls belly-down at 50 m/s. A 240 kg dummy of exactly her shape falls beside her. What is its terminal speed?</div>
+
+  100 m/s. Four times the weight needs four times the drag, and drag grows as $v^2$, so twice
+  the speed supplies it.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Ballast for a friend
+
+Ana, 55 kg, wants to fly with Ben, 85 kg. He is bigger as well as heavier, so the air grips
+him harder: a drag area of 0.45 m² to her 0.36 m². The fan is set to hold Ben still.
+
+<BeltTheFlyer
+  id="up-ch05-l3-belt"
+  prompt="Load lead onto Ana's belt until she hangs as still as Ben, then check."
+  light={{ label: 'Ana', mass: 55, cdA: 0.36 }}
+  heavy={{ label: 'Ben', mass: 85, cdA: 0.45 }}
+  explanation="13 kg, not the 30 kg between their masses. Ana is smaller, so the air grips her less at every speed, and less weight is enough to match it. What has to be equal is mass per unit of drag area: 68 kg over 0.36 m² is 85 kg over 0.45 m²."
+/>
+
+</Step>
+
+<Step>
+
+## Open the canopy
+
+A camera flyer films her friend pulling the ripcord. On the video, the friend shoots upward
+out of the frame.
+
+<Predict
+  id="up-ch05-l3-canopy-up"
+  question="In the second after her canopy catches air, what is the friend actually doing?"
+  options={[
+    { key: 'a', misconception: 'canopy-lifts-you', label: 'Rising for a moment, as the video shows', why: 'The camera is still falling at 55 m/s, so anything that slows down looks as if it rises. Against the ground she never stops going down: watch the cyan arrow.' },
+    { key: 'b', label: 'Still falling, slowing down: the net force points up', why: 'Right. The opening canopy makes drag several times her weight, so the net force and the acceleration point up while the velocity still points down. She slows until drag shrinks back to her weight, near 5 m/s.' },
+    { key: 'c', misconception: 'net-force-follows-velocity', label: 'Still falling and still speeding up, only more gently', why: 'That was true before the pull, while drag was less than weight. The canopy pushes drag far past her weight, so the net force flips to point up, against the motion.' },
+    { key: 'd', label: 'Falling at a steady 5 m/s from the moment it opens', why: 'Steady needs drag equal to weight. She arrives at 55 m/s, and while she is faster than 5 m/s drag is bigger than her weight, so she keeps slowing for several seconds.' },
+  ]}
+  correct="b"
+>
+
+<PullTheRipcord prompt="Jump, pull whenever you like, and watch the magenta arrow." divers={[{ label: '80 kg', mass: 80, cdA: 0.43 }]} h0={700} startAtTerminal canopySpeed={5} inflate={5} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Pull at the last safe moment
+
+Every second under the canopy, the wind drifts you away from the landing field, so you want
+to fall free for as long as you can. This canopy takes 5 s to open fully, and you must touch
+down under 6 m/s.
+
+<PullTheRipcord
+  id="up-ch05-l3-low-pull"
+  prompt="Pull as low as you safely can, land under 6 m/s, then check."
+  divers={[{ label: '80 kg', mass: 80, cdA: 0.43 }]}
+  h0={700}
+  startAtTerminal
+  canopySpeed={5}
+  inflate={5}
+  limit={6}
+  window={120}
+  explanation="The lowest safe pull is about 110 m. Three quarters of that height goes in the first 2 s, while the canopy is still small and you are still falling near 55 m/s; after that, drag several times your weight does the slowing quickly. Real jumpers open far higher, to leave time to deal with a canopy that fails."
+/>
+
+<Recall id="up-ch05-l3-recall-drag" concept="drag-force">
+  <div slot="front">You cycle at 15 km/h, then at 30 km/h. How much harder does the air push back?</div>
+
+  Four times as hard. Drag grows as $v^2$ for anything from a ball to a car. Only tiny, slow
+  things such as fog droplets feel drag in proportion to $v$.
+</Recall>
+
+## What to carry forward
+
+- **Drag grows with speed squared**, so a falling body speeds up only until the air pushes back with its whole weight.
+- **Terminal speed is set by mass per unit of drag area**: four times the mass, twice the speed.
+- **Velocity and acceleration need not agree.** Past terminal speed the net force points up while you still fall.
+
+Next: the same forces, added up along a path instead of at an instant. That sum is work.
+
+</Step>

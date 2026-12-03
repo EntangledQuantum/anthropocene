@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, walk through the rain and stay dry.
+import Island, { type TiltTheUmbrellaProps } from '../viz/TiltTheUmbrella.tsx';
+const props = Astro.props as TiltTheUmbrellaProps;
+---
+<Island client:visible {...props} />

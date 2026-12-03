@@ -210,9 +210,9 @@ export function createRain(opts: { x0: number; x1: number; top: number; dx: numb
   const x = new Float64Array(n), y = new Float64Array(n), alive = new Uint8Array(n).fill(1);
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
     const k = j * cols + i;
-    // A fixed stagger per row so the lattice does not read as a grid.
-    x[k] = opts.x0 + (i + ((j * 0.618) % 1)) * opts.dx;
-    y[k] = (j + 0.5) * opts.dy;
+    // A fixed low-discrepancy jitter so the lattice does not read as a grid.
+    x[k] = opts.x0 + (i + ((j * 0.618034) % 1)) * opts.dx;
+    y[k] = (j + ((i * 0.754878 + j * 0.569840) % 1)) * opts.dy;
   }
   return { x, y, alive, top: rows * opts.dy, speed: opts.speed };
 }
@@ -257,7 +257,7 @@ export interface Stroll {
   x1: number;
 }
 
-export const STROLL: Stroll = { rain: 5, walk: 2, duration: 3, start: -0.2, dx: 0.07, dy: 0.35, top: 3.4, x0: -3, x1: 8 };
+export const STROLL: Stroll = { rain: 5, walk: 2, duration: 3, start: -0.2, dx: 0.09, dy: 0.3, top: 3.3, x0: -3, x1: 8 };
 
 /** The walker's feet at step k of the walk (k may be negative: the warm-up). */
 export const walkerX = (s: Stroll, k: number): number => s.start + s.walk * k * RAIN_DT;

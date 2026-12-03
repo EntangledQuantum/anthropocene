@@ -23,7 +23,7 @@ export interface BendTheRailProps {
 }
 
 const X: [number, number] = [-1.2, 1.2];
-const Y: [number, number] = [-0.05, 1.45];
+const Y: [number, number] = [-0.05, 1.3];
 const PX_PER_N = 4;
 
 export default function BendTheRail({ id, prompt, explanation }: BendTheRailProps) {
@@ -104,7 +104,7 @@ export default function BendTheRail({ id, prompt, explanation }: BendTheRailProp
         </div>
         {id ? <CheckBar verdict={task.verdict} done={task.done} label="Nudge it" disabled={phase === 'run'} onCheck={nudge}
           miss={miss} hit={explanation} />
-          : <button type="button" className="anth-btn anth-btn-primary" onClick={nudge} disabled={phase === 'run'}>Nudge it</button>}
+          : <div><button type="button" className="anth-btn anth-btn-primary" onClick={nudge} disabled={phase === 'run'}>Nudge it</button></div>}
       </div>}>
       <Stage x={X} y={Y} height={H} equal label={`A short rail bent into ${shape}, with a cart resting at its level middle.`}>
         {(s) => {
@@ -114,11 +114,11 @@ export default function BendTheRail({ id, prompt, explanation }: BendTheRailProp
               stroke={C.ghost} strokeDasharray="4 6" />
             <Rail s={s} track={track} floor={-0.05} />
             {[-BEND.mark, BEND.mark].map((m) => <g key={m}>
-              <line x1={s.sx(m)} x2={s.sx(m)} y1={s.sy(track.h(m)) + 6} y2={s.sy(track.h(m)) - 40}
+              <line x1={s.sx(m)} x2={s.sx(m)} y1={s.sy(track.h(m)) + 6} y2={s.sy(track.h(m)) - 30}
                 stroke={C.position} strokeWidth={2} strokeDasharray="5 4" />
-              <text x={s.sx(m)} y={s.sy(track.h(m)) - 46} textAnchor="middle" fontSize={12} fill={C.position}>mark</text>
+              <text x={s.sx(m)} y={s.sy(track.h(m)) + 22} textAnchor="middle" fontSize={12} fill={C.position}>mark</text>
             </g>)}
-            {phase === 'rest' && <Arrow s={s} from={[0.06, BEND.centre + 0.14]} to={[0.36, BEND.centre + 0.14]}
+            {phase === 'rest' && <Arrow s={s} from={[0.06, BEND.centre + 0.2]} to={[0.36, BEND.centre + 0.2]}
               color={C.velocity} label={`${BEND.nudge} m/s`} />}
             <Cart refs={cart} pose={cartPose(s, track, st.current.s)} />
             <Handle s={s} at={[BEND.half, endH]} step={0.025} label="Rail end: drag up or down to bend the rail"

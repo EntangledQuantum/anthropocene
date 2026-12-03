@@ -62,6 +62,11 @@ describe('top speed on a level road: twice the engine is not twice the speed', (
     });
   });
 
+  it('at the old top speed of 50 m/s the doubled engine pushes 2400 N against 1200 N of drag', () => {
+    expect(carDrive(50, { power: 120_000 })).toBeCloseTo(2400, 9);
+    expect(carAirForce(50, sixty)).toBeCloseTo(1200, 9);
+  });
+
   it('at top speed the bigger engine pushes harder, but at 20 m/s it already pushed twice as hard', () => {
     expect(carDrive(20, { power: 120_000 }) / carDrive(20, sixty)).toBeCloseTo(2, 9);
     const at = (p: number) => carDrive(carSteadySpeed({ power: p }), { power: p });
@@ -105,6 +110,12 @@ describe('the car up a hill: mass matters there', () => {
     const o = { ...sixty, grade: 0.18 };
     const back = carHillForce(o) + carAirForce(25, o);
     expect(Math.abs(back - carDrive(25, o)) / 2400).toBeLessThan(0.01);
+  });
+
+  it('a car twice as heavy with the same engine holds 25 m/s on barely 9 %', () => {
+    const g = steepestGradeHolding(25, { ...sixty, mass: 2 * CAR_P.mass });
+    expect(g).toBeGreaterThan(0.085);
+    expect(g).toBeLessThan(0.091);
   });
 
   it('a half-mass car holds far more than 25 m/s on the same 18 % hill', () => {

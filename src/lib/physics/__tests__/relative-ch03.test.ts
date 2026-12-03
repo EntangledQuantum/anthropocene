@@ -137,6 +137,9 @@ describe('the umbrella: rain falls straight down, but not for you', () => {
     // contiguous, and centred within 2° of the rain direction
     for (let i = 1; i < dry.length; i++) expect(dry[i] - dry[i - 1]).toBe(1);
     expect(Math.abs((dry[0] + dry[dry.length - 1]) / 2 - ideal)).toBeLessThan(2);
+    // the range the lesson quotes: 15° to 27°
+    expect(dry[0]).toBe(15);
+    expect(dry[dry.length - 1]).toBe(27);
     // upright is well outside it
     expect(dry[0]).toBeGreaterThan(10);
   }, 60_000);
@@ -152,5 +155,35 @@ describe('the umbrella: rain falls straight down, but not for you', () => {
     expect(rainTiltDeg(fast.rain, fast.walk)).toBeCloseTo(26.57, 1);
     expect(walkInRain(fast, rainTiltDeg(fast.rain, fast.walk)).wet).toBe(0);
     expect(walkInRain(fast, rainTiltDeg(STROLL.rain, STROLL.walk)).wet).toBeGreaterThan(0);
+  });
+});
+
+describe('numbers quoted elsewhere in the lesson', () => {
+  it('straight across at 3 m/s: the bank sees a 75 m drift; the landing heading leaves 2.65 m/s for crossing', () => {
+    const h = headingToLandOpposite(4, 3)!;
+    expect(crossRiver(RIVER, h).ground[1]).toBeCloseTo(2.65, 2);
+  });
+
+  it('a plane pointed north at 250 m/s in a 30 m/s east wind goes 252 m/s, 6.8° east of north', () => {
+    const g = boatOverGround({ width: 1, boat: 250, current: 30 }, 0);
+    expect(Math.hypot(g[0], g[1])).toBeCloseTo(251.8, 1);
+    expect(Math.atan2(g[0], g[1]) / DEG).toBeCloseTo(6.84, 2);
+  });
+
+  it('in the flood, 70° upstream cancels 3.8 m/s, keeps 1.4 m/s across, and lands about 91 m down', () => {
+    const c = crossRiver(FLOOD, 70);
+    expect(4 * Math.sin(70 * DEG)).toBeCloseTo(3.76, 2);
+    expect(c.ground[1]).toBeCloseTo(1.37, 2);
+    expect(c.landX).toBeCloseTo(90.7, 1);
+  });
+
+  it('in the flood, pointing straight upstream never reaches the far bank and slides down at 1 m/s', () => {
+    const c = crossRiver(FLOOD, 90);
+    expect(c.time).toBe(Infinity);
+    expect(c.ground[0]).toBeCloseTo(1, 12);
+  });
+
+  it('rain streaks at 45° on a window mean the train moves as fast as the rain falls', () => {
+    expect(rainTiltDeg(7, 7)).toBeCloseTo(45, 12);
   });
 });

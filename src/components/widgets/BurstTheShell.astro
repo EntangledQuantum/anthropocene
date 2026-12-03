@@ -1,0 +1,6 @@
+---
+// A shell bursts at its apex; drag the burst and watch the centre of mass ride the parabola. Ungraded payoff picture.
+import Island, { type BurstTheShellProps } from '../viz/BurstTheShell.tsx';
+const props = Astro.props as BurstTheShellProps;
+---
+<Island client:visible {...props} />

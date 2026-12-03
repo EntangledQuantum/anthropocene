@@ -12,7 +12,7 @@
 import { G_EARTH } from '../../lib/physics/dynamics.ts';
 import { dragForce, tunnelAccel } from '../../lib/physics/drag-ch05.ts';
 
-export interface Flyer { label: string; mass: number; cdA: number; /** shown after the name under the body */ note?: string }
+export interface Flyer { label: string; mass: number; cdA: number; /** kg of lead on the belt, drawn at the waist (already counted in mass) */ belt?: number }
 export interface FlyerState { y: number; v: number }
 
 export const TUNNEL_H = 6; // metres of glass
@@ -71,8 +71,8 @@ export function drawTunnel(el: HTMLCanvasElement, c: Record<string, string>, air
     }
   }
   g.globalAlpha = 1;
-  g.font = '12px Inter, sans-serif'; g.fillStyle = c.faint; g.textAlign = 'left';
-  g.fillText('ceiling net', tl + 4, Y(TUNNEL_H) - 4); g.fillText('mesh floor', tl + 4, Y(0) + 15);
+  g.font = '12px Inter, sans-serif'; g.fillStyle = c.faint; g.textAlign = 'right';
+  g.fillText('ceiling net', tr - 4, Y(TUNNEL_H) - 4); g.fillText('mesh floor', tr - 4, Y(0) + 15);
 
   // ── the flyers, each in her own lane
   flyers.forEach((f, i) => {
@@ -88,14 +88,15 @@ export function drawTunnel(el: HTMLCanvasElement, c: Record<string, string>, air
     g.moveTo(cx + bw * 0.5, cy - 4); g.lineTo(cx + bw, cy - 14); g.moveTo(cx + bw * 0.5, cy + 2); g.lineTo(cx + bw, cy + 12); g.stroke();
     g.beginPath(); g.ellipse(cx, cy - 2, bw * 0.6, 7, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     g.beginPath(); g.arc(cx + bw * 0.6 + 6, cy - 4, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
-    g.fillStyle = c.soft; g.font = '13px Inter, sans-serif'; g.textAlign = 'center';
-    g.fillText(f.note ? `${f.label} ${f.note}` : f.label, cx, cy + 26);
+    if (f.belt && f.belt > 0) { const bwid = 6 + f.belt * 0.7; g.fillStyle = c.soft; g.fillRect(cx - bwid / 2 - 14, cy + 3, bwid, 7); }
+    g.fillStyle = c.soft; g.font = '13px Inter, sans-serif'; g.textAlign = 'right';
+    g.fillText(f.label, cx - 12, cy - 24);
   });
 
   // ── the record: drag against air speed, weight as a level line
   const pl = tr + 70, pr = Wd - 14, pt = top, pb = bot;
   if (pr - pl < 120) return;
-  const X = (u: number) => pl + (u / AIR_MAX) * (pr - pl), FY = (F: number) => pb - (Math.min(F, F_MAX) / F_MAX) * (pb - pt);
+  const X = (u: number) => pl + (u / AIR_MAX) * (pr - pl), FY = (F: number) => pb - (F / F_MAX) * (pb - pt);
   g.font = '12px ui-monospace, monospace'; g.fillStyle = c.faint; g.lineWidth = 1;
   for (let F = 0; F <= F_MAX; F += 200) {
     g.strokeStyle = c.grid; g.beginPath(); g.moveTo(pl, FY(F)); g.lineTo(pr, FY(F)); g.stroke();
@@ -107,15 +108,17 @@ export function drawTunnel(el: HTMLCanvasElement, c: Record<string, string>, air
   flyers.forEach((f, i) => {
     const dash = i === 0 ? [] : [6, 4];
     g.setLineDash(dash); g.strokeStyle = c.f; g.lineWidth = 2;
+    g.save(); g.beginPath(); g.rect(pl, pt - 2, pr - pl, pb - pt + 4); g.clip();
     g.beginPath();
     for (let u = 0; u <= AIR_MAX; u += 1) { const p = [X(u), FY(dragForce(u, f.cdA))]; u ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
-    g.stroke();
+    g.stroke(); g.restore();
     g.globalAlpha = 0.6; g.lineWidth = 1.5;
     const W = f.mass * G_EARTH;
     g.beginPath(); g.moveTo(pl, FY(W)); g.lineTo(pr, FY(W)); g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
-    g.fillStyle = c.f; g.textAlign = 'left'; g.font = '12px Inter, sans-serif';
-    g.fillText(`${f.label}'s weight`, pl + 6, FY(W) - 5);
-    g.fillStyle = c.f; g.beginPath(); g.arc(X(air), FY(dragForce(air, f.cdA)), 5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = c.f; g.textAlign = i === 0 ? 'left' : 'right'; g.font = '12px Inter, sans-serif';
+    g.fillText(`${f.label}'s weight`, i === 0 ? pl + 6 : pr - 6, FY(W) - 5);
+    const Dn = dragForce(air, f.cdA);
+    if (Dn <= F_MAX) { g.fillStyle = c.f; g.beginPath(); g.arc(X(air), FY(Dn), 5, 0, Math.PI * 2); g.fill(); }
   });
   g.strokeStyle = c.vel; g.lineWidth = 1.5; g.setLineDash([3, 3]);
   g.beginPath(); g.moveTo(X(air), pt); g.lineTo(X(air), pb); g.stroke(); g.setLineDash([]);

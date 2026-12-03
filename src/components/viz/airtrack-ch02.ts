@@ -43,10 +43,20 @@ export function drawGlider(g: CanvasRenderingContext2D, f: TrackFrame, gx: numbe
   const y = f.railY;
   g.fillStyle = c.surf; g.strokeStyle = c.ink; g.lineWidth = 2;
   g.beginPath(); g.moveTo(gx - 26, y - 2); g.lineTo(gx - 20, y - 20); g.lineTo(gx + 20, y - 20); g.lineTo(gx + 26, y - 2); g.closePath(); g.fill(); g.stroke();
-  arrow(g, gx, y - V_ROW, gx + v * pxv, y - V_ROW, c.v);
-  if (Math.abs(v * pxv) >= 3) text(g, 'v', gx + v * pxv + Math.sign(v) * 10, y - V_ROW + 5, c.v, v < 0 ? 'right' : 'left', 14, 600);
-  arrow(g, gx, y - A_ROW, gx + a * pxa, y - A_ROW, c.a);
-  if (Math.abs(a * pxa) >= 3) text(g, 'a', gx + a * pxa + Math.sign(a) * 18, y - A_ROW + 5, c.a, a < 0 ? 'right' : 'left', 14, 600);
+  // near a bumper an arrow slides along so its whole length stays on the canvas
+  const W = g.canvas.clientWidth;
+  const row = (L: number, at: number, col: string, name: string, gap: number) => {
+    const shift = Math.max(0, 6 - (gx + L)) - Math.max(0, gx + L - (W - 6)) + Math.max(0, 6 - gx) - Math.max(0, gx - (W - 6));
+    const x0 = gx + shift, x1 = x0 + L;
+    arrow(g, x0, y - at, x1, y - at, col);
+    if (Math.abs(L) >= 3) {
+      const out = x1 + Math.sign(L) * gap;
+      const inside = out > 14 && out < W - 14;
+      text(g, name, inside ? out : x0 - Math.sign(L) * 10, y - at + 5, col, (inside ? L < 0 : L > 0) ? 'right' : 'left', 14, 600);
+    }
+  };
+  row(v * pxv, V_ROW, c.v, 'v', 10);
+  row(a * pxa, A_ROW, c.a, 'a', 18);
 }
 
 /** Signed number with a true minus sign. */

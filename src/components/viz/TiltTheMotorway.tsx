@@ -23,12 +23,12 @@ export interface TiltTheMotorwayProps {
   explanation?: string;
 }
 
-const ROAD = 30;            // m of road drawn, horizontally
-const CAR_AT = 13;          // m along, horizontally
-const SC = 8 / 2400;        // m of arrow per newton
+const ROAD = 20;            // m of road drawn, horizontally
+const CAR_AT = 8;           // m along, horizontally
+const SC = 9 / 2400;        // m of arrow per newton
 const SECONDS = 12;
 const PLAY = 2;
-const MAX_GRADE = 0.3;
+const MAX_GRADE = 0.25;
 type Phase = 'ready' | 'running' | 'done';
 
 const opts = (grade: number) => ({ power: CAR_P.power, grade });
@@ -43,7 +43,7 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
   const [phase, setPhase] = useState<Phase>('ready');
   const v0 = CAR_P.holdSpeed;
   const run = useMemo(() => carRun(opts(grade), v0, SECONDS), [grade, v0]);
-  const [v, setV] = useState(v0);
+  const [v, setV] = useState<number>(v0);
   const marks = useRef<SVGGElement>(null);
   const reveal = useRef<SVGRectElement>(null);
   const stage = useRef<StageApi | null>(null);
@@ -83,8 +83,8 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
   const at = (base: Vec, along: number, up: number): Vec => [base[0] + u[0] * along + n[0] * up, base[1] + u[1] * along + n[1] * up];
   const carBase: Vec = [CAR_AT, CAR_AT * grade];
   const push = carDrive(v, o), hill = carHillForce(o), air = carAirForce(v, o);
-  const A = at(carBase, -(push * SC) / 2, 3.2);
-  const B = at(A, push * SC, -0.8);
+  const A = at(carBase, -(push * SC) / 2, 4.3);
+  const B = at(A, push * SC, -1.4);
   const Bh = at(B, -hill * SC, 0), Ba = at(Bh, -air * SC, 0);
   const finished = phase === 'done';
   const vEnd = run[run.length - 1].v;
@@ -109,7 +109,7 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
         </div>
         {id && <CheckBar verdict={task.verdict} done={task.done} onCheck={() => task.check(ok, { grade })} miss={miss} hit={explanation} />}
       </div>}>
-      <Stage x={[-1, 33]} y={[-1.2, 12.2]} height={290} equal
+      <Stage x={[-1, 22]} y={[-1, 8.6]} height={300} equal
         label={`Car flat out on a ${pct(grade)} percent grade at ${v.toFixed(1)} metres per second`}>
         {(s) => { stage.current = s; const deg = (th * 180) / Math.PI; return <>
           <line x1={s.sx(0)} x2={s.sx(ROAD + 1)} y1={s.sy(0)} y2={s.sy(0)} stroke={C.grid} strokeDasharray="4 5" />
@@ -117,7 +117,7 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
             <rect x={s.sx(0)} y={s.sy(0)} width={s.len(ROAD / Math.cos(th))} height={s.len(0.6)} fill={C.grid} opacity={0.5} />
             <line x1={s.sx(0)} x2={s.sx(ROAD / Math.cos(th))} y1={s.sy(0)} y2={s.sy(0)} stroke={C.rule} strokeWidth={2.5} />
             <svg x={s.sx(0)} y={s.sy(0)} width={s.len(ROAD / Math.cos(th))} height={s.len(0.6)} overflow="hidden">
-              <g ref={marks}>{Array.from({ length: 14 }, (_, k) => <line key={k} x1={s.len(k * 3)} x2={s.len(k * 3 + 1.2)} y1={s.len(0.3)} y2={s.len(0.3)} stroke={C.faint} strokeWidth={2} />)}</g>
+              <g ref={marks}>{Array.from({ length: 10 }, (_, k) => <line key={k} x1={s.len(k * 3)} x2={s.len(k * 3 + 1.2)} y1={s.len(0.3)} y2={s.len(0.3)} stroke={C.faint} strokeWidth={2} />)}</g>
             </svg>
           </g>
           <g transform={`rotate(${-deg} ${s.sx(carBase[0])} ${s.sy(carBase[1])})`}>
@@ -125,10 +125,10 @@ export default function TiltTheMotorway({ id, prompt, startGrade = 0.08, explana
             <path d={`M${s.sx(carBase[0] - 1.2)},${s.sy(carBase[1] + 1.05)}L${s.sx(carBase[0] - 0.6)},${s.sy(carBase[1] + 1.6)}L${s.sx(carBase[0] + 0.7)},${s.sy(carBase[1] + 1.6)}L${s.sx(carBase[0] + 1.3)},${s.sy(carBase[1] + 1.05)}`} fill="none" stroke={C.ink} strokeWidth={2} />
             {[-1.3, 1.3].map((w) => <circle key={w} cx={s.sx(carBase[0] + w)} cy={s.sy(carBase[1] + 0.36)} r={s.len(0.36)} fill={C.surface} stroke={C.soft} strokeWidth={2} />)}
           </g>
-          <Arrow s={s} from={A} to={B} color={C.force} label={`engine ${fmtN(push)}`} labelSide={1} />
+          <Arrow s={s} from={A} to={B} color={C.force} label={`engine ${fmtN(push)}`} labelSide={-1} />
           <Arrow s={s} from={B} to={Bh} color={C.force} label={`gravity ${fmtN(hill)}`} labelSide={-1} />
-          <Arrow s={s} from={Bh} to={Ba} color={C.force} width={2} label={`air ${fmtN(air)}`} labelSide={1} />
-          {(() => { const p = at(A, 0, 0.45), q = at(A, 0, -1.25); return <line x1={s.sx(p[0])} y1={s.sy(p[1])} x2={s.sx(q[0])} y2={s.sy(q[1])} stroke={C.soft} strokeDasharray="3 3" />; })()}
+          <Arrow s={s} from={Bh} to={Ba} color={C.force} width={2} label={`air ${fmtN(air)}`} labelSide={-1} />
+          {(() => { const p = at(A, 0, 0.4), q = at(A, 0, -1.8); return <line x1={s.sx(p[0])} y1={s.sy(p[1])} x2={s.sx(q[0])} y2={s.sy(q[1])} stroke={C.soft} strokeDasharray="3 3" />; })()}
           <text x={s.sx(ROAD) + 14} y={s.sy(ROAD * grade) + 24} textAnchor="end" fontSize={14} fill={C.soft} fontFamily="var(--font-mono)">{pct(grade)} %</text>
           {phase !== 'running' && <Handle s={s} at={[ROAD, ROAD * grade]} onChange={tilt} step={ROAD / 100} clamp={(p) => [ROAD, p[1]]} label="Grade of the road: drag the top of the hill" />}
         </>; }}

@@ -31,7 +31,7 @@ export interface FerryAcrossTheCurrentProps {
   explanation?: string;
 }
 
-const K = 6;          // m of arrow per m/s
+const K = 7;          // m of arrow per m/s
 const PIER = 6;       // pier length, m
 const SPEEDUP = 6;    // simulated seconds per real second
 const STROBE = 5;     // s between raft-to-boat lines
@@ -57,7 +57,7 @@ export default function FerryAcrossTheCurrent({
   const hullPoints = (s: StageApi, at: Vec, h: number) => {
     const b = boatThroughWater(1, h), n: Vec = [b[1], -b[0]];
     const p = (f: number, q: number): string => `${s.sx(at[0] + b[0] * f + n[0] * q)},${s.sy(at[1] + b[1] * f + n[1] * q)}`;
-    return [p(5, 0), p(1.5, 1.9), p(-4, 1.9), p(-4, -1.9), p(1.5, -1.9)].join(' ');
+    return [p(7, 0), p(2.5, 2.8), p(-6, 2.8), p(-6, -2.8), p(2.5, -2.8)].join(' ');
   };
 
   // One loop for the water and the trip. It lives in refs; React hears at ~8 Hz.
@@ -180,7 +180,11 @@ export default function FerryAcrossTheCurrent({
             <Arrow s={s} from={[0, 0]} to={[run.ground[0] * K, run.ground[1] * K]} color={C.velocity} width={4}
               label={`= over ground ${run.groundSpeed.toFixed(1)} m/s`} labelSide={-1} />
           </g>}
-          {!run && <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} label={`${boat} m/s through water`} />}
+          {!run && <g>
+            <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} />
+            <text x={s.sx(tip[0] / 2) + (tip[0] > 0 ? -12 : 12)} y={s.sy(tip[1] / 2)} textAnchor={tip[0] > 0 ? 'end' : 'start'} fontSize={13} fontWeight={600}
+              fill={C.velocity} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{boat} m/s through water</text>
+          </g>}
           {!going && !task.done && <Handle s={s} at={tip} step={0.5} label="Bow: drag to turn the ferry" onChange={edit} color={C.velocity}
             clamp={(p) => { const m = Math.hypot(p[0], p[1]) || 1; return [p[0] / m * boat * K, Math.max(0.1, p[1]) / m * boat * K]; }} />}
         </>; }}

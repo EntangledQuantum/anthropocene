@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { FAN_TRACK, fanRun, fanState } from '../../lib/physics/signs-ch02.ts';
+import { FAN_TRACK, fanRun, fanState, turnTime } from '../../lib/physics/signs-ch02.ts';
 import { C, CheckBar, Meter, SceneCard, useTask } from './scene.tsx';
 import { local, prep, readColors, text, type Colors } from './line-canvas.ts';
 import { A_ROW, drawGlider, drawRail, drawVStrip, signed, trackFrame } from './airtrack-ch02.ts';
@@ -31,7 +31,7 @@ export interface AimTheFanProps {
 }
 
 type Phase = 'ready' | 'running' | 'done';
-const DURATION = 6.5, AMAX = 3, SNAP = 0.25, PXV = 14, PXA = 40, STRIP_T = 7, STRIP_V = 10;
+const DURATION = 6.5, AMAX = 2.5, SNAP = 0.25, PXV = 14, PXA = 32, STRIP_T = 7, STRIP_V = 10;
 type Run = ReturnType<typeof fanRun> & { a: number };
 
 export default function AimTheFan({ id, prompt, v0 = -3, a: a0 = 0, turnAt, tolerance = 0.2, explanation }: AimTheFanProps) {
@@ -127,7 +127,8 @@ export default function AimTheFan({ id, prompt, v0 = -3, a: a0 = 0, turnAt, tole
     : r.tTurn !== null ? `With a = ${a} m/s² it turned round at ${r.tTurn.toFixed(1)} s, ${Math.abs(late).toFixed(1)} s ${late > 0 ? 'late' : 'early'}.`
       : shown.a === 0 ? `With the fan off it coasted at ${Math.abs(v0).toFixed(1)} m/s${r.bump ? ` into the ${r.bump.side} bumper` : ''} and never turned.`
         : shown.a * v0 > 0 ? `With a = ${a} m/s² it sped up${r.bump ? ` and hit the ${r.bump.side} bumper at ${r.bump.t.toFixed(1)} s doing ${r.endSpeed.toFixed(1)} m/s` : ` to ${r.endSpeed.toFixed(1)} m/s`}. It never turned.`
-          : `With a = ${a} m/s² it was still slowing, at ${r.endSpeed.toFixed(1)} m/s, when it hit the ${r.bump?.side ?? 'end'} bumper.`;
+          : r.bump ? `With a = ${a} m/s² it was still slowing, at ${r.endSpeed.toFixed(1)} m/s, when it hit the ${r.bump.side} bumper.`
+            : `With a = ${a} m/s² it was still slowing, at ${r.endSpeed.toFixed(1)} m/s, when the run ended. It would turn round at ${turnTime(v0, shown.a)!.toFixed(1)} s${turnAt !== undefined ? `, ${(turnTime(v0, shown.a)! - turnAt).toFixed(1)} s late` : ''}.`;
 
   return (
     <SceneCard id={graded ? id : undefined} prompt={prompt}

@@ -1,0 +1,6 @@
+---
+// @graded — place the catcher where the heavy piece of a burst shell lands, then fire.
+import Island, { type CatchTheOtherHalfProps } from '../viz/CatchTheOtherHalf.tsx';
+const props = Astro.props as CatchTheOtherHalfProps;
+---
+<Island client:visible {...props} />

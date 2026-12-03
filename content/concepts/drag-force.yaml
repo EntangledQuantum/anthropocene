@@ -1,0 +1,10 @@
+title: 'Quadratic drag'
+blurb: 'Air pushes back on anything moving through it, against the motion, and for a skydiver, a ball or a raindrop it pushes with the square of the speed past the body. Twice the speed, four times the drag.'
+notation: 'D = \tfrac12\,\rho\,C_d A\,v^2'
+tags:
+  - 'up-ch5'
+misconceptions:
+  - id: 'drag-grows-like-speed'
+    name: 'Drag grows in proportion to speed.'
+    signal: 'Expects a diver 1.5 times as heavy to fall 1.5 times as fast, or a car at twice the speed to meet twice the air resistance.'
+    correction: 'For anything bigger than a dust grain moving faster than a walk, drag grows with the square of the speed. To push back 1.5 times harder the air needs only √1.5 ≈ 1.22 times the speed, and doubling the speed quadruples the drag. Proportional drag is the right model only for tiny, slow things such as fog droplets.'

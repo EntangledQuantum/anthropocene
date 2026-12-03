@@ -99,6 +99,8 @@ describe('chapter 7 lesson 3: every valley floor is a spring', () => {
     const far = timeMatch(valleyStiffness(), VALLEY.far);
     expect(far.matched).toBe(false);
     expect(far.valley / far.spring).toBeGreaterThan(1.7); // walls flatten: much slower
+    expect(far.valley).toBeCloseTo(2.64, 2); // the lesson quotes 2.64 s against 1.44 s
+    expect(far.spring).toBeCloseTo(1.44, 2);
     // The slowdown grows steadily with the release.
     expect(valleyPeriod(0.5)).toBeGreaterThan(valleyPeriod(0.15));
     expect(valleyPeriod(0.95)).toBeGreaterThan(valleyPeriod(0.5));
@@ -127,6 +129,7 @@ describe('chapter 7 lesson 3: the pencil on its tip', () => {
   it('1 mm off falls in 0.7 s; even balanced to one atom it falls inside 2.5 s', () => {
     expect(fallTime(1e-3)!).toBeCloseTo(0.71, 2);
     expect(fallTime(1e-10)!).toBeLessThan(2.5);
+    expect(fallTime(1e-10)!).toBeCloseTo(2.49, 2);
     // The 2 s target needs a balance within about a nanometre.
     expect(fallTime(1e-8)!).toBeLessThan(2);
     expect(fallTime(1e-9)!).toBeGreaterThan(2);

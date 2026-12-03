@@ -1,0 +1,18 @@
+title: 'Terminal speed'
+blurb: 'A falling body speeds up only until drag has grown to equal its weight. That speed is set by mass per unit of drag area, so in one shape four times the mass falls twice as fast, and a smaller body needs less ballast to keep up.'
+notation: 'v_t = \sqrt{\dfrac{2mg}{\rho\,C_d A}}'
+tags:
+  - 'up-ch5'
+misconceptions:
+  - id: 'same-shape-falls-together'
+    name: 'Heavy and light bodies of the same shape fall together, even through air.'
+    signal: 'Quotes Galileo for two skydivers in identical suits and predicts the same terminal speed.'
+    correction: 'Galileo is right in a vacuum, where the only force is weight and it scales with mass. Air adds drag, which depends on size, shape and speed but not on mass. The heavier diver needs more drag to balance, so it keeps speeding up for longer and settles faster: √1.5 ≈ 1.22 times faster for 1.5 times the mass.'
+  - id: 'canopy-lifts-you'
+    name: 'Opening a parachute sends you upward for a moment.'
+    signal: 'Trusts the video from a falling camera, where the jumper shoots up out of the frame as the canopy opens.'
+    correction: 'The camera is still falling at terminal speed, so anything that slows down appears to rise. Against the ground the jumper never stops going down. What flips is the acceleration: drag grows far past the weight, so the net force points up while the velocity still points down.'
+  - id: 'ballast-matches-mass'
+    name: 'To fall with a heavier friend, carry the difference in mass.'
+    signal: 'Gives a 55 kg flyer 30 kg of lead to match an 85 kg flyer, ignoring that she is also smaller.'
+    correction: 'What has to match is mass per unit of drag area. A smaller body meets less drag at every speed, so it needs less ballast than the mass gap: 13 kg, not 30 kg, for a flyer with four fifths of her friend''s drag area.'

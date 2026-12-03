@@ -1,0 +1,14 @@
+title: 'Reference frame'
+blurb: 'A velocity is a report from a narrator. The bank, a drifting raft and a walker each give a different, equally true velocity for the same motion; changing narrator means subtracting the narrator''s own velocity.'
+notation: '\vec v_{A/\text{new}} = \vec v_{A/\text{old}} - \vec v_{\text{new}/\text{old}}'
+tags:
+  - 'up-ch3'
+misconceptions:
+  - id: 'relative-velocity-is-a-trick'
+    name: 'The ground holds the true velocity; any other narrator''s velocity is an illusion or a trick.'
+    signal: 'Says the person on the bank is right and the raft is wrong about which way the ferry goes, or calls the raft''s view "only apparent".'
+    correction: 'Both report the same motion from different places. The raft drifts with the water, so it sees only the boat''s motion through the water: straight out along the bow. The bank adds the water''s own velocity and sees a diagonal. Neither is privileged; you pick the narrator in which the problem is simple.'
+  - id: 'rain-falls-straight-for-everyone'
+    name: 'Rain that falls straight down falls straight down for a walker too.'
+    signal: 'Holds the umbrella upright while walking and is surprised by wet shins.'
+    correction: 'For the walker, every drop also moves backward at the walking speed. The rain they meet is v(rain) − v(walker), slanted toward them from the front, so the umbrella has to lean into it.'

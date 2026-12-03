@@ -1,0 +1,6 @@
+---
+// @graded — with `id` and a `goal`, the scene checks itself: land opposite, or cross quickest.
+import Island, { type FerryAcrossTheCurrentProps } from '../viz/FerryAcrossTheCurrent.tsx';
+const props = Astro.props as FerryAcrossTheCurrentProps;
+---
+<Island client:visible {...props} />

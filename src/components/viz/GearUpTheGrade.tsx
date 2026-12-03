@@ -114,7 +114,7 @@ export default function GearUpTheGrade({ id, prompt, explanation }: GearUpTheGra
         </div>
         {id && <CheckBar verdict={task.verdict} done={task.done} onCheck={() => task.check(ok, { gear })} miss={miss} hit={explanation} />}
       </div>}>
-      <Stage x={[-3.2, 3.6]} y={[-0.9, 2.5]} height={300} equal
+      <Stage x={[-2.6, 3.0]} y={[-0.7, 2.3]} height={300} equal
         label={`Rider on a 10 percent hill in gear ${gear}, ${shown.v.toFixed(1)} metres per second, ${shown.x.toFixed(0)} of ${BIKE.hill} metres up`}>
         {(s) => { stage.current = s; const deg = (THETA * 180) / Math.PI; return <>
           <g transform={`rotate(${-deg} ${s.sx(0)} ${s.sy(0)})`}>
@@ -141,8 +141,8 @@ export default function GearUpTheGrade({ id, prompt, explanation }: GearUpTheGra
               </>
               : <text x={s.sx(0)} y={s.sy(2.15)} textAnchor="middle" fontSize={15} fill={C.warn}>stalled {run.x.toFixed(1)} m up: foot down</text>}
           </g>
-          <text x={s.sx(-3.05)} y={s.sy(2.25)} fontSize={13} fill={C.faint}>10 % grade</text>
-          <text x={s.sx(3.45)} y={s.sy(2.25)} textAnchor="end" fontSize={13} fill={C.faint} fontFamily="var(--font-mono)">
+          <text x={s.sx(-2.5)} y={s.sy(2.1)} fontSize={13} fill={C.faint}>10 % grade</text>
+          <text x={s.sx(2.9)} y={s.sy(2.1)} textAnchor="end" fontSize={13} fill={C.faint} fontFamily="var(--font-mono)">
             {Math.min(shown.x, BIKE.hill).toFixed(1)} of {BIKE.hill} m up{finished && !run.stalled ? ` in ${run.t.toFixed(1)} s` : ''}
           </text>
         </>; }}

@@ -1,0 +1,6 @@
+---
+// @graded — park a raft so that, when the person walks to its far end, it just reaches the dock.
+import Island, { type ParkTheRaftProps } from '../viz/ParkTheRaft.tsx';
+const props = Astro.props as ParkTheRaftProps;
+---
+<Island client:visible {...props} />
