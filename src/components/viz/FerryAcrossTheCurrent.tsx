@@ -179,6 +179,7 @@ export default function FerryAcrossTheCurrent({
               <text x={s.sx(at[0]) + dx} y={s.sy(at[1]) + dy} textAnchor={anchor} fontSize={13} fontWeight={600} fill={color}
                 stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{text}</text>;
             return <g>
+              {current >= boat && <line x1={s.sx(0)} x2={s.sx(0)} y1={s.sy(0)} y2={s.sy(width)} stroke={C.faint} strokeDasharray="2 5" />}
               {current >= boat && <circle cx={s.sx(current * K)} cy={s.sy(0)} r={s.len(boat * K)} fill="none" stroke={C.faint} strokeDasharray="2 5" />}
               <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} dash="6 4" />
               <Arrow s={s} from={tip} to={w} color={C.soft} />

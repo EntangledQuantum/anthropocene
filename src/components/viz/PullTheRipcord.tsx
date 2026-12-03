@@ -194,7 +194,7 @@ export default function PullTheRipcord({
   const miss = phase.current === 'ready' ? 'Jump first.'
     : lv === null ? 'Still in the air. Check once you land.'
       : pa === null ? `You never pulled, and hit the ground at ${lv.toFixed(1)} m/s.`
-        : lv > limit! ? `You pulled at ${pa.toFixed(0)} m and hit the ground at ${lv.toFixed(1)} m/s: the canopy was ${open < 1 ? `only ${(open * 100).toFixed(0)}% open` : 'open but had not finished slowing you'}.`
+        : lv > limit! ? `You pulled at ${pa.toFixed(0)} m and hit the ground at ${lv.toFixed(1)} m/s: ${open < 1 ? `the canopy had been opening for only ${(open * inflate).toFixed(1)} of its ${inflate} s` : 'the canopy was open but had not finished slowing you'}.`
           : `A soft ${lv.toFixed(1)} m/s, but you pulled at ${pa.toFixed(0)} m and spent ${(st.t - st.pulledAt!).toFixed(0)} s drifting under the canopy. You can fall further first.`;
   const label = phase.current === 'ready' ? 'Jump' : phase.current === 'done' ? 'Jump again' : canopy && st.pulledAt === null ? 'Pull' : canopy ? 'Canopy pulled' : 'Falling…';
 

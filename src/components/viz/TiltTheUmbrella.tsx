@@ -25,7 +25,7 @@ export interface TiltTheUmbrellaProps {
 }
 
 const SLOW = 0.5;   // simulated seconds per real second
-const VK = 0.2;     // m of arrow per m/s
+const VK = 0.25;    // m of arrow per m/s
 const SPLASH = 'var(--color-rose)';
 const half = WALKER.bodyW / 2;
 
@@ -146,18 +146,25 @@ export default function TiltTheUmbrella({ id, prompt, tilt = 0, explanation }: T
             <line x1={X(WALKER.hand[0])} y1={s.sy(WALKER.hand[1])} x2={X(cp.centre[0] + axis[0] * 0.3)} y2={s.sy(cp.centre[1] + axis[1] * 0.3)} stroke={C.soft} strokeWidth={2.5} />
             <path d={`M${X(cp.back[0])},${s.sy(cp.back[1])}Q${X(cp.centre[0] + axis[0] * 0.5)},${s.sy(cp.centre[1] + axis[1] * 0.5)} ${X(cp.front[0])},${s.sy(cp.front[1])}Z`}
               fill={C.surface} stroke={C.ink} strokeWidth={2} />
-            {phase === 'idle' && <Arrow s={s} from={[STROLL.start + 0.35, 1.0]} to={[STROLL.start + 0.35 + STROLL.walk * VK * 2, 1.0]} color={C.velocity} label={`you ${STROLL.walk} m/s`} />}
+            {phase === 'idle' && <Arrow s={s} from={[STROLL.start + 0.35, 1.0]} to={[STROLL.start + 0.35 + STROLL.walk * VK, 1.0]} color={C.velocity} label={`you ${STROLL.walk} m/s`} />}
           </g>
           <g ref={marks} />
           {phase === 'done' && (() => {
-            // Tip to tail, ending on the canopy: rain over ground + (− you) = rain as you meet it.
-            const end: Vec = [cp.centre[0] + offset + STROLL.start, cp.centre[1]];
-            const p0: Vec = [end[0] - rel[0] * VK, end[1] - rel[1] * VK];
-            const mid: Vec = [p0[0], p0[1] - STROLL.rain * VK];
+            // Tip to tail, behind the walker: rain over ground + (− you) = rain as you meet it.
+            // Its slanted side is the direction the shaft has to point along.
+            const E: Vec = [STROLL.start + offset - 2.0, 1.35];
+            const p0: Vec = [E[0] - rel[0] * VK, E[1] - rel[1] * VK];
+            const mid: Vec = [p0[0], E[1]];
+            const tag = (at: Vec, dx: number, dy: number, anchor: 'start' | 'middle' | 'end', color: string, text: string) =>
+              <text x={s.sx(at[0]) + dx} y={s.sy(at[1]) + dy} textAnchor={anchor} fontSize={13} fontWeight={600} fill={color}
+                stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{text}</text>;
             return <g>
-              <Arrow s={s} from={p0} to={mid} color={C.velocity} dash="6 4" label="rain" labelSide={-1} />
-              <Arrow s={s} from={mid} to={end} color={C.soft} label="− you" labelSide={-1} />
-              <Arrow s={s} from={p0} to={end} color={C.velocity} width={3.5} label="rain as you meet it" />
+              <Arrow s={s} from={p0} to={mid} color={C.velocity} dash="6 4" />
+              <Arrow s={s} from={mid} to={E} color={C.soft} />
+              <Arrow s={s} from={p0} to={E} color={C.velocity} width={3.5} />
+              {tag([p0[0], (p0[1] + mid[1]) / 2], 8, 4, 'start', C.velocity, `rain ${STROLL.rain} m/s`)}
+              {tag([(mid[0] + E[0]) / 2, E[1]], 0, 20, 'middle', C.soft, `− you ${STROLL.walk} m/s`)}
+              {tag([(p0[0] + E[0]) / 2, (p0[1] + E[1]) / 2], -10, 0, 'end', C.velocity, 'rain as you meet it')}
             </g>;
           })()}
           {phase !== 'walk' && !task.done && <Handle s={s} at={[knob[0] + STROLL.start + offset, knob[1]]} step={0.05} label="Umbrella: drag to tilt it"
