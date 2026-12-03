@@ -1,0 +1,13 @@
+title: 'Stable, unstable and neutral equilibrium'
+blurb: 'An object rests wherever U is flat. Whether it stays after a nudge is read from how U curves there: a valley pushes it back, a crest pushes it away, a flat stretch does neither.'
+notation: 'U''(x_0) = 0;\quad U''''(x_0) > 0 \text{ stable},\; < 0 \text{ unstable},\; = 0 \text{ neutral}'
+tags: ['up-ch7']
+misconceptions:
+  - id: 'up-ch07-equilibrium-means-stays'
+    name: 'Something that falls over at the slightest touch was never in equilibrium.'
+    signal: 'Says a pencil balanced perfectly on its tip, or a cart resting on a crest, is not in equilibrium.'
+    correction: 'Equilibrium only asks that the forces cancel right now. A perfectly upright pencil has no net force and no net torque, so it stays. Whether a small tilt dies away or grows is a separate property, stability.'
+  - id: 'up-ch07-forces-mean-no-equilibrium'
+    name: 'An object with gravity pulling on it cannot be in equilibrium.'
+    signal: 'Rules out equilibrium because a force such as weight is acting.'
+    correction: 'Equilibrium means the forces add to zero, not that there are none. On the pencil the table pushes up exactly as hard as gravity pulls down, along the same line.'

@@ -38,6 +38,7 @@ function cssVar(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#ccc';
 }
 
+const side = (x: number) => (Math.abs(x) < 0.005 ? 'm, under the clip' : `m ${x < 0 ? 'behind' : 'ahead'}`);
 const where = (x: number) => (Math.abs(x) < 0.005 ? 'right under the clip' : `${Math.abs(x).toFixed(2)} m ${x < 0 ? 'behind' : 'ahead of'} the clip`);
 
 export default function DropInTheCarriage({
@@ -134,6 +135,11 @@ export default function DropInTheCarriage({
     const cx = smp.clipX;
     g.strokeStyle = k.soft; g.lineWidth = 2; g.fillStyle = k.surf;
     g.beginPath(); g.roundRect(TX(cx - CAR_HALF), TY(h + 0.3), CAR_HALF * 2 * top.pm, (h + 0.3) * top.pm, 4); g.fill(); g.stroke();
+    // windows and wheels, so it reads as a carriage
+    g.strokeStyle = k.grid; g.lineWidth = 1;
+    for (const wx of [-1.9, -0.9, 0.5, 1.5]) g.strokeRect(TX(cx + wx), TY(h - 0.25), 0.55 * top.pm, 0.7 * top.pm);
+    g.strokeStyle = k.soft; g.lineWidth = 1.5;
+    for (const wx of [-1.8, -1.2, 1.2, 1.8]) { g.beginPath(); g.arc(TX(cx + wx), top.floor + 3, 4, 0, Math.PI * 2); g.stroke(); }
     clip(g, TX(cx), TY(h), k.ink);
     // the carriage's acceleration, above its roof
     arrowH(g, TX(cx) - a * 7, TY(h + 0.3) - 10, TX(cx) + a * 7, k.acc, `speeding up at ${a} m/s²`);
@@ -194,8 +200,8 @@ export default function DropInTheCarriage({
     <SceneCard id={id} prompt={prompt}
       footer={<div style={{ display: 'grid', gap: 14 }}>
         <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'end' }}>
-          <Meter label="Cup" value={where(shown.cup)} color={C.ink} />
-          <Meter label="Ball landed" value={shown.landed ? where(run.landInside) : '—'} color={C.position} />
+          <Meter label="Cup centre" value={Math.abs(shown.cup).toFixed(2)} unit={side(shown.cup)} color={C.ink} />
+          <Meter label="Ball landed" value={shown.landed ? Math.abs(run.landInside).toFixed(2) : '—'} unit={shown.landed ? side(run.landInside) : undefined} color={C.position} />
           <span style={{ marginLeft: 'auto', display: 'flex', gap: 10 }}>
             {(!id || task.done) && <button type="button" className={id ? 'anth-btn' : 'anth-btn anth-btn-primary'} onClick={drop} disabled={shown.running}>Open the clip</button>}
             <button type="button" className="anth-btn" onClick={reset}>Start over</button>

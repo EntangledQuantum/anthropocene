@@ -32,7 +32,7 @@ interface Run { elapsed: number; swings: number; period: number }
 const DT = 1 / 600;
 const PX_PER_M = 190;
 const PIVOT: readonly [number, number] = [170, 26];
-const STRIP = { left: 56, right: 600, y: 300, lo: 1.7, hi: 2.32 };
+const STRIP = { left: 56, right: 600, y: 352, lo: 1.7, hi: 2.32 };
 
 export default function TimeTheSwings({ id, prompt, length = 1, tolerance = 0.02, explanation }: TimeTheSwingsProps) {
   const task = useTask(id, 'time-the-swings');
@@ -125,14 +125,14 @@ export default function TimeTheSwings({ id, prompt, length = 1, tolerance = 0.02
             hit={<>{explanation} <span style={{ color: C.ink }}>The true period is {T.toFixed(3)} s.</span></>} />}
         </div>
       }>
-      <svg viewBox="0 0 640 340" role="img" style={{ width: '100%', display: 'block', fontFamily: 'var(--font-sans)' }}
+      <svg viewBox="0 0 640 384" role="img" style={{ width: '100%', display: 'block', fontFamily: 'var(--font-sans)' }}
         aria-label={`Pendulum ${length} metre long and a stopwatch. ${running ? 'Watch running.' : 'Watch stopped.'} ${runs.length} runs timed.`}>
         {/* the pendulum, its release arc and the timing mark */}
         <line x1={PIVOT[0] - 70} x2={PIVOT[0] + 70} y1={PIVOT[1]} y2={PIVOT[1]} stroke={C.rule} strokeWidth={3} />
         <path d={`M${PIVOT[0] - Lpx * Math.sin(RELEASE)},${PIVOT[1] + Lpx * Math.cos(RELEASE)} A${Lpx},${Lpx} 0 0 0 ${PIVOT[0] + Lpx * Math.sin(RELEASE)},${PIVOT[1] + Lpx * Math.cos(RELEASE)}`}
           fill="none" stroke={C.grid} strokeDasharray="3 5" />
         <line x1={PIVOT[0]} x2={PIVOT[0]} y1={PIVOT[1] + Lpx - 26} y2={PIVOT[1] + Lpx + 28} stroke={C.warn} strokeWidth={1.5} strokeDasharray="4 3" />
-        <text x={PIVOT[0] + 8} y={PIVOT[1] + Lpx + 26} fontSize={12} fill={C.faint}>timing mark</text>
+        <text x={PIVOT[0]} y={PIVOT[1] + Lpx + 46} textAnchor="middle" fontSize={12} fill={C.faint}>timing mark</text>
         <line ref={str} x1={PIVOT[0]} y1={PIVOT[1]} x2={PIVOT[0]} y2={PIVOT[1] + Lpx} stroke={C.soft} strokeWidth={1.5} />
         <circle cx={PIVOT[0]} cy={PIVOT[1]} r={4} fill={C.soft} />
         <g ref={bob}><circle r={14} fill={C.surface} stroke={C.position} strokeWidth={2.5} /></g>

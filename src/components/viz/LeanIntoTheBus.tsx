@@ -109,14 +109,21 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     const moving = s.running || s.over;
     const aNow = moving ? a : 0;
 
-    // ── outside the windows: posts on the pavement slide back as the bus gains ground
+    // ── outside the windows: lamp posts on the pavement slide back as the bus gains ground
     const gone = 0.5 * a * s.t * s.t;
-    g.strokeStyle = k.grid; g.lineWidth = 1.5;
-    g.strokeRect(X(-2.3), Y(1.85), (4.6) * pm, 0.85 * pm);
-    g.save(); g.beginPath(); g.rect(X(-2.3), Y(1.85), 4.6 * pm, 0.85 * pm); g.clip();
-    g.strokeStyle = k.faint; g.lineWidth = 3;
-    for (let p = -12; p < 30; p += 1.6) { const x = X(p - gone - 2); g.beginPath(); g.moveTo(x, Y(1.0)); g.lineTo(x, Y(1.85)); g.stroke(); }
+    const wTop = 1.85, wBot = 1.0;
+    g.save(); g.beginPath();
+    for (const wx of [-2.3, -0.75, 0.8]) g.rect(X(wx), Y(wTop), 1.4 * pm, (wTop - wBot) * pm);
+    g.clip();
+    g.strokeStyle = k.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(0, Y(1.15)); g.lineTo(Wd, Y(1.15)); g.stroke();
+    g.strokeStyle = k.faint; g.lineWidth = 2;
+    for (let p = -12; p < 40; p += 2.2) {
+      const x = X(p - gone - 2);
+      g.beginPath(); g.moveTo(x, Y(1.15)); g.lineTo(x, Y(1.75)); g.lineTo(x + 8, Y(1.75)); g.stroke();
+    }
     g.restore();
+    g.strokeStyle = k.soft; g.lineWidth = 1.5;
+    for (const wx of [-2.3, -0.75, 0.8]) g.strokeRect(X(wx), Y(wTop), 1.4 * pm, (wTop - wBot) * pm);
     // floor, ceiling rail
     g.strokeStyle = k.rule; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, floor); g.lineTo(Wd, floor); g.stroke();
@@ -139,17 +146,20 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     const H = PASSENGER.com, b = PASSENGER.halfFoot;
     g.strokeStyle = k.ink; g.lineWidth = 4; g.lineCap = 'round';
     g.beginPath(); g.moveTo(X(-b), floor); g.lineTo(X(b + 0.05), floor - 2); g.stroke(); // foot
-    const hip = P(0.92), sh = P(1.42), hd = P(1.62), hand = P(0.85);
+    const hip = P(0.92), sh = P(1.42), hd = P(1.62);
+    const perp = (pt: [number, number], d: number): [number, number] => [pt[0] + Math.cos(th) * d * pm, pt[1] + Math.sin(th) * d * pm];
     g.lineWidth = 3.5;
-    g.beginPath(); g.moveTo(X(0), floor - 3); g.lineTo(...hip); g.lineTo(...sh); g.stroke();
-    g.beginPath(); g.moveTo(...sh); g.lineTo(hand[0] + 6, hand[1]); g.stroke();
+    g.beginPath(); g.moveTo(X(-0.04), floor - 3); g.lineTo(...hip); g.lineTo(X(0.04), floor - 3); g.stroke(); // legs
+    g.beginPath(); g.moveTo(...hip); g.lineTo(...sh); g.stroke(); // body
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(...sh); g.lineTo(...perp(P(0.95), 0.08)); g.stroke(); // arm at her side
     g.beginPath(); g.arc(hd[0], hd[1], 0.11 * pm, 0, Math.PI * 2); g.stroke();
     const com = P(H);
     g.fillStyle = k.ink; g.beginPath(); g.arc(com[0], com[1], 4, 0, Math.PI * 2); g.fill();
     // her weight, from the middle
     const NPX = (0.75 * pm) / (PASSENGER.mass * G_EARTH);
     const Wt = PASSENGER.mass * G_EARTH;
-    arrow(g, com[0] - 16, com[1], com[0] - 16, com[1] + Wt * NPX, k.f, `Earth ${Wt.toFixed(0)} N`, 'left');
+    arrow(g, com[0], com[1], com[0], com[1] + Wt * NPX, k.f, `Earth ${Wt.toFixed(0)} N`, 'left');
     // the floor's push, while the bus pulls away
     if (moving && !s.body.fallen && stands(th, aNow)) {
       const fx = pushLineFoot(th, aNow);
@@ -168,7 +178,7 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     }
     if (!moving) {
       g.fillStyle = k.faint; g.font = '12px Inter, sans-serif'; g.textAlign = 'left';
-      g.fillText('drag her head to lean', hd[0] + 0.16 * pm, hd[1] - 4);
+      g.fillText('drag her head to lean', hd[0] + 0.18 * pm, Y(2.1) + 16);
     }
   };
 

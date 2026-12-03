@@ -1,0 +1,6 @@
+---
+// @graded — when given `id` and `limit`, the scene checks itself: pull low, land soft.
+import Island, { type PullTheRipcordProps } from '../viz/PullTheRipcord.tsx';
+const props = Astro.props as PullTheRipcordProps;
+---
+<Island client:visible {...props} />

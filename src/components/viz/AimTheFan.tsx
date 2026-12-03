@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { FAN_TRACK, fanRun, fanState } from '../../lib/physics/signs-ch02.ts';
 import { C, CheckBar, Meter, SceneCard, useTask } from './scene.tsx';
 import { local, prep, readColors, text, type Colors } from './line-canvas.ts';
-import { drawGlider, drawRail, drawVStrip, signed, trackFrame } from './airtrack-ch02.ts';
+import { A_ROW, drawGlider, drawRail, drawVStrip, signed, trackFrame } from './airtrack-ch02.ts';
 
 /**
  * A glider on an air track with a fan on its back, and one thing to set: the
@@ -31,7 +31,7 @@ export interface AimTheFanProps {
 }
 
 type Phase = 'ready' | 'running' | 'done';
-const DURATION = 6.5, AMAX = 3, SNAP = 0.25, PXV = 11, PXA = 40, STRIP_T = 7, STRIP_V = 10;
+const DURATION = 6.5, AMAX = 3, SNAP = 0.25, PXV = 14, PXA = 40, STRIP_T = 7, STRIP_V = 10;
 type Run = ReturnType<typeof fanRun> & { a: number };
 
 export default function AimTheFan({ id, prompt, v0 = -3, a: a0 = 0, turnAt, tolerance = 0.2, explanation }: AimTheFanProps) {
@@ -76,7 +76,7 @@ export default function AimTheFan({ id, prompt, v0 = -3, a: a0 = 0, turnAt, tole
     }
     drawGlider(g, f, gx, s.phase === 'ready' ? v0 : st.v, s.a, c, PXV, PXA);
     if (s.phase !== 'running') {
-      const hx = gx + s.a * PXA, hy = f.railY - 42;
+      const hx = gx + s.a * PXA, hy = f.railY - A_ROW;
       g.fillStyle = c.surf; g.strokeStyle = c.a; g.lineWidth = 2.5;
       g.beginPath(); g.arc(hx, hy, 8, 0, Math.PI * 2); g.fill(); g.stroke();
     }

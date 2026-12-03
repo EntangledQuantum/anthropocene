@@ -1,0 +1,13 @@
+title: 'Small oscillations near a minimum'
+blurb: 'Close to the bottom of any valley, U is a parabola of curvature U'''', so a small swing is a spring swing with k = U'''' and a period set by that curvature alone.'
+notation: 'U \approx U_0 + \tfrac12 U''''(x_0)\,(x - x_0)^2,\qquad T = 2\pi\sqrt{m/U''''(x_0)}'
+tags: ['up-ch7']
+misconceptions:
+  - id: 'up-ch07-valley-keeps-spring-time'
+    name: 'An object in any valley keeps the same time however far it swings, like a spring.'
+    signal: 'Predicts a cart released high up a valley wall keeps step with the spring that matched its small swings.'
+    correction: 'Only a parabola gives a period independent of the swing. Most valleys are parabolas only near the floor. Where the walls flatten out the push back is weaker than the spring''s, and a big swing takes longer.'
+  - id: 'up-ch07-higher-release-quicker-swing'
+    name: 'Released from higher up, the cart moves faster, so it comes back sooner.'
+    signal: 'Predicts the big swing in a valley has a shorter period than the small one.'
+    correction: 'It is faster at the bottom, but it has much further to go, and on walls that flatten out it is pushed back only weakly. The extra distance wins, and the swing takes longer.'

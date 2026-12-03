@@ -1,0 +1,6 @@
+---
+// @graded — when given `id`, the scene checks itself.
+import Island, { type FloatTheFlyerProps } from '../viz/FloatTheFlyer.tsx';
+const props = Astro.props as FloatTheFlyerProps;
+---
+<Island client:visible {...props} />

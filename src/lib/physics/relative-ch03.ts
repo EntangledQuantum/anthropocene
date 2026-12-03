@@ -257,7 +257,7 @@ export interface Stroll {
   x1: number;
 }
 
-export const STROLL: Stroll = { rain: 5, walk: 2, duration: 3, start: 0, dx: 0.07, dy: 0.35, top: 3.4, x0: -3, x1: 8 };
+export const STROLL: Stroll = { rain: 5, walk: 2, duration: 3, start: -0.2, dx: 0.07, dy: 0.35, top: 3.4, x0: -3, x1: 8 };
 
 /** The walker's feet at step k of the walk (k may be negative: the warm-up). */
 export const walkerX = (s: Stroll, k: number): number => s.start + s.walk * k * RAIN_DT;

@@ -1,0 +1,138 @@
+---
+title: 'The first law picks the stage'
+blurb: 'Catch a ball dropped in a train that is speeding up, stand in a bus without a handrail, and tell which stages Newton''s laws hold on.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches:
+  - 'inertial-frame'
+  - 'fictitious-force'
+requires:
+  - 'inertia'
+  - 'newtons-second-law'
+  - 'force-as-interaction'
+  - 'projectile-independence'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A train doing 5 m/s speeds up steadily at 2 m/s². A ball clipped to the carriage ceiling,
+2 m above the floor, is let go.
+
+<Predict
+  id="up-ch04-l3-drop-bet"
+  question="Seen from inside the carriage, where does the ball land?"
+  options={[
+    { key: 'a', misconception: 'carried-along', label: 'Straight under the clip: it was moving with the train', why: 'It was moving with the train at the instant it let go, and it keeps exactly that speed. The train does not: it keeps speeding up, so the floor runs ahead underneath.' },
+    { key: 'b', label: 'A little behind the spot under the clip', why: 'Right. The ball keeps the 5 m/s it had at release. The train gains 2 m/s² on it for the 0.64 s it falls, which is about 0.4 m.' },
+    { key: 'c', misconception: 'released-object-left-behind', label: 'Metres behind: the train moves on while it falls', why: 'That needs the ball to stop moving forward when it let go. It keeps its 5 m/s, so it is out-run only by what the train gains on top of that. Watch the platform view.' },
+    { key: 'd', label: 'Ahead of the clip: the train’s push carries it forward', why: 'The push was the clip’s, and it stopped when the clip opened. Landing ahead would need a forward force the ball no longer has.' },
+  ]}
+  correct="b"
+>
+
+<DropInTheCarriage prompt="Open the clip, and watch one fall from two places." h={2} a={2} v0={5} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Catch it
+
+This carriage gains 3 m/s every second, and its clip is 2.2 m up.
+
+<DropInTheCarriage
+  id="up-ch04-l3-catch-ball"
+  prompt="Place the cup where the ball will land, then open the clip."
+  h={2.2}
+  a={3}
+  v0={5}
+  explanation="0.67 m behind the clip. From the platform the ball keeps its 5 m/s on a parabola while the carriage gains ½at² on it. From inside, the same fall is a straight line slanting back at 17°, as if gravity had tilted. The offset is ah/g, and the train’s speed never enters it."
+/>
+
+</Step>
+
+<Step>
+
+## Lean into it
+
+A passenger stands in a bus with nothing to hold. It is about to pull away at 2.5 m/s².
+
+<LeanIntoTheBus
+  id="up-ch04-l3-lean"
+  prompt="Set her lean, then let the bus pull away. She must stay on her feet."
+  a={2.5}
+  explanation="About 14° forward, and the strap swings back to the same 14°. From the pavement, the floor pushes her feet forward with ma and up with mg, and that push must aim through her middle or it spins her: tan θ = a/g. From inside, gravity seems tilted back by that angle, and she simply stands along it, like the ball’s slanted fall."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+On the platform the ball kept its velocity, because nothing pushed it sideways. In the
+carriage it sped up backward with nothing pushing it, and the second law survives there
+only with an extra term:
+
+$$m\vec a\,' = \vec F_{\text{net}} - m\vec A_{\text{frame}}$$
+
+Frames where the first law holds as written are **inertial**; the $-m\vec A$ has no source
+and no partner, and it tilts every plumb line back by $\tan\theta = a/g$.
+
+<Recall id="up-ch04-l3-recall-test" concept="inertial-frame">
+  <div slot="front">You wake in a sealed carriage with a ball on a string. How do you test whether your frame is inertial?</div>
+
+  Hang the ball and drop another. If the string hangs straight down and the dropped ball
+  lands right under its release point, the frame is inertial, at whatever steady speed. A
+  tilt means the carriage is accelerating, the opposite way to the tilt.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Velocity has no feel
+
+Now seal the carriage: no windows, no sound, a perfectly smooth track. You still have the
+clip, the ball and the cup.
+
+<Classify
+  id="up-ch04-l3-sealed-carriage"
+  prompt="Which of these would your experiments tell apart from standing at the platform?"
+  buckets={[
+    { key: 'shows', label: 'Shows up inside', accent: 'ok' },
+    { key: 'hidden', label: 'Looks exactly like the platform', accent: 'magenta' },
+  ]}
+  items={[
+    { key: 'cruise', label: 'Cruising at a steady 30 m/s', bucket: 'hidden', why: 'The ball keeps 30 m/s and so does the floor, so it lands straight under the clip, exactly as on the platform.' },
+    { key: 'backward', label: 'Cruising backward at a steady 80 m/s', bucket: 'hidden', why: 'Neither the size nor the direction of a steady velocity shows. No force is needed to keep either, so no experiment can see either.' },
+    { key: 'speeding', label: 'Speeding up at 1 m/s²', bucket: 'shows', why: 'The ball lands behind the clip by ah/g, about 0.2 m from a 2 m clip, and the strap leans back.' },
+    { key: 'braking', label: 'Braking at 1 m/s²', bucket: 'shows', why: 'Braking is an acceleration backward, so the ball lands ahead of the clip and the strap swings forward.' },
+    { key: 'bend', label: 'Rounding a bend at a steady 20 m/s', bucket: 'shows', why: 'The speed is steady but the velocity turns, which is an acceleration toward the inside of the bend. The ball lands toward the outside.' },
+  ]}
+  explanation="Only acceleration shows. Every steadily moving carriage is an inertial frame with the platform’s laws exactly, which is why no experiment can say which one is truly at rest."
+/>
+
+<Recall id="up-ch04-l3-recall-bend" concept="fictitious-force">
+  <div slot="front">A car turns left. What pushes you against the right-hand door?</div>
+
+  Nothing pushes you right. You keep going straight, the car turns left under you, and the
+  door arrives and pushes you left, toward the centre. The outward push is the car frame’s
+  $-m\vec A$, with no source.
+</Recall>
+
+## What to carry forward
+
+- **Newton’s laws need a stage.** On an inertial frame a force-free body keeps its velocity,
+  and any frame moving steadily relative to one is another that nothing inside can tell apart.
+- **Acceleration tilts “down”.** In a frame speeding up at $a$, every plumb line leans back by
+  $\arctan(a/g)$: the strap, the falling ball, the lean that keeps you standing.
+
+Next chapter keeps these laws on a steady floor and changes the costumes, starting with friction.
+
+</Step>

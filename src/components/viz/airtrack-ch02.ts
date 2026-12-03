@@ -34,16 +34,19 @@ export function drawRail(g: CanvasRenderingContext2D, f: TrackFrame, lo: number,
   text(g, 'ruler (m), plus this way', f.px(hi) - 78, y + 54, c.soft, 'right', 12);
 }
 
+/** Heights above the rail of the velocity and acceleration arrows, px. */
+export const V_ROW = 82, A_ROW = 52;
+
 /** The glider on the rail at canvas x `gx`, with its velocity and
  *  acceleration arrows above it (`pxv` px per m/s, `pxa` px per m/s²). */
 export function drawGlider(g: CanvasRenderingContext2D, f: TrackFrame, gx: number, v: number, a: number, c: Colors, pxv: number, pxa: number) {
   const y = f.railY;
   g.fillStyle = c.surf; g.strokeStyle = c.ink; g.lineWidth = 2;
   g.beginPath(); g.moveTo(gx - 26, y - 2); g.lineTo(gx - 20, y - 20); g.lineTo(gx + 20, y - 20); g.lineTo(gx + 26, y - 2); g.closePath(); g.fill(); g.stroke();
-  arrow(g, gx, y - 66, gx + v * pxv, y - 66, c.v);
-  if (Math.abs(v * pxv) >= 3) text(g, 'v', gx + v * pxv + Math.sign(v) * 10, y - 62, c.v, v < 0 ? 'right' : 'left', 14, 600);
-  arrow(g, gx, y - 42, gx + a * pxa, y - 42, c.a);
-  if (Math.abs(a * pxa) >= 3) text(g, 'a', gx + a * pxa + Math.sign(a) * 10, y - 38, c.a, a < 0 ? 'right' : 'left', 14, 600);
+  arrow(g, gx, y - V_ROW, gx + v * pxv, y - V_ROW, c.v);
+  if (Math.abs(v * pxv) >= 3) text(g, 'v', gx + v * pxv + Math.sign(v) * 10, y - V_ROW + 5, c.v, v < 0 ? 'right' : 'left', 14, 600);
+  arrow(g, gx, y - A_ROW, gx + a * pxa, y - A_ROW, c.a);
+  if (Math.abs(a * pxa) >= 3) text(g, 'a', gx + a * pxa + Math.sign(a) * 18, y - A_ROW + 5, c.a, a < 0 ? 'right' : 'left', 14, 600);
 }
 
 /** Signed number with a true minus sign. */
