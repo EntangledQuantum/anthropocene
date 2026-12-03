@@ -92,7 +92,8 @@ export default function WaitForHighTide({ id, prompt, tolerance = 0.6, explanati
   const hit = !running && h > 0 && Math.abs(h - NEXT) <= tolerance;
   const miss = h === 0 ? 'The clock has not run yet: the city is still under the Moon at the start.'
     : `You stopped at ${h.toFixed(1)} h. The city is ${round}° round from the Moon, its water ${fmt(water)} m from average` +
-      (h > NEXT + tolerance ? `, and it already passed a high tide at ${NEXT.toFixed(1)} h, facing away from the Moon.` : rising ? ', and still rising.' : ', and falling.');
+      (h > NEXT + tolerance ? `, and it already passed a high tide at ${NEXT.toFixed(1)} h, facing away from the Moon.`
+        : Math.abs(round - 90) <= 7 ? ': low water.' : rising ? ', and still rising.' : ', and falling.');
 
   const seaPath = (s: StageApi) => {
     let d = '';
