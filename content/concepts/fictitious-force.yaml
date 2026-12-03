@@ -1,0 +1,14 @@
+title: 'Forces invented by an accelerating frame'
+blurb: 'From inside a vehicle that accelerates at A, free bodies seem pushed the other way. That push has no source: it is the term −mA a non-inertial frame must add to keep F = ma working.'
+notation: 'm\vec a\,'' = \vec F_{\text{net}} - m\vec A_{\text{frame}}'
+tags:
+  - 'up-ch4'
+misconceptions:
+  - id: 'frame-push-is-real'
+    name: 'When the bus pulls away, a force throws you backward.'
+    signal: 'Draws a backward arrow on a passenger or a loose ball in an accelerating vehicle and cannot say what body exerts it.'
+    correction: 'Ask what touches you or pulls on you. Nothing pushes you backward: the bus floor pushes your feet forward, and the rest of you lags because nothing is pushing it yet. From the pavement there is no backward force at all. Inside the bus you may add −mA to keep the arithmetic working, as long as you remember it has no source and no third-law partner.'
+  - id: 'apparent-gravity-unchanged'
+    name: 'Down is always straight down, whatever the vehicle is doing.'
+    signal: 'Expects a hanging strap, a dropped ball and a standing passenger to stay vertical while the vehicle speeds up.'
+    correction: 'Inside a vehicle speeding up at a, every plumb line tilts back by atan(a/g): the strap, the path of a dropped ball, the lean you need to stay standing. They all agree because each is gravity plus the frame''s −ma, and that sum points down and back.'

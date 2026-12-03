@@ -1,0 +1,10 @@
+title: 'Systematic error'
+blurb: 'A miss that points the same way every time. Averaging shrinks scatter, never a bias: the bar narrows around the wrong value.'
+notation: '\bar x \to x_{\text{true}} + b'
+tags:
+  - 'up-ch1'
+misconceptions:
+  - id: 'averaging-removes-bias'
+    name: 'Averaging enough readings removes every kind of error.'
+    signal: 'Answers a suspected offset (a slow stopwatch app, a ruler with a worn end) by taking more readings.'
+    correction: 'Averaging cancels misses that point both ways. A miss that always points the same way survives every average untouched, and the shrinking bar makes the wrong answer look more trustworthy. A bias is found by changing the method, not by repeating it.'

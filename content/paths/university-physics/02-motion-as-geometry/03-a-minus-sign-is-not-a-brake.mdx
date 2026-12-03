@@ -1,0 +1,126 @@
+---
+title: 'A minus sign is not a brake'
+blurb: 'Read a signed velocity and acceleration as two arrows on a ruler you chose, and tell speeding up from slowing down whichever way the ruler points.'
+order: 3
+tier: 'foundation'
+minutes: 10
+teaches:
+  - 'sign-is-direction'
+  - 'speed-vs-velocity'
+requires:
+  - 'constant-acceleration'
+  - 'instantaneous-rate'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A glider on an air track carries a small fan that pushes it steadily. Its display reads v = −3 m/s and a = −2 m/s².
+
+<Predict
+  id="up-ch02-l3-sign-bet"
+  question="What does the glider's speed do over the next second?"
+  options={[
+    { key: 'a', misconception: 'negative-acceleration-means-slowing', label: 'It falls to 1 m/s: a negative acceleration is braking', why: 'That reads the minus as a brake. It is a direction: the fan pushes toward the minus end, and the glider is already moving that way. A push along the motion adds speed.' },
+    { key: 'b', label: 'It climbs to 5 m/s', why: 'Right. Both readings point toward the minus end, so the fan pushes the way the glider is going, and every second adds 2 m/s to the speed.' },
+    { key: 'c', label: 'It stays at 3 m/s: the two minus signs cancel', why: 'Comparing the signs is the right instinct, but matching signs do not mean no change. They mean the push and the motion point the same way, so the speed grows.' },
+    { key: 'd', misconception: 'sign-belongs-to-the-object', label: 'You cannot say until you know which way the ruler counts', why: 'Turn the ruler round and the readings become +3 m/s and +2 m/s². They still match, so the answer is the same. Only whether the signs agree carries any physics.' },
+  ]}
+  correct="b"
+>
+
+<AimTheFan v0={-3} a={-2} prompt="Run it. Then drag the magenta arrow to aim the fan the other way, and run it again." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Turn it round at three seconds
+
+Same track and same ruler. The glider now starts at −4.5 m/s with its fan off.
+
+<AimTheFan
+  id="up-ch02-l3-turn-at-three"
+  v0={-4.5}
+  a={0}
+  turnAt={3}
+  prompt="Set the fan so the glider turns round exactly when the clock reads 3 s."
+  explanation="+1.5 m/s², pointing right, against the motion. The velocity climbs from −4.5 m/s by 1.5 m/s every second and reaches zero at 3 s. On this ruler, braking a glider that moves toward the minus end takes a positive acceleration."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+The speed is the length of the cyan arrow, and the sign only says which end of the ruler it points toward. The speed grows when the two arrows agree and shrinks when they disagree:
+
+$$
+\text{speed} = |v| \qquad\quad v = v_0 + a\,t \qquad\quad v\,a > 0 \iff \text{speeding up}
+$$
+
+<Recall id="up-ch02-l3-recall-opposite" concept="speed-vs-velocity">
+  <div slot="front">A display reads v = −5 m/s and a = +2 m/s². Speeding up or slowing down, and what is the speed one second later?</div>
+
+  Slowing down: the arrows point opposite ways. One second later v = −3 m/s, so the speed is
+  3 m/s. The plus on the acceleration does not mean faster.
+</Recall>
+
+</Step>
+
+<Step>
+
+## The ruler is yours
+
+Which way counts as plus is a choice, like which end of a tape measure you hold. Turn it round and every velocity and acceleration changes sign together.
+
+<Classify
+  id="up-ch02-l3-classify-readings"
+  prompt="Each reading comes from a real motion. Is it speeding up or slowing down?"
+  buckets={[
+    { key: 'faster', label: 'Speeding up', accent: 'ok' },
+    { key: 'slower', label: 'Slowing down', accent: 'magenta' },
+  ]}
+  items={[
+    { key: 'lift', label: 'A lift, up counted as plus: v = −2 m/s, a = +0.8 m/s²', bucket: 'slower', why: 'Moving down, pushed up: it is arriving at a floor.' },
+    { key: 'reverse', label: 'A car reversing out of a drive, forward counted as plus: v = −1.5 m/s, a = −1 m/s²', bucket: 'faster', why: 'Both arrows point backwards. The driver is pressing the accelerator in reverse.' },
+    { key: 'ball-up', label: 'A ball 0.3 s after it is thrown up at 10 m/s, up counted as plus: v = +7.1 m/s, a = −9.81 m/s²', bucket: 'slower', why: 'Rising, pulled down: it is losing speed on the way to the top.' },
+    { key: 'ball-down', label: 'The same ball at the same instant, down counted as plus: v = −7.1 m/s, a = +9.81 m/s²', bucket: 'slower', why: 'Same ball, same instant, ruler turned round. Both signs flipped, so they still disagree.' },
+    { key: 'diver', label: 'A diver 0.5 s after stepping off the board, up counted as plus: v = −4.9 m/s, a = −9.81 m/s²', bucket: 'faster', why: 'Two minus signs, both pointing down: falling and gaining speed.' },
+  ]}
+  explanation="The ball appears twice with every sign swapped, and the answer did not move. Whether v and a agree is physics. The signs themselves are only your choice of ruler."
+/>
+
+<Recall id="up-ch02-l3-recall-flip" concept="sign-is-direction">
+  <div slot="front">You turn the ruler round so plus points the other way. What happens to v, to a, and to whether the object is speeding up?</div>
+
+  v and a both change sign. Speeding up or slowing down stays exactly as it was, because it
+  depends only on whether the two agree.
+</Recall>
+
+</Step>
+
+<Step>
+
+## When a will not hold still
+
+Now springs at both ends pull the glider back toward the middle, harder the further out it is. The acceleration changes every instant, so $v = v_0 + at$ is no help, but the arrows still are.
+
+<HoldWhileSpeeding
+  id="up-ch02-l3-hold-speeding"
+  prompt="Let it go, and hold the button whenever the glider is speeding up."
+  explanation="Speeding up on every run toward the middle, slowing on every run out toward a spring: four switches in each swing. At every switch one arrow passes through zero, the velocity at the ends and the acceleration in the middle, and the two go from agreeing to disagreeing."
+/>
+
+## What to carry forward
+
+- **A sign is a direction on a ruler you chose,** never a brake or a throttle.
+- **Speeding up means the velocity and acceleration arrows agree;** slowing means they disagree. That holds for any acceleration, constant or not.
+
+Next chapter: the acceleration arrow can point sideways, and then it turns the velocity instead of stretching or shrinking it.
+
+</Step>

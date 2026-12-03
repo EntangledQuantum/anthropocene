@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, hold a button whenever a glider on springs is speeding up.
+import Island, { type HoldWhileSpeedingProps } from '../viz/HoldWhileSpeeding.tsx';
+const props = Astro.props as HoldWhileSpeedingProps;
+---
+<Island client:visible {...props} />

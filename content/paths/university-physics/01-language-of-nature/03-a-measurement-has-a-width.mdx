@@ -1,0 +1,131 @@
+---
+title: 'A measurement has a width'
+blurb: 'Time a pendulum with your own thumb, shrink the error by choosing what to time, and tell when two results genuinely disagree.'
+order: 3
+tier: 'foundation'
+minutes: 10
+teaches:
+  - 'measurement-uncertainty'
+  - 'standard-error'
+  - 'systematic-error'
+requires: []
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+The 1 m pendulum from the first lesson swings with a period near 2 s. Your thumb on a
+stopwatch misses each press by a few hundredths of a second.
+
+<Predict
+  id="up-ch01-l3-ten-swings"
+  question="You can time one swing, or time ten swings and divide by ten. How much closer does the ten-swing number get to the true period?"
+  options={[
+    { key: 'same', misconception: 'more-swings-same-error', label: 'No closer: it is the same thumb on the same watch', why: 'Same thumb, but it presses only twice either way: once to start, once to stop. Over ten swings those two misses are shared out ten ways. Try both below and watch where the dots land.' },
+    { key: 'worse', label: 'Further off: ten swings give the thumb ten chances to slip', why: 'The thumb does nothing between Start and Stop. The bob does the counting, and the bob does not slip.' },
+    { key: 'sqrt', label: 'About three times closer, since √10 ≈ 3', why: 'That is the rule for averaging ten separate timings, and you meet it two steps from now. Here there are still only two presses, so their whole miss is divided by ten.' },
+    { key: 'ten', label: 'About ten times closer', why: 'Right. The error lives in the two presses, not in the swings between them, so ten swings share it ten ways.' },
+  ]}
+  correct="ten"
+>
+
+<TimeTheSwings prompt="Time one swing a few times, then ten swings. Compare the dots." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Beat your thumb
+
+Nothing in this watch is simulated noise. The misses are yours.
+
+<TimeTheSwings
+  id="up-ch01-l3-beat-your-thumb"
+  prompt="Measure the period to within 0.02 s. Start and stop whenever you like."
+  tolerance={0.02}
+  explanation="Two presses, two misses, whatever happens in between. Let ten swings pass and each miss is divided by ten; let one pass and it lands whole on your answer."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+Every reading is the true time plus one miss per press. A thumb that misses by $\delta t$
+in total, spread over $N$ swings, gives
+
+$$T = \frac{t}{N} \pm \frac{\delta t}{N}$$
+
+The ± is not an apology. It is the half of the result that says how far to trust the other half.
+
+<Recall id="up-ch01-l3-recall-share" concept="measurement-uncertainty">
+  <div slot="front">Your stopwatch readings scatter by about 0.1 s. How well can you time a 2 s period by timing 20 swings, and why does timing more swings help at all?</div>
+
+  To about ±0.005 s: the 0.1 s is shared over 20 swings. The thumb only errs at Start and
+  Stop, so the swings in between add time but no error.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Can a stopwatch see 3 cm?
+
+String B is 3 cm longer than A, so it swings 0.03 s slower. One timing of one swing scatters
+by nearly three times that. Each pile of timings gets a bar: its mean, give or take its
+standard error.
+
+<GatherTheTimings
+  id="up-ch01-l3-bars-apart"
+  prompt="Hold to time both pendulums, one swing at a time. Let go once the two bars pull apart."
+  explanation="A bar is the scatter of one timing divided by √n, so it narrows fast at first and then grudgingly: four times the timings for half the width. Until the bars cleared, ‘B is slower’ was a hunch the data could not back."
+/>
+
+</Step>
+
+<Step>
+
+## A thumb that is always late
+
+Two results disagree only when their bars clear each other. Now suppose the watch app adds
+0.15 s to every Stop press, and you keep timing one swing at a time, hundreds of times.
+
+<Predict
+  id="up-ch01-l3-late-thumb"
+  question="What does the pile of timings do?"
+  options={[
+    { key: 'cancels', misconception: 'averaging-removes-bias', label: 'The lag averages away with the rest of the scatter', why: 'Averaging cancels misses that point both ways. This one points the same way every time, so every average keeps all of it.' },
+    { key: 'wider', label: 'The bar stays wide, so you can tell something is wrong', why: 'The bar measures scatter, and a constant lag adds none. It shrinks exactly as before and gives no warning at all.' },
+    { key: 'shifted', label: 'The bar shrinks as usual, around a period 0.15 s too long', why: 'Right. More timings make the bar narrower and the wrong answer look more trustworthy. A bias is found by changing the method, not by repeating it.' },
+    { key: 'apart', label: 'A and B can no longer be told apart', why: 'Both pendulums are timed with the same late watch, so both piles shift together. Their difference survives; their values do not.' },
+  ]}
+  correct="shifted"
+>
+
+<GatherTheTimings lag={0.15} showTruth prompt="The same two pendulums, timed with the late app. The dashed marks are the true periods." />
+
+</Predict>
+
+<Recall id="up-ch01-l3-recall-root-n" concept="standard-error">
+  <div slot="front">Twelve timings give a bar ±0.03 s wide. How many do you need for ±0.015 s, and what can no number of timings fix?</div>
+
+  Forty-eight: the bar shrinks as $1/\sqrt n$, so half the width takes four times the
+  timings. No number of timings fixes a miss that points the same way every time, such as
+  a watch that always stops late.
+</Recall>
+
+## What to carry forward
+
+- A measurement is a value and a width. The width comes from the hand and the instrument,
+  and it belongs in the answer.
+- Divide one miss over many swings and it falls as $1/N$; average many separate misses and
+  it falls only as $1/\sqrt n$, and a bias not at all.
+- Two numbers disagree only when their bars clear each other.
+
+Next: a lift that writes its own graph, where position, speed and time become pictures.
+
+</Step>

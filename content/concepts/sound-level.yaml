@@ -1,0 +1,13 @@
+title: 'Sound level in decibels'
+blurb: 'The decibel level is a logarithm of intensity: it counts factors of ten above the faintest audible 10⁻¹² W/m². Doubling the intensity adds 3 dB, ten times adds 10 dB, so ten equal mowers read only 10 dB more than one.'
+notation: '\beta = (10\ \text{dB})\,\log_{10}\frac{I}{I_0},\qquad I_0 = 10^{-12}\ \text{W/m}^2'
+tags: ['up-ch16']
+misconceptions:
+  - id: 'up-ch16-decibels-add'
+    name: 'Decibels add like ordinary numbers.'
+    signal: 'Predicts that two 90 dB mowers together read 180 dB.'
+    correction: 'Intensities add, and the decibel is a logarithm of intensity. Two equal sources double the intensity, and doubling adds 10 log₁₀ 2 ≈ 3 dB: 93 dB, not 180.'
+  - id: 'up-ch16-two-sources-double-pressure'
+    name: 'Two identical sources double the pressure amplitude, so the level rises 6 dB.'
+    signal: 'Predicts 96 dB for two 90 dB mowers.'
+    correction: 'Pressures add sample by sample, but two mowers are never in step, so the cross term averages away and only the intensities add: +3 dB. Only sources locked in step, like two speakers on one signal, reach +6 dB, and only at the spots where they arrive in step.'

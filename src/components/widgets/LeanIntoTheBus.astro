@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, set a standing passenger's lean so she stays up as the bus pulls away.
+import Island, { type LeanIntoTheBusProps } from '../viz/LeanIntoTheBus.tsx';
+const props = Astro.props as LeanIntoTheBusProps;
+---
+<Island client:visible {...props} />

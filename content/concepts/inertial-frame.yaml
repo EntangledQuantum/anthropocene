@@ -1,0 +1,18 @@
+title: 'Inertial frames'
+blurb: 'Newton''s laws hold as written only on a stage where a body with no net force keeps its velocity. Any stage moving steadily relative to one is another; nothing done inside can tell them apart.'
+notation: '\vec F_{\text{net}} = 0 \;\Rightarrow\; \vec a = 0 \quad\text{(in an inertial frame)}'
+tags:
+  - 'up-ch4'
+misconceptions:
+  - id: 'released-object-left-behind'
+    name: 'Let go of something in a moving vehicle and it stops moving forward, so the vehicle leaves it behind.'
+    signal: 'Predicts a ball dropped in a moving train lands metres behind the spot below, by however far the train travels during the fall.'
+    correction: 'At the instant it is let go the ball has the vehicle''s velocity, and with no horizontal force on it, it keeps that velocity. It falls behind only by what the vehicle *gains* during the fall, which is zero at steady speed and ½·a·t² if the vehicle is speeding up.'
+  - id: 'carried-along'
+    name: 'Anything inside a vehicle moves with the vehicle, whatever the vehicle does.'
+    signal: 'Predicts a dropped ball lands straight under its release point in a train that is speeding up or braking.'
+    correction: 'The ball shares the train''s velocity only at the instant of release. After that nothing is pushing it along, so it cannot share the train''s acceleration. In a steadily moving train it lands straight below; in a train speeding up, the floor runs ahead of it and it lands behind.'
+  - id: 'speed-can-be-felt'
+    name: 'You can feel how fast you are going.'
+    signal: 'Says a passenger in a sealed, smooth-riding carriage could tell 300 km/h from standing still by how things fall or move.'
+    correction: 'Every experiment inside a steadily moving carriage comes out exactly as it does on the platform: balls drop straight down, straps hang vertical, standing takes no lean. What you feel is acceleration: speeding up, braking and turning. Velocity has no feel, which is the first law seen from the inside.'

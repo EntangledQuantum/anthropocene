@@ -1,0 +1,14 @@
+title: 'Standard error of a mean'
+blurb: 'Average n independent readings and the mean strays by the scatter of one reading divided by √n. Two results disagree only when their bars clear each other.'
+notation: '\delta\bar x = \frac{s}{\sqrt{n}}'
+tags:
+  - 'up-ch1'
+misconceptions:
+  - id: 'twice-the-data-half-the-error'
+    name: 'Twice as many readings halve the uncertainty.'
+    signal: 'Plans to double the number of trials to halve the error bar, and is surprised when the bar shrinks by only 30%.'
+    correction: 'Independent misses partly cancel, so the error of the mean falls as 1/√n, not 1/n. Halving it takes four times the readings; ten times better takes a hundred times as many.'
+  - id: 'different-numbers-disagree'
+    name: 'Two results with different numbers disagree.'
+    signal: 'Sees 2.05 s and 1.98 s and concludes the two pendulums swing at different rates.'
+    correction: 'Two results disagree only when their bars clear each other. If the bars overlap, the data cannot tell the two apart, however different the printed numbers look.'

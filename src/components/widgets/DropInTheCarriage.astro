@@ -1,0 +1,7 @@
+---
+// @graded — with `id`, place the cup where the dropped ball will land.
+// A ball let go from the ceiling of a carriage that is speeding up, seen from the platform and from inside.
+import Island, { type DropInTheCarriageProps } from '../viz/DropInTheCarriage.tsx';
+const props = Astro.props as DropInTheCarriageProps;
+---
+<Island client:visible {...props} />

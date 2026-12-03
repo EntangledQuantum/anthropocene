@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, run exactly enough mowers to reach the target level at the meter.
+import Island, { type AddTheMowersProps } from '../viz/AddTheMowers.tsx';
+const props = Astro.props as AddTheMowersProps;
+---
+<Island client:visible {...props} />

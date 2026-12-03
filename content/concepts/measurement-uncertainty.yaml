@@ -1,0 +1,18 @@
+title: 'Measurement uncertainty'
+blurb: 'A measurement is a value and a width. The width says how far to trust the value, and it comes from the instrument and the hand, not from carelessness.'
+notation: 'T = \frac{t}{N} \pm \frac{\delta t}{N}'
+tags:
+  - 'up-ch1'
+misconceptions:
+  - id: 'more-swings-same-error'
+    name: 'Timing ten swings and dividing by ten is no better than timing one.'
+    signal: 'Times a single swing, or a single sheet of paper with a ruler, because the same hand on the same instrument must make the same mistake.'
+    correction: 'The hand errs at the two presses, not in the swings between them. Time N swings and those two misses are shared N ways, so the per-swing error falls as 1/N. The bob does the counting, and the bob does not slip.'
+  - id: 'careful-means-exact'
+    name: 'A careful measurement has no uncertainty; only a careless one does.'
+    signal: 'Reports a stopwatch reading to the hundredth because the display shows hundredths, and treats the ± as an admission of sloppiness.'
+    correction: 'Every reading scatters, however careful the hand: a thumb misses each press by a few hundredths of a second whether it tries or not. The ± is the half of the result that says how far to trust the other half. Leaving it off does not make the number better, only unreadable.'
+  - id: 'sig-figs-are-uncertainty'
+    name: 'Significant figures are the uncertainty.'
+    signal: 'Reads 2.07 s as "good to 0.01 s" because the watch printed three figures.'
+    correction: 'Digits are what the display can show; uncertainty is how far the reading scatters. A watch that prints hundredths on a thumb that misses by a tenth gives two digits that are noise. Significant figures are a crude costume for the ±, not the ± itself.'

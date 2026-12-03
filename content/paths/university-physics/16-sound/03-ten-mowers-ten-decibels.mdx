@@ -1,0 +1,128 @@
+---
+title: 'Ten mowers, ten decibels'
+blurb: 'Start mowers around a meter until it gains 10 dB, then fence off a speaker at a decibel limit, and see why decibels count factors of ten while intensity spreads over a sphere.'
+order: 3
+tier: 'core'
+minutes: 9
+teaches:
+  - 'sound-intensity'
+  - 'sound-level'
+requires:
+  - 'sound-wave'
+  - 'wave-superposition'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A sound meter 2 m from a running lawn mower reads 90 dB. An identical mower, the same
+distance away, starts up.
+
+<Predict
+  id="up-ch16-l3-second-mower"
+  question="What does the meter read with both running?"
+  options={[
+    { key: 'a', misconception: 'up-ch16-decibels-add', label: '180 dB', why: 'That adds the decibels. 180 dB would be a billion times the intensity of one mower, from a second mower just like it. What doubles is the intensity, and the decibel is its logarithm.' },
+    { key: 'b', label: '93 dB', why: 'Right. Two mowers put twice the intensity on the meter, and doubling the intensity adds 10 log₁₀ 2 ≈ 3 dB.' },
+    { key: 'c', misconception: 'up-ch16-two-sources-double-pressure', label: '96 dB', why: 'That doubles the pressure amplitude, which quadruples the intensity: +6 dB. It happens only for sources locked in step. Two mowers drift in and out of step thousands of times a second, so on average only their intensities add.' },
+    { key: 'd', label: '90 dB: the meter is already reading a mower', why: 'The meter does not pick the loudest source; it collects every watt arriving. The second mower adds as much as the first, and the reading climbs.' },
+  ]}
+  correct="b"
+>
+
+<AddTheMowers prompt="Start mowers one at a time, and watch the blocks against the decibel scale." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Buy ten decibels
+
+Each mower adds one equal block of intensity. Find out what 10 dB costs.
+
+<AddTheMowers
+  id="up-ch16-l3-ring-to-100"
+  prompt="Run exactly enough mowers to make the meter read 100 dB, then check."
+  target={100}
+  explanation="Ten mowers. The stack grows by the same block each time, but the decibel ticks spread apart as it climbs: the second mower bought 3 dB, the tenth bought less than half a decibel. 100 dB is ten times the intensity of 90 dB, whatever it took to get there."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+The meter reads a logarithm of the intensity, the power crossing each square metre, measured
+from the faintest sound a young ear hears:
+
+$$\beta = (10\ \text{dB})\,\log_{10}\frac{I}{I_0},\qquad I_0 = 10^{-12}\ \text{W/m}^2$$
+
+Every factor of ten in intensity adds 10 dB, and every doubling adds 3 dB. Sources that are
+not locked in step add their intensities, never their decibels.
+
+<Recall id="up-ch16-l3-recall-two-fans" concept="sound-level">
+  <div slot="front">Two identical fans each read 60 dB alone. With both running, what does the meter read?</div>
+
+  63 dB. Each fan delivers 10⁻⁶ W/m², so together they deliver twice that, and doubling the
+  intensity adds 10 log₁₀ 2 ≈ 3 dB. Decibels never add.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Fence it off
+
+A speaker on a pole sends 1 W of sound out evenly in every direction across an open field.
+The neighbours' limit is 80 dB, and the fence goes where the level falls to it.
+
+<FenceTheSpeaker
+  id="up-ch16-l3-fence-80"
+  prompt="Drag the fence to where the level is exactly 80 dB, then check."
+  explanation="About 28 m. 80 dB is 10⁸ times I₀, which is 10⁻⁴ W/m², and 1 W shared over a sphere of 10 000 m² gives exactly that. The same watt crosses every sphere, and a sphere twice as wide has four times the area, so twice as far is a quarter of the intensity: 6 dB down, not half."
+/>
+
+</Step>
+
+<Step>
+
+## Crowds at a distance
+
+A mower reads 90 dB from 2 m. Each crowd below is the same mowers, all about the same
+distance from you.
+
+<RankOrder
+  id="up-ch16-l3-rank-crowds"
+  prompt="Rank the crowds by what a meter beside you reads."
+  lowLabel="quietest"
+  highLabel="loudest"
+  items={[
+    { key: 'one-2', label: 'One mower, 2 m away', why: '90 dB, the reference.' },
+    { key: 'two-4', label: 'Two mowers, 4 m away', why: '87 dB. Twice the mowers doubles the intensity, but twice as far quarters it: half the intensity, 3 dB down.' },
+    { key: 'ten-20', label: 'Ten mowers, 20 m away', why: '80 dB. Ten times as far is a hundredth of the intensity, −20 dB, and ten mowers win back only +10.' },
+    { key: 'hundred-40', label: 'A hundred mowers, 40 m away', why: '84 dB. Twenty times as far is −26 dB; a hundred mowers are +20.' },
+    { key: 'thousand-40', label: 'A thousand mowers, 40 m away', why: '94 dB. A thousand is +30 dB, against −26 dB for the distance.' },
+  ]}
+  correct={['ten-20', 'hundred-40', 'two-4', 'one-2', 'thousand-40']}
+  explanation="Count factors of ten on both sides. Each tenfold in mowers is +10 dB; each tenfold in distance is −20 dB, because the sphere's area grows as the square."
+/>
+
+<Recall id="up-ch16-l3-recall-twice-as-far" concept="sound-intensity">
+  <div slot="front">In an open field you walk from 5 m to 10 m away from a speaker. By how much does the level fall?</div>
+
+  About 6 dB. The same power now crosses a sphere twice as wide, with four times the area,
+  so the intensity is a quarter: 10 log₁₀ 4 ≈ 6 dB.
+</Recall>
+
+## What to carry forward
+
+- **Intensity is power through area.** In the open the area is a sphere, so intensity falls as 1/r²: −6 dB per doubling, −20 dB per tenfold.
+- **Decibels count factors of ten.** Unlocked sources add intensities; ten equal sources are +10 dB, two are +3.
+
+Next: heat, and why the water wins when hot iron is dropped into it.
+
+</Step>

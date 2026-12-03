@@ -1,0 +1,14 @@
+title: 'Sign as direction'
+blurb: 'The sign of a velocity or an acceleration says which end of a ruler you chose the arrow points toward. Turn the ruler round and every sign flips together; nothing about the motion changes.'
+notation: 'x \to -x \;\Rightarrow\; v \to -v,\quad a \to -a'
+tags:
+  - 'up-ch2'
+misconceptions:
+  - id: 'negative-velocity-means-slowing'
+    name: 'A negative velocity means the object is slowing down.'
+    signal: 'Reads v = −3 m/s as "decelerating", or treats moving in the negative direction as going backwards in some worse sense.'
+    correction: 'The minus says only which way it moves on the ruler you picked. A glider at −3 m/s is moving toward the minus end at 3 m/s; whether it is slowing depends on the acceleration, not on that sign.'
+  - id: 'sign-belongs-to-the-object'
+    name: 'Whether a velocity is positive or negative is a fact about the motion itself.'
+    signal: 'Says the answer to "speeding up or slowing down?" cannot be given until it is known which way the axis points.'
+    correction: 'The axis is a choice, like which end of a tape measure you hold. Flipping it flips v and a together, so their signs still agree or still disagree, and the physics is unchanged.'

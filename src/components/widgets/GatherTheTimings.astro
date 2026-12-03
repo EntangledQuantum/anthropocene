@@ -1,0 +1,6 @@
+---
+// @graded — with an `id`, the scene checks that the two bars have pulled apart.
+import Island, { type GatherTheTimingsProps } from '../viz/GatherTheTimings.tsx';
+const props = Astro.props as GatherTheTimingsProps;
+---
+<Island client:visible {...props} />

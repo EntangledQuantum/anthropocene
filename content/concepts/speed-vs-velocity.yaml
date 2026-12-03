@@ -1,0 +1,10 @@
+title: 'Speed versus velocity'
+blurb: 'Speed is the size of the velocity, |v|. It grows when the velocity and acceleration point the same way and shrinks when they point opposite ways, whatever their signs and whether or not a is constant.'
+notation: '\frac{d|v|}{dt} = a\,\operatorname{sign}(v) \qquad v\,a > 0 \iff \text{speeding up}'
+tags:
+  - 'up-ch2'
+misconceptions:
+  - id: 'negative-acceleration-means-slowing'
+    name: 'A negative acceleration means slowing down, a positive one speeding up.'
+    signal: 'Reaches for a negative a to brake an object that is already moving in the negative direction, or says a positive a cannot slow anything.'
+    correction: 'Slowing down means the acceleration points against the velocity. For a glider moving toward the minus end, braking needs a positive a; a negative a pushes it faster the way it is already going.'

@@ -1,0 +1,6 @@
+---
+// A picture, not graded: two engines race to their top speeds.
+import Island, { type TopSpeedRaceProps } from '../viz/TopSpeedRace.tsx';
+const props = Astro.props as TopSpeedRaceProps;
+---
+<Island client:visible {...props} />

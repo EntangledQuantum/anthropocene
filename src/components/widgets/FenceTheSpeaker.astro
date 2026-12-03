@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, place the fence where the speaker's level falls to the limit.
+import Island, { type FenceTheSpeakerProps } from '../viz/FenceTheSpeaker.tsx';
+const props = Astro.props as FenceTheSpeakerProps;
+---
+<Island client:visible {...props} />

@@ -1,0 +1,6 @@
+---
+// @graded — with an `id`, the scene checks that the last run's period is within tolerance.
+import Island, { type TimeTheSwingsProps } from '../viz/TimeTheSwings.tsx';
+const props = Astro.props as TimeTheSwingsProps;
+---
+<Island client:visible {...props} />

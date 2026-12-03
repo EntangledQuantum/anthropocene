@@ -1,0 +1,6 @@
+---
+// @graded — with `id` and `turnAt`, set a glider's fan so it turns round at that time.
+import Island, { type AimTheFanProps } from '../viz/AimTheFan.tsx';
+const props = Astro.props as AimTheFanProps;
+---
+<Island client:visible {...props} />

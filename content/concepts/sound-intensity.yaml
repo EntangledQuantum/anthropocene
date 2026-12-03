@@ -1,0 +1,9 @@
+title: 'Sound intensity and the inverse square'
+blurb: 'Intensity is the sound power crossing each square metre. A source in the open spreads its power over a sphere of area 4πr², so twice as far is a quarter of the intensity, 6 dB down, and ten times as far is 20 dB down.'
+notation: 'I = \frac{P}{4\pi r^2},\qquad I = \frac{p_0^2}{2\rho v}'
+tags: ['up-ch16']
+misconceptions:
+  - id: 'up-ch16-twice-as-far-half-as-loud'
+    name: 'Twice as far from a source, the sound is half as intense.'
+    signal: 'Expects two mowers 4 m away to match one mower 2 m away.'
+    correction: 'The same power crosses every sphere around the source, and a sphere twice as wide has four times the area. Twice as far is a quarter of the intensity, 6 dB down.'
