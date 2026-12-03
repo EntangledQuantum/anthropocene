@@ -1,0 +1,10 @@
+title: 'The water''s push has a partner'
+blurb: 'Whatever the water pushes up on, pushes down on the water just as hard. Lower a hanging stone into a beaker and the scale under the beaker gains exactly what the stone''s string loses.'
+notation: 'F_{\text{stone on water}} = \rho_{\text{fluid}}\, g\, V_{\text{sub}}'
+tags:
+  - 'up-ch12'
+misconceptions:
+  - id: 'hanging-adds-nothing'
+    name: 'A stone hanging on a string adds nothing to the scale under the beaker.'
+    signal: 'Predicts the kitchen scale reads the same when a stone hanging from a string is lowered into the water, since the string carries the stone.'
+    correction: 'The water holds up part of the stone, which is why the string goes slack by that much. That push is one end of an interaction; its other end is the stone pushing down on the water, and the beaker passes it to the scale. The string''s loss is the scale''s gain, to the gram.'

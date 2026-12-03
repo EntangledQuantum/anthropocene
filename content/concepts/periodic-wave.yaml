@@ -1,0 +1,17 @@
+title: 'Periodic waves: who sets f, v and λ'
+blurb: 'Shake a long rope steadily and three numbers appear. The source sets how often every piece bobs, the rope sets how fast the crests run, and the wavelength is what is left over.'
+notation: 'v = f\lambda'
+tags: ['up-ch15']
+misconceptions:
+  - id: 'up-ch15-l3-tight-rope-bobs-faster'
+    name: 'Tightening a shaken rope makes it bob faster.'
+    signal: 'Expects every point on the rope to bob more often once the tension goes up.'
+    correction: 'A long shaken rope bobs at whatever rate its source sets. Tension raises the wave speed, so each crest runs farther before the next is made, and the waves get longer. A guitar string plays higher when tightened only because its fixed ends keep just the frequencies that fit.'
+  - id: 'up-ch15-l3-tight-rope-squeezes'
+    name: 'A tighter rope squeezes its waves closer together.'
+    signal: 'Predicts shorter waves on a tighter rope.'
+    correction: 'Tighter means faster, and a faster rope carries each crest farther in the same beat. The waves stretch: λ = v/f.'
+  - id: 'up-ch15-l3-speed-and-beat-both'
+    name: 'Tension changes the beat and the wavelength together.'
+    signal: 'Expects both the bobbing rate and the crest spacing to grow with tension.'
+    correction: 'Speed is wavelength times beat. If both doubled, the crests would run four times faster, but four times the tension only doubles the speed. The beat stays with the source; the wavelength takes the whole change.'

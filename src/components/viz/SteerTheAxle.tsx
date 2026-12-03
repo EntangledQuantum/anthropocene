@@ -50,7 +50,7 @@ export default function SteerTheAxle({ id, prompt, rise = 20, tolerance = 4, exp
   const [shown, setShown] = useState({ el: 0, az: 0, off: deg(angleBetween(N0, target)), pushing: false });
 
   const push: ExtraTorque = (n) => pushTorque(ARM.push, n, scale3(pushDirection(n, chi.current), ARM.force));
-  const setPush = (on: boolean) => { pushing.current = on; task.touch(); };
+  const setPush = (on: boolean) => { pushing.current = on; task.touch(); setShown((v) => ({ ...v, pushing: on })); };
 
   useEffect(() => {
     let raf = 0, last = performance.now(), lastShown = 0;

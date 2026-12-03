@@ -170,6 +170,13 @@ describe('the closing ranking: 20 kg heaved into a 10 m² pond', () => {
     expect(mm(RHO_BRICK)).toBeCloseTo(-0.95, 2);
     expect(mm(RHO_ICE)).toBe(0);
     expect(-mm(RHO_STEEL)).toBeCloseTo(1.75, 2);
+    // the volumes the lesson quotes: on the bottom, versus 20 litres in the boat
+    expect(displacedVolume(RANK_MASS, RHO_LEAD) * 1000).toBeCloseTo(1.76, 2);
+    expect(displacedVolume(RANK_MASS, RHO_BRICK) * 1000).toBeCloseTo(10.5, 1);
+    expect(displacedVolume(RANK_MASS, RHO_STEEL) * 1000).toBeCloseTo(2.55, 2);
+    expect(carriedVolume(RANK_MASS) * 1000).toBeCloseTo(20, 9);
+    // nothing, however dense, lowers it more than 2 mm
+    expect(-overboardLevelChange(RANK_MASS, 1e15, RANK_POND) * 1000).toBeLessThan(2);
     const order = [-mm(RHO_STEEL), mm(RHO_ICE), mm(RHO_BRICK), mm(RHO_LEAD)];
     // raises most → lowers most
     for (let i = 1; i < order.length; i++) expect(order[i]).toBeLessThan(order[i - 1]);

@@ -1,0 +1,6 @@
+---
+// @graded — when given an `id`, the scene checks itself: place the contact, light the fire, ring at 60 °C.
+import Island, { type SetTheFireBellProps } from '../viz/SetTheFireBell.tsx';
+const props = Astro.props as SetTheFireBellProps;
+---
+<Island client:visible {...props} />

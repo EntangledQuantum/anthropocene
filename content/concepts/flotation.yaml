@@ -1,0 +1,18 @@
+title: 'Floating, sinking and hovering'
+blurb: 'Afloat, a body settles until the water it pushes aside weighs as much as it does. Sunk, it can push aside no more than its own volume. Which one happens is decided by its weight against the most water its shape can push aside, not by what it is made of.'
+notation: 'm = \rho_{\text{fluid}} V_{\text{sub}} \ \text{(afloat)}, \qquad V_{\text{sub}} = V \ \text{(sunk)}'
+tags:
+  - 'up-ch12'
+misconceptions:
+  - id: 'overboard-raises-level'
+    name: 'Dropping something heavy into a pond must raise the water.'
+    signal: 'Predicts the pond rises when an anchor is heaved from a boat, because the anchor is now in the water.'
+    correction: 'While the anchor rode in the boat, the boat sank deeper by its weight''s worth of water: 400 g of steel kept 400 cm³ pushed aside. On the bottom it pushes aside only its own 51 cm³. The water falls back into the difference.'
+  - id: 'material-decides-floating'
+    name: 'Steel sinks; wood floats. The material decides.'
+    signal: 'Expects any steel object to sink, whatever its shape, or is surprised that a steel ship floats.'
+    correction: 'The water only weighs what it is pushed aside by. A steel ball can push aside its own small volume; the same steel beaten into a wide bowl can push aside its whole weight before the rim goes under, so it floats. Shape sets how much water a body can push aside.'
+  - id: 'hover-has-a-depth'
+    name: 'A submarine trimmed to hover settles at a particular depth.'
+    signal: 'Expects a balanced submarine to drift to a set depth and stay there, as a floating boat settles to its waterline.'
+    correction: 'Once the hull is under, the water''s push stops changing with depth, so no depth is preferred. A floating boat has a waterline because pushing it deeper pushes more of it under; a submerged hull has nothing more to push under, so balanced it stays wherever it is, and a few grams off it keeps drifting.'

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CAR, bodyForces, bounces, criticalDamping, goodShock, overshoot, released, settleTime } from '../../lib/physics/damping-ch14.ts';
-import { Arrow, C, CheckBar, Meter, SceneCard, Stage, useTask, type StageApi } from './scene.tsx';
+import { C, CheckBar, Meter, SceneCard, Stage, useTask, type StageApi } from './scene.tsx';
 
 /**
  * The mechanic's shock-absorber test: one corner of a car on its spring and
@@ -34,7 +34,7 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
   const [kn, setKn] = useState(start);
   const knRef = useRef(start);
   const [ran, setRan] = useState<number | null>(null); // damper (N·s/m) of the last completed release
-  const [shown, setShown] = useState({ x: 0, spring: 0, damper: 0, phase: 'idle' as Run['phase'] });
+  const [shown, setShown] = useState({ x: 0, phase: 'idle' as Run['phase'] });
   const stage = useRef<StageApi | null>(null);
   const run = useRef<Run>({ phase: 'idle', t: 0, b: start * 1000 });
   const hist = useRef<{ t: number; x: number }[]>([]);
@@ -68,8 +68,7 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
       }
       const s = stage.current;
       if (s) {
-        const lift = -s.len(-x) * 0; // keep arithmetic explicit below
-        const dy = s.sy(Y0 + x) - s.sy(Y0) + lift;
+        const dy = s.sy(Y0 + x) - s.sy(Y0);
         els.current.body?.setAttribute('transform', `translate(0,${dy.toFixed(2)})`);
         els.current.spring?.setAttribute('d', coil(s, -0.42, 0.27, Y0 + x));
         els.current.rod?.setAttribute('y1', String(s.sy(Y0 + x)));
@@ -79,10 +78,14 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
         const tx = (t: number) => s.sx(TR.x0 + (t / SPAN) * (TR.x1 - TR.x0));
         const ty = (v: number) => s.sy((TR.y0 + TR.y1) / 2 + ((v * 100) / TR.cm) * ((TR.y1 - TR.y0) / 2));
         els.current.trace?.setAttribute('points', hist.current.map((p) => `${tx(p.t).toFixed(1)},${ty(p.x).toFixed(1)}`).join(' '));
+        const by = Y0 + x;
+        setArrow(s, els.current.push, -0.75, by + 0.55, r.phase === 'press' ? by + 0.36 : by + 0.55);
+        setArrow(s, els.current.spring_f, -0.86, by + 0.1, by + 0.1 + f.spring * F_SCALE);
+        setArrow(s, els.current.damper_f, -0.62, by + 0.1, by + 0.1 + f.damper * F_SCALE);
       }
-      if (now - lastShown > 50) {
+      if (now - lastShown > 125) {
         lastShown = now;
-        setShown({ x, spring: f.spring, damper: f.damper, phase: r.phase });
+        setShown({ x, phase: r.phase });
       }
       raf = requestAnimationFrame(frame);
     };
@@ -102,8 +105,6 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
       : slow
         ? `At ${(ran! / 1000).toFixed(1)} kN·s/m it never rises past level, but it creeps: ${stats.settle.toFixed(2)} s to settle within 2 mm.`
         : '';
-
-  const by = Y0 + shown.x; // body underside now (for arrows)
 
   return (
     <SceneCard id={id} prompt={prompt}
@@ -156,9 +157,14 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
                 fill="none" stroke={C.faint} strokeWidth={1.5} />
             </g>
             {/* forces on the body, beyond the weight the spring carries at rest */}
-            {shown.phase === 'press' && <Arrow s={s} from={[-0.75, by + 0.55]} to={[-0.75, by + 0.35]} color={C.force} label="your push" />}
-            {Math.abs(shown.spring) > 40 && <Arrow s={s} from={[-0.85, by + 0.1]} to={[-0.85, by + 0.1 + shown.spring * F_SCALE]} color={C.force} label="spring" labelSide={1} />}
-            {Math.abs(shown.damper) > 40 && <Arrow s={s} from={[-0.6, by + 0.1]} to={[-0.6, by + 0.1 + shown.damper * F_SCALE]} color={C.force} dash="5 4" label="damper" labelSide={-1} />}
+            {(['push', 'spring_f', 'damper_f'] as const).map((k) => (
+              <g key={k} ref={(el) => { els.current[k] = el; }} visibility="hidden" fill={C.force} stroke={C.force}>
+                <line strokeWidth={3} strokeLinecap="round" strokeDasharray={k === 'damper_f' ? '5 4' : undefined} />
+                <path stroke="none" />
+                <text fontSize={14} fontWeight={600} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke"
+                  textAnchor={k === 'damper_f' ? 'start' : 'end'}>{k === 'push' ? 'your push' : k === 'spring_f' ? 'spring' : 'damper'}</text>
+              </g>
+            ))}
             {/* the strip: body height since release */}
             {[-6, -3, 0, 3, 6].map((v) => {
               const y = s.sy((TR.y0 + TR.y1) / 2 + (v / TR.cm) * ((TR.y1 - TR.y0) / 2));
@@ -176,6 +182,23 @@ export default function BounceTheCorner({ id, prompt, start = 1, explanation }: 
       </Stage>
     </SceneCard>
   );
+}
+
+/** Point an arrow group (line, head, label) straight up or down at x, from y0
+ *  to y1 in world units; hide it when it is too short to read. */
+function setArrow(s: StageApi, g: SVGElement | null | undefined, x: number, y0: number, y1: number) {
+  if (!g) return;
+  const px = s.sx(x), p0 = s.sy(y0), p1 = s.sy(y1), L = Math.abs(p1 - p0);
+  if (L < 8) { g.setAttribute('visibility', 'hidden'); return; }
+  g.setAttribute('visibility', 'visible');
+  const d = Math.sign(p1 - p0), h = Math.min(11, L * 0.5), base = p1 - d * h;
+  const [line, head, text] = Array.from(g.children);
+  line.setAttribute('x1', String(px)); line.setAttribute('x2', String(px));
+  line.setAttribute('y1', String(p0)); line.setAttribute('y2', String(base));
+  head.setAttribute('d', `M${px},${p1}L${px - 6},${base}L${px + 6},${base}Z`);
+  const left = text.getAttribute('text-anchor') === 'end';
+  text.setAttribute('x', String(px + (left ? -9 : 9)));
+  text.setAttribute('y', String((p0 + p1) / 2 + 5));
 }
 
 /** A coil spring standing at x from y0 (bottom) up to y1 (top), world units. */

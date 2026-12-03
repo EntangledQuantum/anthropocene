@@ -1,0 +1,13 @@
+title: 'Quality factor'
+blurb: 'A lightly damped oscillator loses the same fraction of its energy every cycle, about 2π/Q, so its energy halves in equal intervals while its note stays put.'
+notation: 'Q = \frac{\omega_0}{2\beta} \approx 2\pi\,\frac{E}{\Delta E_{\text{per cycle}}},\qquad E(t) = E_0\,e^{-\omega_0 t/Q}'
+tags: ['up-ch14']
+misconceptions:
+  - id: 'up-ch14-same-loss-every-cycle'
+    name: 'A ringing object loses the same amount of energy every cycle, so it runs out at a definite time.'
+    signal: 'Having seen half the energy go in some time, expects the other half to go in the same time again.'
+    correction: 'The loss per cycle is a fixed fraction of what is left, not a fixed amount. Half goes in one interval, half of the rest in the next equal interval, and so on: a quarter is left after two half-lives, an eighth after three.'
+  - id: 'up-ch14-fading-note-drops'
+    name: 'A fading bell or tuning fork drops in pitch as it dies away.'
+    signal: 'Expects the frequency to fall as the amplitude shrinks.'
+    correction: 'A smaller swing of a spring-like oscillator takes the same time as a big one. Damping lowers the frequency once, by a fixed amount set by β, and for light damping that amount is tiny: parts per billion for a tuning fork.'

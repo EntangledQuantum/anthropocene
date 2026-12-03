@@ -1,0 +1,6 @@
+---
+// @graded — when given an `id` (and the axle), the scene checks itself: hold the heater, then slide the ring on.
+import Island, { type SlipOnTheRingProps } from '../viz/SlipOnTheRing.tsx';
+const props = Astro.props as SlipOnTheRingProps;
+---
+<Island client:visible {...props} />

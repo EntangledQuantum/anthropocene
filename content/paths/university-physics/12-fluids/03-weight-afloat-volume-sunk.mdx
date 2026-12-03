@@ -1,0 +1,143 @@
+---
+title: 'Weight afloat, volume sunk'
+blurb: 'Tell whether a pond rises or falls when cargo goes overboard, beat steel into a bowl that floats, trim a submarine to hover, and find where the water''s push goes.'
+order: 3
+tier: 'core'
+minutes: 12
+teaches:
+  - 'flotation'
+  - 'buoyancy-reaction'
+requires:
+  - 'buoyant-force'
+  - 'third-law-pair'
+  - 'newtons-second-law'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A rowing boat floats on a small, still pond with a heavy steel anchor lying in it. You heave
+the anchor over the side, and it sinks to the bottom.
+
+<Predict
+  id="up-ch12-l3-anchor-bet"
+  question="What does the level of the pond do?"
+  options={[
+    { key: 'rise', misconception: 'overboard-raises-level', label: 'It rises: the anchor is in the water now, pushing some aside', why: 'It does push some aside, but only its own volume. While it rode in the boat, it made the boat sink deeper by its whole weight in water, about eight times as much.' },
+    { key: 'same', label: 'It stays put: the same things are in the pond as before', why: 'The same things, but not the same water pushed aside. Aboard, the anchor counted at its weight in water; on the bottom it counts at its own volume, about an eighth of that for steel.' },
+    { key: 'fall', label: 'It falls a little', why: 'Right. Aboard, the anchor kept its weight’s worth of water pushed aside. On the bottom it can push aside only its own volume, and the water falls back into the difference.' },
+    { key: 'deep', label: 'It depends on how deep the pond is', why: 'Depth never enters. Only the water pushed aside counts, spread over the pond’s surface, and the anchor pushes aside less on the bottom than it did in the boat.' },
+  ]}
+  correct="fall"
+>
+
+<AnchorOverboard prompt="Heave the anchor over. Watch the ruler on the tank wall." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Steel that floats
+
+The anchor sank because 400 g of steel can push aside only 51 cm³ of water. Here is 2 kg of
+steel twice: once as a ball, once as a lump you can beat out into a bowl.
+
+<HammerTheBowl
+  id="up-ch12-l3-narrowest-bowl"
+  prompt="Drag the rim to beat the steel wider. Find the narrowest bowl that floats."
+  explanation="About 19.7 cm across. Full to its rim, that bowl pushes aside 2.00 kg of water, as much as its steel weighs, and every wider bowl rides higher. The ball and the thick dome can push aside only 0.25 kg: the same steel, in shapes that can shove aside nothing but their own volume. A steel ship is this bowl, made large."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+Afloat, a body settles until the water it pushes aside weighs what it does. Sunk, it pushes
+aside its own volume and no more. Which one happens is its weight against the most water its
+shape can push aside:
+
+$$\text{afloat: } \rho_{\text{w}} V_{\text{sub}} = m \qquad\qquad \text{sunk: } V_{\text{sub}} = V,\ \text{because } \rho_{\text{w}} V < m$$
+
+<Recall id="up-ch12-l3-recall-overboard" concept="flotation">
+  <div slot="front">A barge in a canal lock carries 30 tonnes of iron ore. The crew tips the ore into the lock. Does the water in the lock rise or fall?</div>
+
+  It falls. Aboard, the ore kept 30 m³ of water pushed aside, its weight's worth. On the bottom
+  it pushes aside only its own volume, a fraction of that, because ore is much denser than water.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Hover at any depth
+
+A submarine is a sealed hull that can let water into a tank and blow it out again. Too light,
+it floats; too heavy, it sinks.
+
+<TrimTheSub
+  id="up-ch12-l3-hover"
+  prompt="Flood and blow the ballast until the submarine hovers, clear of the surface and the floor."
+  explanation="2.00 kg of ballast. With its 4.00 kg of hull, the submarine then weighs exactly the 6.00 kg of water its 6-litre hull pushes aside, so it hovers wherever it is. Once the hull is under, the water's push stops changing with depth, so nothing pulls it back to a preferred depth. A floating boat has a waterline to return to; a submerged hull has none, which is why real submarines trim all the time."
+/>
+
+</Step>
+
+<Step>
+
+## Where the push goes
+
+The water holds up part of anything you lower into it. Something has to hold up the water's
+push in turn.
+
+<LowerTheStone
+  id="up-ch12-l3-kitchen-scale"
+  target={2.3}
+  prompt="The kitchen scale is covered. Lower the block until it would read 2.30 kg."
+  explanation="With 0.30 litres of the block under, the spring scale reads 1.05 kg: the water holds up 0.30 kg of it. The block pushes down on the water just as hard, and the beaker passes that on, so the kitchen scale reads 2.00 + 0.30 kg. The two scales always add to 3.35 kg; lowering the block only moves the load from your hand to the table."
+/>
+
+<Recall id="up-ch12-l3-recall-finger" concept="buoyancy-reaction">
+  <div slot="front">A goldfish bowl stands on a scale. You dip a finger in without touching the glass. What does the scale do?</div>
+
+  It reads more, by the weight of the water your finger replaces. The water pushes your finger
+  up; your finger pushes the water down just as hard, and the bowl passes that on to the scale.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Overboard, again
+
+A pond has 10 m² of surface and a boat floating on it. Each time, 20 kg goes between the boat
+and the water.
+
+<RankOrder
+  id="up-ch12-l3-rank-overboard"
+  prompt="Rank these by what each does to the level of the pond."
+  lowLabel="raises it most"
+  highLabel="lowers it most"
+  items={[
+    { key: 'lead', label: 'Heave a 20 kg lead weight over', why: 'Lowers it 1.82 mm, the most. On the bottom, lead pushes aside only 1.8 litres. Even something infinitely dense could lower it no more than 2 mm.' },
+    { key: 'ice', label: 'Heave a 20 kg block of ice over', why: 'No change. Ice floats, so in the pond it still pushes aside its 20 kg worth, exactly as it did in the boat.' },
+    { key: 'haul', label: 'Haul a 20 kg steel anchor up off the bottom into the boat', why: 'Raises it 1.75 mm: heaving it over, run backwards. On the bottom it pushed aside 2.5 litres; in the boat it pushes aside 20.' },
+    { key: 'brick', label: 'Heave 20 kg of bricks over', why: 'Lowers it 0.95 mm. Brick is about twice as dense as water, so on the bottom it pushes aside 10.5 litres instead of 20.' },
+  ]}
+  correct={['haul', 'ice', 'brick', 'lead']}
+  explanation="In the boat, every load counts at its weight's worth of water: 20 litres. In the pond, a floater still does, and a sinker counts only at its own volume. The change in level is the difference, spread over 10 m², and it can never be more than 2 mm."
+/>
+
+## What to carry forward
+
+- **Afloat, a body pushes aside its weight in water; sunk, only its volume.** That is why the anchor lowers the pond and the steel bowl floats.
+- **Fully under, the water's push no longer changes with depth.** A balanced hull hovers anywhere; a floating one has a waterline it returns to.
+- **The water's push has a partner.** Whatever the water holds up presses down on the water, and the scale under the beaker reads it.
+
+Next: an orbit is a fall that misses, where one force law reaches from a falling apple to the Moon.
+
+</Step>

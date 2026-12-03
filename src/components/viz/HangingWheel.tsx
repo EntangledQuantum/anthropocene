@@ -49,14 +49,20 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
   const run = useRef({ t: 0, phi: 0, prev: PHI0, lowest: 0 });
   const [shown, setShown] = useState({ rev: spin0, L: 0, t: 0, rate: 0, lowest: 0, held: true, cranking: false });
 
+  // Push the refs into React now (the loop also does it at ~8 Hz), so buttons never lag an action.
+  const sync = () => {
+    const r = run.current;
+    setShown({ rev: Math.abs(radToRev(spinOf(HANGING, s.current))), L: mag3(s.current.L), t: r.t, rate: r.t > 0 ? r.phi / r.t : 0, lowest: r.lowest, held: held.current, cranking: cranking.current });
+  };
+
   const restart = () => {
     s.current = heldAt(HANGING, N0, 0);
     held.current = true; cranking.current = false;
     run.current = { t: 0, phi: 0, prev: PHI0, lowest: 0 };
-    task.touch();
+    task.touch(); sync();
   };
-  const letGo = () => { held.current = false; cranking.current = false; run.current = { t: 0, phi: 0, prev: azimuth(s.current.n), lowest: 0 }; task.touch(); };
-  const crank = (on: boolean) => { cranking.current = on && held.current; task.touch(); };
+  const letGo = () => { held.current = false; cranking.current = false; run.current = { t: 0, phi: 0, prev: azimuth(s.current.n), lowest: 0 }; task.touch(); sync(); };
+  const crank = (on: boolean) => { cranking.current = on && held.current; task.touch(); sync(); };
 
   // The loop lives in refs; React hears about it at ~8 Hz.
   useEffect(() => {
@@ -77,10 +83,10 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
         r.phi += azimuthStep(r.prev, a); r.prev = a;
         r.lowest = Math.min(r.lowest, elevation(s.current.n));
       }
-      if (canvas.current) draw(view(canvas.current, 28, 22, [0.06, 0, -0.06], 400), c);
+      if (canvas.current) draw(view(canvas.current, 28, 22, [0.06, 0, -0.03], 370), c);
       if (now - lastShown > 120) {
         lastShown = now;
-        setShown({ rev: radToRev(spinOf(HANGING, s.current)), L: mag3(s.current.L), t: r.t, rate: r.t > 0 ? r.phi / r.t : 0, lowest: r.lowest, held: held.current, cranking: cranking.current });
+        sync();
       }
       raf = requestAnimationFrame(frame);
     };
@@ -95,8 +101,9 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
     poly(v, circle3(pivot, [0, 0, 1], HANGING.r), c.grid, 1.2, undefined, [4, 6]);
     if (period !== undefined) {
       const g = axle(PHI0 + (TWO_PI / period) * run.current.t);
-      line(v, pivot, scale3(g, HANGING.r + 0.06), c.iris, 3, [8, 6]);
-      poly(v, circle3(scale3(g, HANGING.r), g, WHEEL.R), c.iris, 1.5, undefined, [5, 7]);
+      line(v, pivot, scale3(g, 0.55), c.iris, 3, [8, 6]);
+      const [gx, gy] = v.p(scale3(g, HANGING.r));
+      v.g.strokeStyle = c.iris; v.g.lineWidth = 2; v.g.beginPath(); v.g.arc(gx, gy, 6, 0, TWO_PI); v.g.stroke();
     }
     const rope = () => {
       line(v, [-0.12, 0, 0.42], [0.12, 0, 0.42], c.rule, 4);
@@ -153,7 +160,7 @@ export default function HangingWheel({ id, prompt, spin0 = 0, period, tolerance 
       <canvas ref={canvas} style={{ width: '100%', height: 380, display: 'block' }}
         aria-label={`Bicycle wheel hanging by one end of its axle, spinning at ${shown.rev.toFixed(1)} revolutions per second, ${shown.held ? 'axle held level' : 'let go'}.`} />
       <p className="hud-label" style={{ margin: '6px 0 0' }}>
-        {WHEEL.m} kg rim, {WHEEL.R} m radius, hub {WHEEL.r} m from the hook · cyan: L · amber: τ, the twist on the wheel, drawn at L’s tip as what it adds in 1 s{period !== undefined ? ' · dashed iris: the ghost' : ''}
+        {WHEEL.m} kg rim, {WHEEL.R} m radius, hub {WHEEL.r} m from a frictionless swivel · cyan: L · amber: τ, the twist on the wheel, drawn at L’s tip as what it adds in 1 s{period !== undefined ? ' · dashed iris: the ghost' : ''}
       </p>
     </SceneCard>
   );

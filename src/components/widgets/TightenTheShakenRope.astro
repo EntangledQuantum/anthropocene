@@ -1,0 +1,6 @@
+---
+// @graded — when given an `id` and `posts`, the scene checks itself.
+import Island, { type TightenTheShakenRopeProps } from '../viz/TightenTheShakenRope.tsx';
+const props = Astro.props as TightenTheShakenRopeProps;
+---
+<Island client:visible {...props} />

@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, set the damper for the fastest return that never rises past level.
+import Island, { type BounceTheCornerProps } from '../viz/BounceTheCorner.tsx';
+const props = Astro.props as BounceTheCornerProps;
+---
+<Island client:visible {...props} />

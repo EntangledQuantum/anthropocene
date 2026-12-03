@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, grab the ringing fork when a quarter of its energy is left.
+import Island, { type GrabTheForkProps } from '../viz/GrabTheFork.tsx';
+const props = Astro.props as GrabTheForkProps;
+---
+<Island client:visible {...props} />

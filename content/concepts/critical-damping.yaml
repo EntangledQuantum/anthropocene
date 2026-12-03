@@ -1,0 +1,9 @@
+title: 'Critical damping'
+blurb: 'At b = 2√(km) a disturbed oscillator returns to rest as fast as it can without swinging past; more damping makes it creep back slower.'
+notation: 'b_c = 2\sqrt{km},\qquad \zeta = \frac{b}{b_c}'
+tags: ['up-ch14']
+misconceptions:
+  - id: 'up-ch14-more-damping-faster'
+    name: 'A stiffer damper always stops the motion sooner.'
+    signal: 'Expects the settling time to keep falling as the damping grows, with no limit.'
+    correction: 'Past critical damping the damper resists the return as well as the bounce. The spring has to push the body through it, and the body creeps back with a time constant of about b/k: double the damper, double the wait.'
