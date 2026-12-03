@@ -25,7 +25,8 @@ export interface KeepTimeWithTheValleyProps {
 }
 
 const X: [number, number] = [-1.45, 1.4];
-const Y: [number, number] = [-0.42, 1.2];
+const Y_FULL: [number, number] = [-0.42, 1.2];
+const Y_FIXED: [number, number] = [-0.08, 1.2];
 const SPRING_Y = 0.05;
 const WALL = -1.4;
 const SCALE: [number, number] = [-0.9, 1.2];
@@ -97,6 +98,7 @@ export default function KeepTimeWithTheValley({ id, prompt, explanation, release
 
   const lagText = match.lag > 0 ? `${match.lag.toFixed(2)} s behind` : `${(-match.lag).toFixed(2)} s ahead`;
   const miss = `After four valley swings the spring cart is ${lagText}: it swings in ${match.spring.toFixed(2)} s, the valley cart in ${match.valley.toFixed(2)} s.`;
+  const Y = fixed ? Y_FIXED : Y_FULL;
   const H = fitHeight(X, Y);
   return (
     <SceneCard id={id} prompt={prompt}

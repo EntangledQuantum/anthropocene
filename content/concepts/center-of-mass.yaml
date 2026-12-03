@@ -1,0 +1,14 @@
+title: 'Centre of mass'
+blurb: 'The mass-weighted average position of a system: the point where a light rod joining its parts would balance. It sits nearer the heavier parts and need not sit on any part at all.'
+notation: '\vec r_{\text{cm}} = \frac{\sum_i m_i \vec r_i}{\sum_i m_i}'
+tags:
+  - 'up-ch08'
+misconceptions:
+  - id: 'cm-is-heaviest-point'
+    name: 'The centre of mass is the heaviest point, or rides along with the heaviest piece.'
+    signal: 'Expects the balance point of a burst shell to follow the heavier fragment.'
+    correction: 'It is an average, weighted by mass. It sits between the pieces, nearer the heavy one, and often where there is no matter at all: between two fragments in mid-air, or inside the Earth for the Earth and Moon.'
+  - id: 'cm-is-midpoint'
+    name: 'The partner piece lands as far on the other side as this one landed on its side.'
+    signal: 'Places the catcher for a 2 kg fragment at the mirror image of where the 1 kg fragment landed.'
+    correction: 'Mirror symmetry would be right only for equal masses. The balance point divides the distance in the inverse ratio of the masses, so a piece twice as heavy sits half as far from it.'

@@ -29,7 +29,7 @@ export interface GearUpTheGradeProps {
 }
 
 const PLAY = 2.5;
-const F_SCALE = 1.4 / 100;          // m of arrow per newton
+const F_SCALE = 1.0 / 100;          // m of arrow per newton
 const THETA = Math.atan(BIKE.grade);
 const BB: [number, number] = [0, 0.32]; // bottom bracket, flat frame
 const HIP: [number, number] = [-0.2, 0.98];
@@ -94,7 +94,7 @@ export default function GearUpTheGrade({ id, prompt, explanation }: GearUpTheGra
   const ok = finished && gearIsRight(dev);
   const miss = !finished ? 'Ride first, then check.'
     : run.stalled ? `In gear ${gear} her legs can push the wheel with ${(legTorque(0) / dev).toFixed(0)} N at most, and the hill alone takes ${hill.toFixed(0)} N. She stalls ${run.x.toFixed(1)} m up.`
-    : `Gear ${gear}: her legs ${end.rpm < LEGS.peakRpm ? 'grind round' : 'spin'} at ${end.rpm.toFixed(0)} rpm and make only ${end.power.toFixed(0)} W, so she tops out at ${end.v.toFixed(2)} m/s. Full power would climb at ${fullPowerClimbSpeed().toFixed(2)} m/s.`;
+    : `Gear ${gear}: her legs ${end.rpm < LEGS.peakRpm ? 'grind round' : 'spin'} at ${end.rpm.toFixed(0)} rpm and make only ${end.power.toFixed(0)} W, and she reaches the top doing ${end.v.toFixed(2)} m/s. Full power would climb at ${fullPowerClimbSpeed().toFixed(2)} m/s.`;
 
   return (
     <SceneCard id={id} prompt={prompt}

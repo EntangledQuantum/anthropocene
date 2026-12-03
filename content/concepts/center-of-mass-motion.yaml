@@ -1,0 +1,18 @@
+title: 'Motion of the centre of mass'
+blurb: 'Total momentum is total mass times the velocity of the centre of mass, so internal pushes, which cancel in the total, cannot move it. A burst shell''s pieces keep their centre of mass on the shell''s parabola; a person walking on a raft cannot move the centre of mass of person and raft.'
+notation: 'M\vec v_{\text{cm}} = \vec P, \qquad M\vec a_{\text{cm}} = \vec F_{\text{ext}}'
+tags:
+  - 'up-ch08'
+misconceptions:
+  - id: 'explosion-stops-motion'
+    name: 'An explosion wipes out the motion the object had, so the pieces'' average falls straight down.'
+    signal: 'Predicts the centre of mass of a burst shell drops vertically from the burst point.'
+    correction: 'The burst pushes the pieces equally and oppositely, so it adds no momentum. Their forward momentum still totals what the shell carried, and their centre of mass carries on along the shell''s parabola.'
+  - id: 'explosion-moves-cm'
+    name: 'An explosion adds energy, so it pushes the average of the pieces farther or higher.'
+    signal: 'Predicts the pieces'' centre of mass lands beyond where the unburst shell would have.'
+    correction: 'The burst does add kinetic energy, a lot of it. But energy has no direction; the pushes cancel in the momentum, so all the new energy goes into the pieces moving apart, none into moving their average.'
+  - id: 'walker-stays-raft-moves-nothing'
+    name: 'Walking on a floating raft moves you, and the raft stays where it is.'
+    signal: 'Parks the raft against the dock, expecting it not to move while someone walks across it.'
+    correction: 'Your feet push the deck backward as they push you forward. With no outside force, the centre of mass of you and the raft cannot move, so every metre you walk the raft slides back by your share of the total mass.'

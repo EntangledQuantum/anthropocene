@@ -31,7 +31,7 @@ export interface FerryAcrossTheCurrentProps {
   explanation?: string;
 }
 
-const K = 7;          // m of arrow per m/s
+const K = 10;         // m of arrow per m/s
 const PIER = 6;       // pier length, m
 const SPEEDUP = 6;    // simulated seconds per real second
 const STROBE = 5;     // s between raft-to-boat lines
@@ -126,7 +126,7 @@ export default function FerryAcrossTheCurrent({
   const tip: Vec = [bow[0] * K, bow[1] * K];
   const nStrobe = Number.isFinite(c.time) ? Math.floor(Math.min(c.time, 60) / STROBE) : 0;
   const side = (x: number) => (x > 0 ? 'downstream' : 'upstream');
-  const where = run ? (Number.isFinite(run.landX) && run.landX < X[1] ? `${fmt(Math.abs(run.landX))} m ${Math.abs(run.landX) < 0.05 ? '' : side(run.landX)}` : 'swept away') : '–';
+  const where = !run ? '–' : Math.abs(run.landX) < 0.05 ? 'on the jetty' : `${fmt(Math.abs(run.landX))} m ${side(run.landX)}`;
 
   let miss: string | undefined;
   if (run && goal === 'opposite') {
@@ -173,16 +173,24 @@ export default function FerryAcrossTheCurrent({
           <polyline ref={trail} fill="none" stroke={C.position} strokeWidth={2} />
           <rect ref={raft} x={s.sx(-2)} y={s.sy(2)} width={s.len(4)} height={s.len(4)} fill="none" stroke={C.ink} strokeWidth={1.5} />
           <polygon ref={hull} points={hullPoints(s, [0, 0], deg)} fill={C.surface} stroke={C.ink} strokeWidth={2} />
-          {run && <g>
-            {current >= boat && <circle cx={s.sx(current * K)} cy={s.sy(0)} r={s.len(boat * K)} fill="none" stroke={C.faint} strokeDasharray="2 5" />}
-            <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} dash="6 4" label="through water" />
-            <Arrow s={s} from={tip} to={[tip[0] + current * K, tip[1]]} color={C.soft} label="+ water" labelSide={-1} />
-            <Arrow s={s} from={[0, 0]} to={[run.ground[0] * K, run.ground[1] * K]} color={C.velocity} width={4}
-              label={`= over ground ${run.groundSpeed.toFixed(1)} m/s`} labelSide={-1} />
-          </g>}
+          {run && (() => {
+            const w: Vec = [tip[0] + current * K, tip[1]], g: Vec = [run.ground[0] * K, run.ground[1] * K];
+            const tag = (at: Vec, dx: number, dy: number, anchor: 'start' | 'middle' | 'end', color: string, text: string) =>
+              <text x={s.sx(at[0]) + dx} y={s.sy(at[1]) + dy} textAnchor={anchor} fontSize={13} fontWeight={600} fill={color}
+                stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{text}</text>;
+            return <g>
+              {current >= boat && <circle cx={s.sx(current * K)} cy={s.sy(0)} r={s.len(boat * K)} fill="none" stroke={C.faint} strokeDasharray="2 5" />}
+              <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} dash="6 4" />
+              <Arrow s={s} from={tip} to={w} color={C.soft} />
+              <Arrow s={s} from={[0, 0]} to={g} color={C.velocity} width={4} />
+              {tag([tip[0] / 2, tip[1] / 2], tip[0] < -1 ? -10 : 10, 0, tip[0] < -1 ? 'end' : 'start', C.velocity, `through water ${boat} m/s`)}
+              {tag([(tip[0] + w[0]) / 2, tip[1]], 0, -10, 'middle', C.soft, `+ water ${current} m/s`)}
+              {tag([g[0] / 2, g[1] / 2], 12, 14, 'start', C.velocity, `= over ground ${run.groundSpeed.toFixed(1)} m/s`)}
+            </g>;
+          })()}
           {!run && <g>
             <Arrow s={s} from={[0, 0]} to={tip} color={C.velocity} />
-            <text x={s.sx(tip[0] / 2) + (tip[0] > 0 ? -12 : 12)} y={s.sy(tip[1] / 2)} textAnchor={tip[0] > 0 ? 'end' : 'start'} fontSize={13} fontWeight={600}
+            <text x={s.sx(tip[0] / 2) + (tip[0] < -1 ? -12 : 12)} y={s.sy(tip[1] / 2)} textAnchor={tip[0] < -1 ? 'end' : 'start'} fontSize={13} fontWeight={600}
               fill={C.velocity} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{boat} m/s through water</text>
           </g>}
           {!going && !task.done && <Handle s={s} at={tip} step={0.5} label="Bow: drag to turn the ferry" onChange={edit} color={C.velocity}
