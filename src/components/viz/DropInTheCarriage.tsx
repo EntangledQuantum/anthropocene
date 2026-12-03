@@ -144,7 +144,10 @@ export default function DropInTheCarriage({
     // the carriage's acceleration, above its roof
     arrowH(g, TX(cx) - a * 7, TY(h + 0.3) - 10, TX(cx) + a * 7, k.acc, `speeding up at ${a} m/s²`);
     // ghost of the release point
-    if (started) { g.setLineDash([3, 4]); g.strokeStyle = k.faint; g.beginPath(); g.moveTo(TX(0), TY(h)); g.lineTo(TX(0), TY(0)); g.stroke(); g.setLineDash([]); }
+    if (started) {
+      g.setLineDash([3, 4]); g.strokeStyle = k.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(TX(0), TY(h)); g.lineTo(TX(0), TY(0)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = k.faint; g.font = '12px Inter, sans-serif'; g.textAlign = 'right'; g.fillText('let go here', TX(0) - 6, TY(h) + 4);
+    }
     trail(g, run.samples, i, (p) => [TX(p.ground[0]), TY(p.ground[1])], k.pos);
     ball(g, TX(smp.ground[0]), TY(smp.ground[1]), Math.max(5, 0.09 * top.pm), k.pos, k.surf);
 
@@ -179,8 +182,8 @@ export default function DropInTheCarriage({
     trail(g, run.samples, i, (p) => [BX(p.inside[0]), BY(p.inside[1])], k.pos);
     ball(g, BX(smp.inside[0]), BY(smp.inside[1]), Math.max(5, 0.09 * bot.pm), k.pos, k.surf);
     if (c.landed) {
-      g.fillStyle = k.ink; g.font = '600 13px Inter, sans-serif'; g.textAlign = run.landInside < 0 ? 'right' : 'left';
-      g.fillText(`landed ${where(run.landInside)}`, BX(run.landInside) + (run.landInside < 0 ? -rim - 6 : rim + 6), BY(0) - cupH - 4);
+      g.fillStyle = k.ink; g.font = '600 13px Inter, sans-serif'; g.textAlign = 'center';
+      g.fillText(`landed ${where(run.landInside)}`, BX(run.landInside), BY(0) - cupH - 12);
     }
   };
 

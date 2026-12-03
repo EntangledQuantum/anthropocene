@@ -58,8 +58,8 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
   };
 
   const layout = (Wd: number, Ht: number) => {
-    const pm = Math.min(Wd / 5.4, (Ht - 70) / 2.25);
-    return { pm, floor: Ht - 44, ax: Wd * 0.4 };
+    const pm = Math.min(Wd / 5.6, (Ht - 70) / 2.25);
+    return { pm, floor: Ht - 44, ax: Wd * 0.5 };
   };
 
   useEffect(() => {
@@ -144,7 +144,7 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     const th = s.body.lean;
     const P = (hgt: number): [number, number] => [X(hgt * Math.sin(th)), Y(hgt * Math.cos(th))];
     const H = PASSENGER.com, b = PASSENGER.halfFoot;
-    g.strokeStyle = k.ink; g.lineWidth = 4; g.lineCap = 'round';
+    g.strokeStyle = k.soft; g.lineWidth = 4; g.lineCap = 'round';
     g.beginPath(); g.moveTo(X(-b), floor); g.lineTo(X(b + 0.05), floor - 2); g.stroke(); // foot
     const hip = P(0.92), sh = P(1.42), hd = P(1.62);
     const perp = (pt: [number, number], d: number): [number, number] => [pt[0] + Math.cos(th) * d * pm, pt[1] + Math.sin(th) * d * pm];
@@ -157,7 +157,7 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     const com = P(H);
     g.fillStyle = k.ink; g.beginPath(); g.arc(com[0], com[1], 4, 0, Math.PI * 2); g.fill();
     // her weight, from the middle
-    const NPX = (0.75 * pm) / (PASSENGER.mass * G_EARTH);
+    const NPX = (0.45 * pm) / (PASSENGER.mass * G_EARTH);
     const Wt = PASSENGER.mass * G_EARTH;
     arrow(g, com[0], com[1], com[0], com[1] + Wt * NPX, k.f, `Earth ${Wt.toFixed(0)} N`, 'left');
     // the floor's push, while the bus pulls away
@@ -178,7 +178,7 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
     }
     if (!moving) {
       g.fillStyle = k.faint; g.font = '12px Inter, sans-serif'; g.textAlign = 'left';
-      g.fillText('drag her head to lean', hd[0] + 0.18 * pm, Y(2.1) + 16);
+      g.fillText('drag her head to lean', 8, floor + 30);
     }
   };
 
@@ -192,9 +192,10 @@ export default function LeanIntoTheBus({ id, prompt, a = 2.5, lean0 = 0, explana
   };
 
   const foot = pushLineFoot(rad(shown.lean), a), b = PASSENGER.halfFoot;
+  const stance = Math.abs(shown.lean) < 0.25 ? 'Standing upright' : `Leaning ${leanText(shown.lean)}`;
   const miss = foot < -b
-    ? `At ${leanText(shown.lean)}, the floor would have to push her ${(-foot - b).toFixed(2)} m behind her heels, where there is no foot. She tips backward.`
-    : `At ${leanText(shown.lean)}, the floor would have to push her ${(foot - b).toFixed(2)} m in front of her toes, where there is no foot. She tips forward.`;
+    ? `${stance}, the floor would have to push her ${(-foot - b).toFixed(2)} m behind her heels, where there is no foot. She tips backward.`
+    : `${stance}, the floor would have to push her ${(foot - b).toFixed(2)} m in front of her toes, where there is no foot. She tips forward.`;
   return (
     <SceneCard id={id} prompt={prompt}
       footer={<div style={{ display: 'grid', gap: 14 }}>
@@ -231,5 +232,5 @@ function arrow(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, 
   g.font = '600 13px Inter, sans-serif';
   if (side === 'above') { g.textAlign = 'left'; g.fillText(label, x1, y1 - 9); return; }
   g.textAlign = side === 'left' ? 'right' : 'left';
-  g.fillText(label, (x1 + x2) / 2 + (side === 'left' ? -8 : 10), (y1 + y2) / 2 + 4);
+  g.fillText(label, (x1 + x2) / 2 + (side === 'left' ? -14 : 16), (y1 + y2) / 2 + 4);
 }
