@@ -75,6 +75,12 @@ describe('a spinning wheel let go at one end goes round at Ω = τ / L', () => {
     expect(rel(-back, fwd)).toBeLessThan(1e-6);
   });
 
+  it('nothing cancels gravity: the hook still carries the full 19.6 N', () => {
+    const run = releaseRun(HANGING, revToRad(6), 20);
+    expect(WHEEL.m * G).toBeCloseTo(19.6, 1);
+    expect(rel(run.support, WHEEL.m * G)).toBeLessThan(0.01);
+  });
+
   it('gravity never changes the spin or the vertical part of L: it only turns L round', () => {
     const run = releaseRun(HANGING, revToRad(6), 10);
     expect(rel(run.spin1, run.spin0)).toBeLessThan(1e-8);
@@ -139,14 +145,16 @@ describe('change one thing: Ω = m g r / (I ω)', () => {
     expect(precessionRate(rimWheel(2 * WHEEL.m, WHEEL.R, WHEEL.r), w)).toBeCloseTo(omega, 12);
     expect(releaseRun(rimWheel(2 * WHEEL.m, WHEEL.R, WHEEL.r), w, 12).rate).toBeCloseTo(releaseRun(base, w, 12).rate, 2);
   });
-  it('twice the spin goes round slower', () => {
+  it('twice the spin goes round slower: 24 s a trip', () => {
     expect(precessionRate(base, 2 * w)).toBeLessThan(omega);
+    expect(TWO_PI / precessionRate(base, 2 * w)).toBeCloseTo(24, 10);
   });
   it('the hub twice as far from the hook goes round faster', () => {
     expect(precessionRate(rimWheel(WHEEL.m, WHEEL.R, 2 * WHEEL.r), w)).toBeGreaterThan(omega);
   });
-  it('on the Moon it goes round slower', () => {
+  it('on the Moon it goes round slower: about 73 s a trip', () => {
     expect(precessionRate({ ...base, g: 1.62 }, w)).toBeLessThan(omega);
+    expect(TWO_PI / precessionRate({ ...base, g: 1.62 }, w)).toBeCloseTo(73, 0);
   });
   it('spun the other way it goes round at the same pace, the other way', () => {
     expect(precessionRate(base, -w)).toBeCloseTo(-omega, 12);

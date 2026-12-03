@@ -87,7 +87,7 @@ export default function MoveThePin({ id, prompt, body = 'hammer', pin: pin0, tol
     ? 'Spin it first: this pin has not been tried.'
     : `Pinned ${cm(pin)} cm from the ${hammer ? 'butt' : 'end'}, it takes ${split.total.toFixed(2)} J. ${split.carry.toFixed(2)} J of that carries its balance point round a circle ${cm(2 * split.d)} cm across.`;
 
-  const R = len + 0.04;
+  const R = len + 0.012;
   const half = hammer ? HAMMER.head.across / 2 : STICK.w / 2;
   const samples = hammer ? [0, 0.08, 0.16, 0.24, hammerHeadCentre] : [0, 0.25, 0.5, 0.75, 1];
 
@@ -114,7 +114,7 @@ export default function MoveThePin({ id, prompt, body = 'hammer', pin: pin0, tol
         {id && <CheckBar verdict={task.verdict} done={task.done}
           onCheck={() => task.check(hit, { pin })} miss={miss} hit={explanation} />}
       </div>}>
-      <Stage x={[-R, len + R]} y={[-R, R]} height={hammer ? 330 : 300} equal
+      <Stage x={[-R, len + R]} y={[-R, R]} height={hammer ? 400 : 320} equal
         label={`A ${hammer ? 'hammer' : 'metre stick'} on ice, pinned ${cm(pin)} centimetres from its left end${spinning ? ', spinning about the pin' : ''}.`}>
         {(s) => {
           stage.current = s;
@@ -146,8 +146,8 @@ export default function MoveThePin({ id, prompt, body = 'hammer', pin: pin0, tol
               : <Handle s={s} at={[pin, 0]} step={snap} color={C.ink} label="Pin: drag along the body"
                   clamp={(p) => [Math.round(Math.max(0, Math.min(len, p[0])) / snap) * snap, 0]}
                   onChange={(p) => { setPin(p[0]); task.touch(); }} />}
-            <line x1={s.sx(0)} x2={s.sx(0.1)} y1={s.sy(-R + 0.03)} y2={s.sy(-R + 0.03)} stroke={C.faint} strokeWidth={2} />
-            <text x={s.sx(0.1) + 6} y={s.sy(-R + 0.03) + 4} fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">10 cm</text>
+            <line x1={s.sx(-R)} x2={s.sx(-R + 0.1)} y1={s.sy(-R * 0.9)} y2={s.sy(-R * 0.9)} stroke={C.faint} strokeWidth={2} />
+            <text x={s.sx(-R + 0.1) + 6} y={s.sy(-R * 0.9) + 4} fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">10 cm</text>
           </>;
         }}
       </Stage>

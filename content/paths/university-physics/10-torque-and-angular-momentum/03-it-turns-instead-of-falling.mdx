@@ -1,0 +1,134 @@
+---
+title: 'It turns instead of falling'
+blurb: 'Let go of one end of a spinning wheel''s axle, set how fast it goes round, and lift it with a push, and see a torque swing the L arrow instead of tipping the wheel.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches:
+  - 'torque-as-rate-of-angular-momentum'
+  - 'gyroscopic-precession'
+requires:
+  - 'torque'
+  - 'angular-momentum'
+  - 'rotational-second-law'
+  - 'moment-of-inertia'
+  - 'centripetal-acceleration'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A bicycle wheel spins fast on a short axle. One end of the axle rests in a swivel hook on a
+rope, and you hold the other end level.
+
+<Predict
+  id="up-ch10-l3-let-go"
+  question="You let go of your end. What does the wheel do?"
+  options={[
+    { key: 'drop', label: 'It swings down and hangs from the hook, like any wheel', why: 'That is what a still wheel does. Start over below and let go of one that is not spinning: it drops at once. The spinning one never does.' },
+    { key: 'slow', misconception: 'spin-slows-the-fall', label: 'It sinks, but slowly: the spin fights the fall', why: 'The axle does not sink at all. It stays level and swings round the hook. Gravity’s twist is all still there; it changes something other than the height.' },
+    { key: 'float', misconception: 'spin-cancels-gravity', label: 'It stays where you left it: the spin cancels gravity', why: 'It does not stay put: it starts to go round the hook. And nothing is cancelled. The rope still carries the wheel’s full 19.6 N.' },
+    { key: 'round', label: 'It stays level, and the axle swings round the hook', why: 'Right. Watch the arrows below: gravity’s twist τ points sideways, and the L arrow swings toward it, carrying the axle round.' },
+  ]}
+  correct="round"
+>
+
+<HangingWheel prompt="Let go. Then start over, and let go of a wheel that is not spinning." spin0={6} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Set the pace with the spin
+
+The dashed ghost axle goes once round the hook every 12 seconds. Your wheel starts still.
+
+<HangingWheel
+  id="up-ch10-l3-match-ghost"
+  prompt="Spin the wheel up, let go, and keep pace with the ghost; then check."
+  period={12}
+  explanation="About 6.6 rev/s. Gravity’s twist is 3.9 N·m however fast the wheel spins, so it adds 3.9 kg·m²/s sideways to L every second. On a short L that piece swings the arrow a long way; on a long L it barely turns it. Spin more, go round slower."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+While you spun the wheel up, your twist pointed along L and made it longer. Gravity’s twist
+points level and square to the axle, so it only turns L, and the axle follows. Torque is the
+rate at which the L arrow changes, direction and all:
+
+$$\vec\tau = \frac{d\vec L}{dt}, \qquad \Omega = \frac{\tau}{L} = \frac{mgr}{I\omega}$$
+
+<Recall id="up-ch10-l3-recall-square" concept="torque-as-rate-of-angular-momentum">
+  <div slot="front">A torque acts on a spinning wheel exactly square to its L. What happens to the size of L?</div>
+
+  Nothing. Each moment the torque adds a small piece at right angles to L, which turns the
+  arrow without stretching it, as a sideways force turns a velocity without changing the
+  speed.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Lift the axle
+
+Now the wheel spins on a balanced arm, with a block on the far side, so gravity twists
+nothing. You push the axle’s free end with 4 N, aimed any way round it.
+
+<SteerTheAxle
+  id="up-ch10-l3-steer"
+  prompt="Aim your push and hold it until the axle reaches the iris ring, then check."
+  explanation="Push sideways, the way the hanging wheel went round. The push’s torque r × F stands square to both the axle and the push, and L’s tip moves along it. Push up and the axle swings sideways instead. Let go and it stops dead, because nothing is turning L any more."
+/>
+
+</Step>
+
+<Step>
+
+## Change one thing
+
+The hanging wheel from before goes once round the hook in 12 s. Each change below is made on
+its own.
+
+<Classify
+  id="up-ch10-l3-change-one"
+  prompt="What does each change do to how fast the wheel goes round the hook?"
+  buckets={[
+    { key: 'faster', label: 'Goes round faster', accent: 'magenta' },
+    { key: 'same', label: 'Same pace', accent: 'iris' },
+    { key: 'slower', label: 'Goes round slower', accent: 'cyan' },
+  ]}
+  items={[
+    { key: 'heavy', label: 'A rim twice as heavy, same size and spin', bucket: 'same', why: 'Twice the weight doubles the twist, and twice the rim doubles L. Their ratio does not move.' },
+    { key: 'spin', label: 'Twice the spin', bucket: 'slower', why: 'Twice the L, the same twist: half the rate, 24 s a trip.' },
+    { key: 'far', label: 'The hub twice as far from the hook', bucket: 'faster', why: 'Twice the lever arm, twice the twist, the same L.' },
+    { key: 'moon', label: 'The same wheel on the Moon', bucket: 'slower', why: 'Weaker gravity, a smaller twist, the same L: about 73 s a trip.' },
+    { key: 'reverse', label: 'Spun the other way', bucket: 'same', why: 'The same size of L and of twist, so the same pace. L now points in toward the hook, so the wheel goes round the other way.' },
+    { key: 'tape', label: '1 kg taped to the hub', bucket: 'faster', why: 'Weight on the axle adds to the twist but nothing to the spin’s L, which lives in the turning rim.' },
+  ]}
+  explanation="Every row is Ω = τ/L. The twist is weight times its lever arm; L is how much rim is spinning, how far out, and how fast."
+/>
+
+<Recall id="up-ch10-l3-recall-faster" concept="gyroscopic-precession">
+  <div slot="front">Why does spinning a wheel faster make it go round its hook more slowly?</div>
+
+  Gravity adds the same sideways piece to L every second, however fast the wheel spins. A
+  longer L is turned through a smaller angle by that piece, so $\Omega = \tau/L$ falls as
+  $L$ grows.
+</Recall>
+
+## What to carry forward
+
+- **Torque is the rate of change of L, as an arrow.** Along L it makes L longer; square to L it only turns it.
+- **A spinning wheel does not resist falling; it turns instead.** The axle follows L round at $\Omega = \tau/L$.
+
+Next: bodies where every torque cancels, and nothing turns at all.
+
+</Step>

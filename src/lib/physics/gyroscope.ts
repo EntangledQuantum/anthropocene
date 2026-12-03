@@ -204,6 +204,11 @@ export function pushDirection(n: Vec3, chi: number): Vec3 {
   return add3(scale3(up, Math.cos(chi)), scale3(side, Math.sin(chi)));
 }
 
+/** Velocity of the hub, m/s: ω × (r n). */
+export function hubVelocity(top: Top, s: Gyro): Vec3 {
+  return cross3(angularVelocity(top, s), scale3(s.n, top.r));
+}
+
 /* ── whole runs, used by the tests ──────────────────────────────────────── */
 
 export interface ReleaseRun {
@@ -214,13 +219,15 @@ export interface ReleaseRun {
   highest: number;
   /** Spin ω3 and vertical L at start and end. */
   spin0: number; spin1: number; Lz0: number; Lz1: number;
+  /** Mean upward push of the hook over the run, N: m g + m Δv_z / T (Newton's second law for the hub). */
+  support: number;
   end: Gyro;
 }
 
 /** Hold the axle level along azimuth φ0 with the wheel spinning at w, let go, and run for T seconds. */
 export function releaseRun(top: Top, w: number, T: number, phi0 = 0, dt = 1 / 4000): ReleaseRun {
   let s = heldAt(top, axle(phi0), w);
-  const spin0 = spinOf(top, s), Lz0 = s.L[2];
+  const spin0 = spinOf(top, s), Lz0 = s.L[2], vz0 = hubVelocity(top, s)[2];
   let phi = 0, prev = azimuth(s.n), lowest = 0, highest = 0;
   const steps = Math.round(T / dt);
   for (let i = 0; i < steps; i++) {
@@ -231,7 +238,8 @@ export function releaseRun(top: Top, w: number, T: number, phi0 = 0, dt = 1 / 40
     const el = elevation(s.n);
     lowest = Math.min(lowest, el); highest = Math.max(highest, el);
   }
-  return { rate: phi / T, lowest, highest, spin0, spin1: spinOf(top, s), Lz0, Lz1: s.L[2], end: s };
+  const support = top.m * (top.g ?? G) + (top.m * (hubVelocity(top, s)[2] - vz0)) / T;
+  return { rate: phi / T, lowest, highest, spin0, spin1: spinOf(top, s), Lz0, Lz1: s.L[2], support, end: s };
 }
 
 /** Push the axle end of a gyroscope with a fixed-size force aimed at χ for T seconds, then let it coast for `coast` seconds. */

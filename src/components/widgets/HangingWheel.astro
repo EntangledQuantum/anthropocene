@@ -1,0 +1,6 @@
+---
+// @graded — with `id` and `period`, spin the wheel up so its axle keeps pace with a ghost going round the hook.
+import Island, { type HangingWheelProps } from '../viz/HangingWheel.tsx';
+const props = Astro.props as HangingWheelProps;
+---
+<Island client:visible {...props} />

@@ -1,0 +1,18 @@
+title: 'Gyroscopic precession'
+blurb: 'A spinning wheel supported at one end of its axle does not fall: gravity''s twist is level and square to L, so it swings L round, and the axle goes round with it at Ω = τ/L. More spin means a longer L and a slower trip round.'
+notation: '\Omega = \frac{\tau}{L} = \frac{mgr}{I\omega}'
+tags:
+  - 'up-ch10'
+misconceptions:
+  - id: 'spin-cancels-gravity'
+    name: 'A spinning wheel holds itself up: the spin cancels gravity.'
+    signal: 'Predicts the let-go wheel hangs motionless in the air, or says the hook carries less than the wheel''s weight.'
+    correction: 'Nothing is cancelled and no Newton''s law is broken. The hook still carries the full weight, so gravity''s twist about the hook is all there. It goes into turning L sideways, which is why the wheel goes round instead of staying put.'
+  - id: 'spin-slows-the-fall'
+    name: 'Spin only slows the fall.'
+    signal: 'Predicts the axle of the spinning wheel sinks, just more slowly than a still one.'
+    correction: 'Gravity''s twist is level, so each second it adds a level piece to L. The axle does not sink at all; it swings round, level, for as long as the spin lasts.'
+  - id: 'more-spin-faster-precession'
+    name: 'The faster it spins, the faster it goes round.'
+    signal: 'Spins the wheel harder to make it go round the hook more quickly.'
+    correction: 'The twist adds the same piece to L every second, whatever the spin. A longer L is turned through a smaller angle by that piece, so Ω = τ/L falls as the spin rises.'

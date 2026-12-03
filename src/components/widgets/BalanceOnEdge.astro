@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, the scene checks itself: let go at the angle where it balances on its edge.
+import Island, { type BalanceOnEdgeProps } from '../viz/BalanceOnEdge.tsx';
+const props = Astro.props as BalanceOnEdgeProps;
+---
+<Island client:visible {...props} />

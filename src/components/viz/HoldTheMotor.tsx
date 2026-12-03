@@ -134,7 +134,7 @@ export default function HoldTheMotor({ id, prompt, offset = R, targetRpm = 60, t
               </>}
             </g>
             <circle cx={s.sx(0)} cy={s.sy(0)} r={6} fill={C.ink} stroke={C.surface} strokeWidth={2} />
-            <text x={s.sx(0)} y={s.sy(0) - 12} textAnchor="middle" fontSize={12} fill={C.ink}>pin</text>
+            <text x={s.sx(0) - 12} y={s.sy(0) + 4} textAnchor="end" fontSize={12} fill={C.ink}>pin</text>
             <line x1={s.sx(-span + 0.02)} x2={s.sx(-span + 0.12)} y1={s.sy(-span + 0.02)} y2={s.sy(-span + 0.02)} stroke={C.faint} strokeWidth={2} />
             <text x={s.sx(-span + 0.12) + 6} y={s.sy(-span + 0.02) + 4} fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">10 cm</text>
           </>;

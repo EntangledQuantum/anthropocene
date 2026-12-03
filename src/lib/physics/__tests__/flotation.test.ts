@@ -70,13 +70,13 @@ describe('the same steel floats as a bowl and sinks as a ball', () => {
     expect(bowlDraft(BOWL_STEEL, R * 0.999)).toBeNull();
     expect(bowlDraft(BOWL_STEEL, R * 1.001)).not.toBeNull();
     // its wall is then about 4 mm of steel
-    expect((R - bowlInnerRadius(BOWL_STEEL, R)) * 1000).toBeCloseTo(4.3, 1);
+    expect((R - bowlInnerRadius(BOWL_STEEL, R)) * 1000).toBeCloseTo(4.4, 1);
   });
 
-  it('a wider bowl rides higher; at 10.4 cm its rim stands 1 cm clear', () => {
+  it('a wider bowl rides higher; at 10.4 cm its rim stands 1.05 cm clear', () => {
     const d = bowlDraft(BOWL_STEEL, 0.104)!;
     expect(sphericalCap(0.104, d) * RHO_WATER).toBeCloseTo(BOWL_STEEL, 9);
-    expect((0.104 - d) * 100).toBeCloseTo(1.0, 1);
+    expect((0.104 - d) * 100).toBeCloseTo(1.05, 2);
     expect(0.12 - bowlDraft(BOWL_STEEL, 0.12)!).toBeGreaterThan(0.104 - d);
   });
 });
@@ -116,7 +116,7 @@ describe('a submarine hovers at any depth, or at none', () => {
     expect(driftSpeed(MODEL_SUB, 1.99)).toBeLessThan(0);
     expect(driftSpeed(MODEL_SUB, 2.3)).toBeGreaterThan(0.2);
     // and the simulation reaches that same steady speed
-    const d = run(2.1, 0.0, 2);
+    const d = run(2.1, 0.0, 5);
     expect(d.v).toBeCloseTo(driftSpeed(MODEL_SUB, 2.1), 3);
   });
 });

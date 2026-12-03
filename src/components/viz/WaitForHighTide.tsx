@@ -123,14 +123,14 @@ export default function WaitForHighTide({ id, prompt, tolerance = 0.6, explanati
         label={`Earth from above the pole at ${h.toFixed(1)} hours. The city is ${round} degrees round from the Moon; its water is ${fmt(water)} metres.`}>
         {(s) => {
           api.current = s;
-          const cx = s.sx(0), cy = s.sy(0), R = s.len(1);
+          const cx = s.sx(0), cy = s.sy(0), R = s.len(1 - SEA * 0.25); // land just below the lowest water
           return <>
             <g ref={sea}><path d={seaPath(s)} fill="var(--color-ink-ghost)" fillOpacity={0.35} stroke={C.soft} strokeWidth={1.5} /></g>
             <circle cx={cx} cy={cy} r={R} fill={C.surface} stroke={C.rule} strokeWidth={2} />
             <g ref={spin}>
               {[0, 45, 90, 135].map((d) => <line key={d} x1={cx - R * Math.cos(d * Math.PI / 180)} y1={cy - R * Math.sin(d * Math.PI / 180)}
                 x2={cx + R * Math.cos(d * Math.PI / 180)} y2={cy + R * Math.sin(d * Math.PI / 180)} stroke={C.grid} />)}
-              <circle cx={cx + R * 1.06} cy={cy} r={7} fill={C.position} />
+              <circle cx={cx + s.len(1)} cy={cy} r={7} fill={C.position} />
             </g>
             <circle cx={cx} cy={cy} r={5} fill={C.soft} />
             <circle cx={cx} cy={cy} r={s.len(R_MOON)} fill="none" stroke={C.grid} strokeDasharray="3 6" />

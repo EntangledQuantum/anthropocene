@@ -1,0 +1,6 @@
+---
+// @graded — with `id` and `motor`, the scene checks itself: the loaded crate must slide, not tip.
+import Island, { type TipOrSlideProps } from '../viz/TipOrSlide.tsx';
+const props = Astro.props as TipOrSlideProps;
+---
+<Island client:visible {...props} />

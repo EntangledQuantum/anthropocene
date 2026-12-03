@@ -33,6 +33,7 @@ const PULL = 0.9 / pullAtCentre(MOON); // stage units per m/s² for the full pul
 const LEFT = PULL * 20; // the leftover, drawn 20× longer
 const SEA = 0.13 / equilibriumTide(MOON, 0); // stage units per metre of tide
 const DEG = 180 / Math.PI;
+const LAND = 1 - SEA * 0.25; // the solid Earth, drawn just below the lowest water
 
 function direction(up: number, along: number, theta: number): string {
   const m = Math.hypot(up, along);
@@ -82,13 +83,13 @@ export default function TideProbe({ id, prompt, start = 35, tolerance = 10, expl
         </div>
         {id && <CheckBar verdict={task.verdict} done={live && task.done} onCheck={() => task.check(hit, { deg: fromMoon })} miss={miss} hit={explanation} />}
       </div>}>
-      <Stage x={[-1.75, 3.35]} y={[-1.45, 1.45]} height={360} equal
+      <Stage x={[-1.75, 3.35]} y={[-1.3, 1.3]} height={330} equal
         label={`The Earth with the Moon to the right. The probe is ${fromMoon} degrees round from the Moon; the leftover pull there points ${dir}.`}>
         {(s) => {
           const path = (pts: string[]) => pts.map((q, i) => { const [x, y] = q.split(',').map(Number); return `${i ? 'L' : 'M'}${s.sx(x)},${s.sy(y)}`; }).join('') + 'Z';
           return <>
             {reveal && <path d={path(sea)} fill="var(--color-ink-ghost)" fillOpacity={0.35} stroke={C.soft} strokeWidth={1.5} />}
-            <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(1)} fill={C.surface} stroke={C.rule} strokeWidth={2} />
+            <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(reveal ? LAND : 1)} fill={C.surface} stroke={C.rule} strokeWidth={2} />
             <circle cx={s.sx(2.95)} cy={s.sy(0)} r={s.len(0.27)} fill={C.surface} stroke={C.soft} strokeWidth={2} />
             <text x={s.sx(2.95)} y={s.sy(0) + 5} textAnchor="middle" fontSize={13} fill={C.soft}>Moon</text>
             <text x={s.sx(2.95)} y={s.sy(-0.45)} textAnchor="middle" fontSize={12} fill={C.faint}>60 Earth radii away</text>

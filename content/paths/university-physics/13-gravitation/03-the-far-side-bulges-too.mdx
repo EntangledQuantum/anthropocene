@@ -1,0 +1,145 @@
+---
+title: 'The far side bulges too'
+blurb: 'Find where the Moon pulls the sea into the Earth, stop the clock at a city''s second high tide, and set the Moon where the tides are weakest.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches:
+  - 'tidal-force'
+requires:
+  - 'universal-gravitation'
+  - 'circular-orbit'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+The Moon pulls the sea toward it, and the sea under the Moon heaps up into a high tide. Now
+go round to the far side of the Earth, facing away from the Moon.
+
+<Predict
+  id="up-ch13-l3-far-side"
+  question="What is the sea doing on the far side?"
+  options={[
+    { key: 'a', misconception: 'up-ch13-moon-lifts-the-sea', label: 'Low tide: its water is drawn round to the Moon side', why: 'That pictures the Moon lifting the sea off a fixed Earth. But the Moon pulls the solid Earth too, and pulls its centre harder than the far sea, because the centre is nearer. The Earth is drawn away from that water and leaves it heaped up behind.' },
+    { key: 'b', label: 'Nothing: the Moon is too far away to matter there', why: 'The far side is only 1.7% farther from the Moon than the Earth’s centre, so the Moon pulls there almost as hard as anywhere. The small difference is exactly what makes a tide, and the far side has one.' },
+    { key: 'c', label: 'High tide, about as high as under the Moon', why: 'Right. The Moon pulls the near sea a little more than the Earth’s centre and the far sea a little less. Relative to the Earth, both are pulled outward, almost equally: two bulges.' },
+    { key: 'd', label: 'High tide, but much smaller than under the Moon', why: 'Smaller, but only just: the far sea is pulled outward 1.07 µm/s², the near sea 1.13. The two bulges are nearly twins.' },
+  ]}
+  correct="c"
+>
+
+<TideProbe prompt="Drag the probe round the coast and compare the magenta arrows." start={0} />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Take away the fall
+
+The whole Earth falls toward the Moon at the rate of the dashed arrow. Only the leftover, the
+pull here minus that, moves the sea across the ground.
+
+<TideProbe
+  id="up-ch13-l3-pulled-down"
+  prompt="Drag the probe to where the sea is pulled straight down, into the Earth."
+  start={35}
+  explanation="90° round from the Moon, on either side. There the Moon's pull tilts slightly back toward the line through the Earth's centre, and the leftover is 0.55 µm/s² straight down, half the outward pull at the bulges. Between here and the bulges the leftover runs along the ground, sweeping water out of this band and into the two heaps: low tide."
+/>
+
+</Step>
+
+<Step>
+
+## Turn the Earth inside its bulges
+
+The bulges stay lined up with the Moon while the Earth turns once a day beneath them. A city
+starts directly under the Moon, at high water.
+
+<WaitForHighTide
+  id="up-ch13-l3-next-high"
+  prompt="Run the clock and stop it at the city's next high tide."
+  explanation="12.4 hours, with the city facing away from the Moon, inside the far bulge. Two highs and two lows a day, not one. The Moon creeps on round its orbit while the Earth turns, so the city takes 24 h 50 min to come back under it, and each day's tides arrive about 50 minutes later than the day before."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+The Moon's pull is $GM/d^2$. Step one Earth radius $R$ nearer and it grows by about
+$2R/d$ of itself; step one radius farther and it shrinks by the same. The leftover is that change:
+
+$$a_{\text{tide}} \approx \frac{2GMR}{d^3} = 1.1\ \mu\text{m/s}^2$$
+
+Ten million times weaker than $g$, and it still lifts the open sea about 36 cm, because it
+acts on the whole ocean at once.
+
+<Recall id="up-ch13-l3-recall-far-bulge" concept="tidal-force">
+  <div slot="front">Why is there a high tide on the side of the Earth facing away from the Moon?</div>
+
+  The Moon pulls the Earth's centre harder than the far sea, because the centre is nearer. The
+  whole Earth falls toward the Moon a little faster than that water, so relative to the ground
+  the water is left behind, heaped up away from the Moon.
+</Recall>
+
+</Step>
+
+<Step>
+
+## The Sun pulls harder and tides less
+
+The Sun pulls on the Earth 179 times harder than the Moon does. It is also 389 times farther away.
+
+<Predict
+  id="up-ch13-l3-sun-tide"
+  question="How big are the Sun's tides, next to the Moon's?"
+  options={[
+    { key: 'a', misconception: 'up-ch13-tide-follows-pull', label: 'About 179 times bigger: the stronger pull wins', why: 'A tide comes from how much the pull changes across the Earth, not from its size. From 389 times farther away, the Sun pulls the near and far sides almost exactly alike.' },
+    { key: 'b', label: 'About the same', why: 'The pull is 179 times bigger, and the change across the Earth is smaller by another factor of 389 for the extra distance. Those do not cancel: 179/389 ≈ 0.46.' },
+    { key: 'c', label: 'Less than half', why: 'Right, 0.46 of the Moon’s. The leftover goes as M/d³: the Sun has 27 million times the Moon’s mass, but 389³ is 59 million.' },
+    { key: 'd', label: 'Nothing at all: the Earth is in orbit round the Sun', why: 'The orbit cancels the Sun’s pull at the Earth’s centre, just as falling toward the Moon cancels the Moon’s. The difference across the Earth survives and raises its own pair of bulges.' },
+  ]}
+  correct="c"
+>
+
+<LineUpTheTides prompt="Drag the Moon round its orbit and compare the dashed and dotted bulges." start={50} />
+
+</Predict>
+
+<Recall id="up-ch13-l3-recall-cube" concept="tidal-force">
+  <div slot="front">If the Moon were twice as far away, what would happen to its pull on the Earth, and to its tides?</div>
+
+  The pull would drop to a quarter, as 1/d². The tides would drop to an eighth, as 1/d³: a tide
+  is the change of the pull across the Earth, and that falls one power of distance faster.
+</Recall>
+
+</Step>
+
+<Step>
+
+## The weakest tides of the month
+
+Through the month the Moon swings round while the Sun stays put, and the two pairs of bulges
+add up differently.
+
+<LineUpTheTides
+  id="up-ch13-l3-neap"
+  prompt="Drag the Moon to where the tides are weakest, then check."
+  start={25}
+  explanation="At right angles to the Sun, at first or last quarter: a neap tide, 0.29 m from high water to low, against 0.78 m when the Moon is in line with the Sun. Full moon is no weaker than new moon. Each body raises a bulge on both sides of the Earth, so the Moon opposite the Sun lines the bulges up exactly as well as the Moon beside it."
+/>
+
+## What to carry forward
+
+- **A tide is a difference of pulls.** The Moon pulls the near sea more and the far sea less than the Earth's centre, so the sea bulges on both sides.
+- **Two bulges and a turning Earth** give two high tides every 24 h 50 min.
+- **Tides go as M/d³**: the Moon out-tides the Sun, and the two add at new and full moon.
+
+Next: anything sitting near the bottom of a well ticks. A bigger swing keeps the same clock.
+
+</Step>

@@ -1,0 +1,17 @@
+title: 'Tides are a difference of pulls'
+blurb: 'The Moon pulls the near sea a little more, and the far sea a little less, than it pulls the Earth''s centre. Relative to the falling Earth both are pulled outward, so the sea bulges on both sides. The leftover goes as M/d³, which is why the Moon out-tides the Sun.'
+notation: 'a_{\text{tide}} \approx \frac{2GMR}{d^3}'
+tags: ['up-ch13']
+misconceptions:
+  - id: 'up-ch13-moon-lifts-the-sea'
+    name: 'The Moon lifts the sea toward it like a blanket, so the far side has low water.'
+    signal: 'Predicts a single bulge under the Moon and low tide on the side facing away.'
+    correction: 'The Moon pulls the whole Earth too, and pulls the Earth''s centre harder than the far sea because the centre is nearer. The Earth falls toward the Moon a little faster than that water and leaves it heaped up behind: a second bulge, nearly as high as the first.'
+  - id: 'up-ch13-tide-follows-pull'
+    name: 'The stronger pull raises the bigger tide.'
+    signal: 'Predicts the Sun''s tides are about 180 times the Moon''s, because it pulls the Earth about 180 times harder.'
+    correction: 'A tide comes from how much the pull changes across the Earth, which goes as M/d³, not from the pull itself (M/d²). The Sun is 389 times farther away than the Moon, so its pull hardly changes from one side of the Earth to the other, and its tide is 0.46 of the Moon''s.'
+  - id: 'up-ch13-full-moon-cancels'
+    name: 'At full moon the Sun and the Moon pull from opposite sides, so their tides cancel.'
+    signal: 'Drags the Moon opposite the Sun to find the weakest tides.'
+    correction: 'Each body raises two bulges, one toward it and one away. With the Moon opposite the Sun the bulges line up exactly as they do at new moon, and the tides are the biggest of the month. The weakest come at quarter moon, with the bulges at right angles.'

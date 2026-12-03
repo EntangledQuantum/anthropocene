@@ -1,0 +1,10 @@
+title: 'Torque as the rate of change of L'
+blurb: 'Torque is how fast the angular momentum arrow changes, direction included. A twist along L makes L longer; a twist square to L only turns it, the way a sideways force turns a velocity without changing the speed.'
+notation: '\vec\tau = \frac{d\vec L}{dt}'
+tags:
+  - 'up-ch10'
+misconceptions:
+  - id: 'axle-follows-the-push'
+    name: 'Push a spinning wheel''s axle and it moves the way you push.'
+    signal: 'Pushes the free end of a spinning axle upward to raise it.'
+    correction: 'The push''s torque r × F stands square to both the axle and the push, and the tip of L moves along the torque. Push up and the axle swings sideways; push sideways and it rises. Stop pushing and it stops.'

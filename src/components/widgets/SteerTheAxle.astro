@@ -1,0 +1,6 @@
+---
+// @graded — with `id`, aim and hold a push on a spinning wheel's axle until the axle reaches the mark.
+import Island, { type SteerTheAxleProps } from '../viz/SteerTheAxle.tsx';
+const props = Astro.props as SteerTheAxleProps;
+---
+<Island client:visible {...props} />

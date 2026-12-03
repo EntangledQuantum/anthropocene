@@ -75,13 +75,13 @@ export default function LineUpTheTides({ id, prompt, start = 25, tolerance = 12,
           const r = s.len(0.24), mx = s.sx(m[0]), my = s.sy(m[1]);
           return <>
             <circle cx={s.sx(-3.55)} cy={s.sy(0)} r={s.len(0.75)} fill="var(--color-warn)" fillOpacity={0.25} stroke="var(--color-warn)" strokeWidth={1.5} />
-            <text x={s.sx(-3.0)} y={s.sy(0.95)} fontSize={13} fill={C.soft}>Sun</text>
-            <text x={s.sx(-3.0)} y={s.sy(0.95) + 16} fontSize={12} fill={C.faint}>23,500 Earth radii away</text>
+            <text x={s.sx(-3.3)} y={s.sy(-1.0)} fontSize={13} fill={C.soft}>Sun</text>
+            <text x={s.sx(-3.3)} y={s.sy(-1.0) + 16} fontSize={12} fill={C.faint}>23,500 Earth radii away</text>
             <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(ORBIT)} fill="none" stroke={C.grid} strokeDasharray="3 6" />
             <path d={shape(s, (th) => combinedTide(th, phi, SUN_AT))} fill="var(--color-ink-ghost)" fillOpacity={0.35} stroke={C.soft} strokeWidth={1.5} />
             <path d={shape(s, (th) => equilibriumTide(MOON, th - phi))} fill="none" stroke={C.faint} strokeWidth={1.2} strokeDasharray="5 4" />
             <path d={shape(s, (th) => equilibriumTide(SUN, th - SUN_AT))} fill="none" stroke="var(--color-warn)" strokeOpacity={0.7} strokeWidth={1.2} strokeDasharray="2 3" />
-            <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(1)} fill={C.surface} stroke={C.rule} strokeWidth={2} />
+            <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(1 - SEA * 0.3)} fill={C.surface} stroke={C.rule} strokeWidth={2} />
             <text x={s.sx(0)} y={s.sy(0) + 5} textAnchor="middle" fontSize={13} fill={C.soft}>Earth</text>
             <circle cx={mx} cy={my} r={r} fill={C.surface} stroke={C.soft} strokeWidth={1.5} />
             <path d={`M${mx},${my - r}A${r},${r} 0 0 0 ${mx},${my + r}Z`} fill={C.soft} />
