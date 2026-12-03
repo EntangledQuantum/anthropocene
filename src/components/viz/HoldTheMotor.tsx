@@ -118,7 +118,6 @@ export default function HoldTheMotor({ id, prompt, offset = R, targetRpm = 60, t
             {offset > 0 && <circle cx={s.sx(0)} cy={s.sy(0)} r={s.len(offset)} fill="none" stroke={C.position} strokeDasharray="5 5" strokeWidth={1.5} />}
             {coasting && <g ref={ghostG}>
               <circle cx={cx} cy={cy} r={s.len(R)} fill="none" stroke={C.ink} strokeOpacity={0.5} strokeDasharray="3 6" strokeWidth={2} />
-              <text x={s.sx(offset + R) + 6} y={cy + 4} fontSize={12} fill={C.soft}>{targetRpm} rpm</text>
             </g>}
             <g ref={wheel}>
               <circle cx={cx} cy={cy} r={s.len(R)} fill={C.surface} stroke={C.soft} strokeWidth={2.5} />
@@ -133,8 +132,9 @@ export default function HoldTheMotor({ id, prompt, offset = R, targetRpm = 60, t
                 <Arrow s={s} from={[offset + R, 0]} to={[offset + R, v(offset + R)]} color={C.velocity} width={2.5} />
               </>}
             </g>
+            {coasting && <text x={s.sx(span) - 4} y={s.sy(span) + 16} textAnchor="end" fontSize={12} fill={C.soft}>dashed: a ghost turning at {targetRpm} rpm</text>}
             <circle cx={s.sx(0)} cy={s.sy(0)} r={6} fill={C.ink} stroke={C.surface} strokeWidth={2} />
-            <text x={s.sx(0) - 12} y={s.sy(0) + 4} textAnchor="end" fontSize={12} fill={C.ink}>pin</text>
+            <text x={s.sx(0) - 12} y={s.sy(0) + 4} textAnchor="end" fontSize={12} fill={C.ink} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">pin</text>
             <line x1={s.sx(-span + 0.02)} x2={s.sx(-span + 0.12)} y1={s.sy(-span + 0.02)} y2={s.sy(-span + 0.02)} stroke={C.faint} strokeWidth={2} />
             <text x={s.sx(-span + 0.12) + 6} y={s.sy(-span + 0.02) + 4} fontSize={12} fill={C.faint} fontFamily="var(--font-mono)">10 cm</text>
           </>;
