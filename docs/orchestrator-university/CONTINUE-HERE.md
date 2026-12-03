@@ -32,7 +32,10 @@ Any `03-*.mdx` without that commit is unreviewed agent work: run the review reci
 The first launch (chapters 1–16) was killed by a usage limit and the container was then
 replaced, so all of it was lost. **Lesson: keep a checkpoint loop running** (commit and push
 `wip:` every 10 minutes) whenever agents are writing. Relaunched 2026-12-03: chapters 1–7 and 16.
-**Third lessons committed:** 1–9, 16.
+**Third lessons committed:** 1–9, 13, 16 (13 agent-verified; the orchestrator's screenshot review was cut short).
+**Stopped mid-write on 2026-12-03 (unreviewed, in `wip:` commits):** 10, 11, 12 have a `03-*.mdx` that may be
+incomplete; 14, 15, 17, 18, 19 have partial files at most. For each: build and preview it, finish or fix it
+(resuming from the files on disk), then commit it as `university-physics chNN lesson 3: …`. Not started: 20–44.
 Ideas for the next ones (the agent may pick better, and must if the idea is already taught):
 - 08 the centre of mass carries on after an explosion; walking on a floating raft
 - 09 rolling race down a ramp (hoop, disc, ball, sliding block)
