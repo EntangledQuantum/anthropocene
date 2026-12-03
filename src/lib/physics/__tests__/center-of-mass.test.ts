@@ -17,6 +17,9 @@ describe('centerOfMass', () => {
     const [x] = centerOfMass([{ m: 1, x: 0 }, { m: 2, x: 3 }]);
     expect(x).toBeCloseTo(2, 12);
   });
+  it('splits a gap in the inverse ratio of the masses: 1 kg and 3 kg, 8 m apart, balance 6 m from the light one', () => {
+    expect(centerOfMass([{ m: 1, x: 0 }, { m: 3, x: 8 }])[0]).toBeCloseTo(6, 12);
+  });
   it('need not sit on any part', () => {
     const [x, y] = centerOfMass([{ m: 5, x: -1, y: 0 }, { m: 5, x: 1, y: 0 }]);
     expect([x, y]).toEqual([0, 0]);

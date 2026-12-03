@@ -1,0 +1,135 @@
+---
+title: 'The middle carries on'
+blurb: 'Catch the far half of a burst firework and park a raft before you walk across it, by tracking the one point no internal push can move.'
+order: 3
+tier: 'core'
+minutes: 10
+teaches:
+  - 'center-of-mass'
+  - 'center-of-mass-motion'
+requires:
+  - 'momentum-conservation'
+  - 'projectile-independence'
+  - 'system-boundary'
+status: 'live'
+updated: 2026-12-03
+---
+
+<Step>
+
+A 3 kg firework shell is fired across a field. At the top of its arc it bursts into a 1 kg
+piece and a 2 kg piece.
+
+<Predict
+  id="up-ch08-l3-burst-bet"
+  question="Picture a light rod joining the two pieces, and the point on it where it would balance. After the burst, where does that balance point go?"
+  options={[
+    { key: 'down', misconception: 'explosion-stops-motion', label: 'Straight down from the burst: the explosion kills the forward motion', why: 'The burst pushes the two pieces equally hard in opposite directions, so it adds no momentum. Their forward momentum still adds up to what the shell had. Launch it below and watch the ⊕ keep going.' },
+    { key: 'heavy', misconception: 'cm-is-heaviest-point', label: 'Wherever the 2 kg piece goes: the heavy piece carries the middle', why: 'The balance point sits between the pieces, twice as close to the heavy one, and never on either. Drag the burst so the heavy piece flies backward, and the ⊕ still ignores it.' },
+    { key: 'farther', misconception: 'explosion-moves-cm', label: 'Farther than the shell would have gone: the burst adds energy', why: 'It does add kinetic energy, plenty of it. But the two pushes are equal and opposite, so all the new energy goes into the pieces flying apart and none into moving their middle.' },
+    { key: 'on', label: 'On along the shell’s own parabola, to where the shell would have landed', why: 'Yes. The burst is an internal push: every shove on one piece is matched by an equal and opposite shove on the other. The ⊕ rides the dashed path, whatever the burst, until a piece hits the ground.' },
+  ]}
+  correct="on"
+>
+
+<BurstTheShell prompt="Launch it. Then drag the burst arrow anywhere and launch again." />
+
+</Predict>
+
+</Step>
+
+<Step>
+
+## Catch the other half
+
+Same shell, same field. This time the burst is level, and the 1 kg piece comes down on the
+flag at 10 m.
+
+<CatchTheOtherHalf
+  id="up-ch08-l3-catch-half"
+  prompt="Slide the catcher to where the 2 kg piece will land, then fire."
+  explanation="55 m. The two pieces still balance where the shell would have landed, at 40 m. The light piece is 30 m short of that, so the piece twice as heavy lands half as far past it: 15 m. The mirror image, 70 m, would only be right for equal halves."
+/>
+
+</Step>
+
+<Step>
+
+## Name it
+
+The point you have been tracking is the **centre of mass**, the mass-weighted average
+position. Total mass times its velocity is the total momentum, so internal pushes, which
+cancel in the total, cannot move it:
+
+$$x_{\text{cm}} = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \qquad M\vec a_{\text{cm}} = \vec F_{\text{ext}}$$
+
+Only outside forces steer it: gravity bends it into the shell's parabola, and the ground
+takes over the moment a piece lands.
+
+<Recall id="up-ch08-l3-recall-burst" concept="center-of-mass-motion">
+  <div slot="front">A shell bursts at the top of its arc. Why does the centre of mass of the pieces carry on along the same parabola?</div>
+
+  The burst pushes the pieces equally and oppositely, so it adds no momentum. Total
+  momentum is $M\vec v_{\text{cm}}$, so $\vec v_{\text{cm}}$ is unchanged, and gravity, the
+  only outside force, keeps bending it exactly as before.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Walk away from the dock
+
+A 60 kg person stands at the dock end of a 120 kg raft on still water. They are about to
+walk 6 m to the far end.
+
+<ParkTheRaft
+  id="up-ch08-l3-park-raft"
+  prompt="Drag the raft to park it so it just reaches the dock as the walk ends, then walk."
+  explanation="2 m out. Nothing outside pushes, so the ⊕ stays on its mark. The person, a third of the total mass, moves 4 m one way; the raft, two thirds of it, slides 2 m the other. It is why a small boat shoots away from the jetty as you step ashore."
+/>
+
+<Recall id="up-ch08-l3-recall-split" concept="center-of-mass">
+  <div slot="front">A 1 kg fragment and a 3 kg fragment lie 8 m apart. Where is their centre of mass?</div>
+
+  6 m from the 1 kg piece and 2 m from the 3 kg one. The balance point splits the gap in
+  the inverse ratio of the masses, so the piece three times heavier is three times closer.
+</Recall>
+
+</Step>
+
+<Step>
+
+## Inside or outside
+
+Whether a push can move the centre of mass depends on where you draw the boundary. Draw it,
+then ask whether both ends of the push are inside.
+
+<Classify
+  id="up-ch08-l3-classify-boundary"
+  prompt="Which of these can move the centre of mass of the system in brackets?"
+  buckets={[
+    { key: 'moves', label: 'Can move it', accent: 'magenta' },
+    { key: 'stays', label: 'Cannot move it', accent: 'iris' },
+  ]}
+  items={[
+    { key: 'burst', label: 'The burst flinging the pieces apart (both pieces)', bucket: 'stays', why: 'Both ends of the push are inside. Equal and opposite, it cancels in the total momentum.' },
+    { key: 'gravity', label: 'Gravity on the flying shell (the shell)', bucket: 'moves', why: 'The Earth is outside. Gravity is the reason the centre of mass curves into a parabola instead of running straight.' },
+    { key: 'ground', label: 'The ground stopping the first piece to land (both pieces)', bucket: 'moves', why: 'The ground is outside. From that moment the centre of mass leaves the parabola, which is where the trail dimmed.' },
+    { key: 'feet', label: 'Your feet pushing the deck as you walk (you and the raft)', bucket: 'stays', why: 'Feet and deck are both inside. The raft slides back exactly enough to hold the centre of mass still.' },
+    { key: 'dock', label: 'The dock stopping the raft (you and the raft)', bucket: 'moves', why: 'The dock is outside. Once it pushes, the ⊕ leaves its mark.' },
+    { key: 'throw', label: 'A skater on frictionless ice throwing a heavy ball (skater and ball)', bucket: 'stays', why: 'Skater and ball push each other. The skater recoils, and the middle of the two stays where it was.' },
+    { key: 'brakes', label: 'The brake pads gripping the wheels (the car)', bucket: 'stays', why: 'Pads and wheels are both parts of the car. What stops the car is the road gripping the tyres, an outside force the brakes only call up. On sheet ice the wheels lock and the car slides on.' },
+  ]}
+  explanation="Only a push with one end outside the boundary can move the centre of mass. Inside pushes rearrange the parts around a middle that carries on as before."
+/>
+
+## What to carry forward
+
+- **The centre of mass is a weighted average.** It sits nearer the heavy parts, often where there is no matter at all.
+- **Inside pushes cannot move it.** A burst, a stride or a throw rearranges the parts; only outside forces steer the middle.
+- The picture: the ⊕ riding the dashed parabola while the pieces fly apart.
+
+Next: chapter 9 sets a turntable spinning, where every point shares one angle but not one speed.
+
+</Step>

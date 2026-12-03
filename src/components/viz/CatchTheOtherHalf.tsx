@@ -29,6 +29,8 @@ export interface CatchTheOtherHalfProps {
   explanation?: string;
 }
 
+const POLE = 5;   // the catcher's grip sits on a pole above the basket, m
+
 export default function CatchTheOtherHalf({
   id, prompt, range = 40, height = 15, m1 = 1, m2 = 2, flag = 10, catcherStart = 30, tolerance = 1.5, explanation,
 }: CatchTheOtherHalfProps) {
@@ -69,12 +71,13 @@ export default function CatchTheOtherHalf({
             <line x1={s.sx(flag)} x2={s.sx(flag)} y1={g0} y2={s.sy(4.2)} stroke={C.soft} strokeWidth={1.5} />
             <path d={`M${s.sx(flag)},${s.sy(4.2)} l16,5 l-16,5 Z`} fill={C.soft} />
             <text x={s.sx(flag) + 4} y={s.sy(4.2) - 6} textAnchor="middle" fontSize={12} fill={C.soft}>{m1} kg lands here</text>
-            <path d={`M${s.sx(catcher) - w},${g0 - s.len(1.6)} L${s.sx(catcher) - w * 0.8},${g0} L${s.sx(catcher) + w * 0.8},${g0} L${s.sx(catcher) + w},${g0 - s.len(1.6)}`}
+            <path d={`M${s.sx(catcher) - w},${g0 - s.len(2.2)} L${s.sx(catcher) - w * 0.75},${g0} L${s.sx(catcher) + w * 0.75},${g0} L${s.sx(catcher) + w},${g0 - s.len(2.2)}`}
               fill="none" stroke={hitNow ? C.ok : C.ink} strokeWidth={2.5} strokeLinejoin="round" />
-            <text x={s.sx(catcher)} y={g0 - s.len(1.6) - 22} textAnchor="middle" fontSize={13} fill={C.ink} fontFamily="var(--font-mono)">{catcher.toFixed(1)} m</text>
+            <line x1={s.sx(catcher)} x2={s.sx(catcher)} y1={g0 - s.len(1.1)} y2={s.sy(POLE)} stroke={C.faint} strokeWidth={1.5} />
+            <text x={s.sx(catcher)} y={s.sy(POLE) - 16} textAnchor="middle" fontSize={13} fill={C.ink} fontFamily="var(--font-mono)">{catcher.toFixed(1)} m</text>
           </>;
         }}>
-        {(s) => <Handle s={s} at={[catcher, 0.9]} onChange={move} step={0.5} label="Catcher: drag along the ground" />}
+        {(s) => <Handle s={s} at={[catcher, POLE]} onChange={move} step={0.5} label="Catcher: drag along the ground" />}
       </ShellField>
       <ShellKey m1={m1} m2={m2} extra="white basket: your catcher" />
     </SceneCard>

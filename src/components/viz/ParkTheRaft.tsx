@@ -85,11 +85,11 @@ export default function ParkTheRaft({
 
   return (
     <SceneCard id={id} prompt={prompt}
-      footer={<div style={{ display: 'grid', gap: 14 }}>
-        <div style={{ display: 'flex', gap: 22, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-          <Meter label="Gap to the dock" value={shown.gapNow.toFixed(2)} unit="m" color={C.position} />
+      footer={<div style={{ display: 'flex', gap: 22, alignItems: 'flex-start' }}>
+        <div style={{ flex: 1 }}>
+          <CheckBar label="Walk" verdict={task.verdict} done={task.done} disabled={shown.walking} onCheck={play} miss={miss} hit={explanation} />
         </div>
-        <CheckBar label="Walk" verdict={task.verdict} done={task.done} disabled={shown.walking} onCheck={play} miss={miss} hit={explanation} />
+        <Meter label="Gap to the dock" value={shown.gapNow.toFixed(2)} unit="m" color={C.position} />
       </div>}>
       <Stage x={[-3, 13]} y={[-1.6, 3.6]} height={230} equal
         label={`Raft parked ${gap.toFixed(1)} metres from the dock. A ${mPerson} kilogram person on a ${mRaft} kilogram raft.`}>
@@ -107,7 +107,7 @@ export default function ParkTheRaft({
             <text x={s.sx(12.9)} y={s.sy(-0.95) + 15} textAnchor="end" fontSize={12} fill={C.faint}>m</text>
             {/* the dock */}
             <rect x={s.sx(-3.2)} y={s.sy(0.7)} width={s.len(3.2)} height={s.len(0.3)} fill={C.surface} stroke={C.soft} strokeWidth={2} />
-            {[-2.8, -1.5, -0.25].map((x) => <rect key={x} x={s.sx(x) - 4} y={s.sy(0.4)} width={8} height={s.len(1.6)} fill={C.ghost} />)}
+            {[-2.8, -1.6, -0.45].map((x) => <rect key={x} x={s.sx(x) - 4} y={s.sy(0.4)} width={8} height={s.len(1.6)} fill={C.ghost} />)}
             <text x={s.sx(-1.6)} y={s.sy(0.7) - 8} textAnchor="middle" fontSize={13} fill={C.soft}>dock</text>
             {/* where the centre of mass started */}
             <line x1={s.sx(cm0)} x2={s.sx(cm0)} y1={s.sy(-0.6)} y2={s.sy(3.1)} stroke={C.position} strokeOpacity={0.45} strokeDasharray="3 5" />
@@ -117,8 +117,8 @@ export default function ParkTheRaft({
               <text x={s.sx(length / 2)} y={s.sy(-0.15) + 17} textAnchor="middle" fontSize={12} fill={C.soft}>{mRaft} kg raft</text>
             </g>
             <g ref={personG}>
-              <line x1={s.sx(0)} x2={s.sx(0)} y1={s.sy(0.3)} y2={s.sy(1.45)} stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
-              <line x1={s.sx(-0.3)} x2={s.sx(0.3)} y1={s.sy(1.15)} y2={s.sy(1.15)} stroke={C.ink} strokeWidth={2.5} strokeLinecap="round" />
+              <path d={`M${s.sx(-0.2)},${s.sy(0.3)} L${s.sx(0)},${s.sy(0.8)} L${s.sx(0.2)},${s.sy(0.3)} M${s.sx(0)},${s.sy(0.8)} L${s.sx(0)},${s.sy(1.45)} M${s.sx(-0.3)},${s.sy(0.95)} L${s.sx(0)},${s.sy(1.3)} L${s.sx(0.3)},${s.sy(0.95)}`}
+                fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
               <circle cx={s.sx(0)} cy={s.sy(1.75)} r={s.len(0.26)} fill={C.surface} stroke={C.ink} strokeWidth={2.5} />
               <text x={s.sx(0)} y={s.sy(2.2)} textAnchor="middle" fontSize={12} fill={C.soft}>{mPerson} kg</text>
             </g>
